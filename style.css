@@ -1,474 +1,1544 @@
-/* ==========================================================
-   OGS V4.5 - OCEAN GLOW / ANIMATED COVER
-   Player ID: 2013582 | Full replacement for style.css
-   No JavaScript. Keep the CSS file beside wallpapers/.
-   JPG is the fallback if the GIF is unavailable.
-   If pasting CSS into OGS Plus, use absolute image URLs.
-   ========================================================== */
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) {
-    /* Cover: relative to this hosted stylesheet. */
-    --cover-image: url("./wallpapers/eren_sea.jpg");
-    --cover-animated: url("./wallpapers/eren_sea.gif");
-    --cover-animation: ogs-cover-switch-2013582 28s ease-in-out infinite;
-    --cover-glow: ogs-ocean-glow-2013582 6s ease-in-out infinite;
-    --result-win-stronger: #169b52;
-    --result-win-weaker: #28acb4;
-    --result-loss-stronger: #f09a35;
-    --result-loss-weaker: #dc4265;
-    --result-neutral: #8996a6;
-    --rating-line: #1492c9;
-    --cover-height: clamp(220px, 30vw, 450px);
-    --cover-position: center 50%;
-    --avatar-size: 156px;
-    --avatar-overlap: 18px;
-    --pd-surface: var(--card-background-color, var(--bg, #fff));
-    --pd-fg: var(--fg, #172536);
-    --pd-accent: color-mix(in srgb, #1492c9 62%, var(--pd-fg));
-    --pd-muted: color-mix(in srgb, var(--pd-fg) 76%, var(--pd-surface));
-    --pd-line: color-mix(in srgb, var(--pd-fg) 13%, var(--pd-surface));
-    --pd-soft: color-mix(in srgb, var(--pd-fg) 4%, var(--pd-surface));
-    --pd-shadow: 0 2px 10px rgb(0 0 0 / .07);
-    --pd-gap: 20px;
-    --pd-padding: 24px;
-    --hero-inset: clamp(16px, 3vw, 40px);
-    --pd-radius: 12px;
-    box-sizing: border-box;
-    width: min(100%, 1460px) !important;
-    max-width: 1460px !important;
-    margin-inline: auto;
-    padding-inline: clamp(.5rem, 1.5vw, 1.4rem) !important;
-    padding-bottom: 2rem;
-    background: var(--pd-soft);
-  }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .profile-card { margin: 0 !important; padding: 0 !important; min-width: 0; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-and-ratings-row {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: var(--pd-gap);
-    width: 100%;
-  }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-and-ratings-row > :is(.avatar-container,.ratings-container),
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .ratings-row > .ratings-chart,
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row:has(> .col-sm-8):has(> .col-sm-4) :is(.Card,.active-games,.dropped-games,.no-active-games) {
-    box-sizing: border-box;
-    min-width: 0;
-    background-color: var(--pd-surface) !important;
-    border: 1px solid var(--pd-line) !important;
-    border-radius: var(--pd-radius) !important;
-    box-shadow: var(--pd-shadow) !important;
-  }
-  /* Cover above, avatar on left, identity and controls on right. */
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-and-ratings-row > .avatar-container {
-    position: relative;
-    isolation: isolate;
-    display: grid !important;
-    grid-template-columns: minmax(0,1fr) auto;
-    grid-auto-rows: min-content;
-    align-items: start;
-    align-content: start;
-    justify-items: start;
-    justify-content: stretch;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    min-height: calc(var(--cover-height) + var(--avatar-size) - var(--avatar-overlap) + 28px);
-    padding: calc(var(--cover-height) + 20px) var(--hero-inset) 24px calc(var(--hero-inset) + var(--avatar-size) + 22px) !important;
-    margin: 0 !important;
-    gap: .45rem 1rem;
-    text-align: left;
-    overflow: visible;
-    order: 0;
-  }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: var(--cover-height);
-    border-radius: var(--pd-radius) var(--pd-radius) 8px 8px;
-    background-color: var(--pd-soft);
-    background-image: linear-gradient(180deg, transparent 78%, rgb(0 0 0 / .18)), var(--cover-image);
-    background-position: center, var(--cover-position);
-    background-size: cover;
-    background-repeat: no-repeat;
-    pointer-events: none;
-  }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container > * { grid-column: 1 / -1; min-width: 0; max-width: 100%; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container > :is(img,.PlayerIcon-128) {
-    position: absolute !important;
-    grid-area: auto !important;
-    top: calc(var(--cover-height) - var(--avatar-overlap));
-    left: var(--hero-inset);
-    z-index: 2;
-    box-sizing: border-box;
-    width: var(--avatar-size) !important;
-    height: var(--avatar-size) !important;
-    min-width: 0 !important;
-    max-width: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    border-radius: 50% !important;
-    border: 5px solid var(--pd-surface) !important;
-    outline: none !important;
-    object-fit: cover;
-    background-size: cover !important;
-    background-position: center !important;
-    background-color: var(--pd-surface);
-    box-shadow: 0 3px 14px rgb(0 0 0 / .2);
-  }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container > .PlayerIcon-128 img { width: 100% !important; height: 100% !important; border-radius: 50%; object-fit: cover; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container > .username {
-    grid-column: 1;
-    grid-row: 1;
-    font-size: clamp(1.35rem, 2.4vw, 2.15rem) !important;
-    font-weight: 750 !important;
-    line-height: 1.25;
-    margin: 0 !important;
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container > .username a { text-decoration: none; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container > .username a:hover { text-decoration: underline; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container .Player-rank { font-size: .65em !important; vertical-align: middle; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container :is(.avatar-subtext,.country-line,.website-url) {
-    text-align: left;
-    color: var(--pd-muted);
-    overflow-wrap: anywhere;
-    justify-content: flex-start;
-  }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container > .avatar-buttons {
-    grid-column: 2;
-    grid-row: 1;
-    display: flex !important;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    align-items: center;
-    gap: .5rem;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-buttons button { border-radius: 7px !important; }
-  /* Native ratings grid uses divs, not HTML table elements. */
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-and-ratings-row > .ratings-container {
-    order: 1;
-    width: 100% !important;
-    max-width: 100% !important;
-    padding: 24px !important;
-    margin: 0 !important;
-    overflow-x: auto;
-  }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .ratings-container .ratings-grid { width: 100%; margin: .6rem 0 !important; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .ratings-container .rating-entry { border-radius: 7px; padding: .3rem .15rem; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .ratings-container .rating-entry.active { border-color: var(--pd-accent); }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .ratings-row { width: 100%; min-width: 0; margin: var(--pd-gap) 0 0 !important; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .ratings-row:empty { margin: 0 !important; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .ratings-row > .ratings-chart { width: 100% !important; max-width: 100%; padding: 24px !important; }
-  /* About and active games occupy full width. History and Activity
-     start on the same grid row, with no hard-coded pixel offsets. */
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row:has(> .col-sm-8):has(> .col-sm-4) {
-    display: grid !important;
-    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
-    grid-template-rows: repeat(5, auto);
-    align-items: start;
-    column-gap: var(--pd-gap);
-    row-gap: 0;
-    width: 100%;
-    min-width: 0;
-    margin: var(--pd-gap) 0 0 !important;
-    padding: 0 !important;
-  }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row:has(> .col-sm-8):has(> .col-sm-4) > .col-sm-8 { display: contents !important; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .Card:has(.about-container) { grid-column: 1 / -1; grid-row: 1; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > :is(.active-games,.no-active-games) { grid-column: 1 / -1; grid-row: 2; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .dropped-games { grid-column: 1 / -1; grid-row: 3; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .row:has(.GameHistoryTable) { grid-column: 1; grid-row: 4; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .row:has(:is(.review-history-table,.ReviewsAndDemosTable)) { grid-column: 1; grid-row: 5; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > :is(.Card,.active-games,.no-active-games,.dropped-games,.row) {
-    box-sizing: border-box;
-    width: 100% !important;
-    min-width: 0;
-    max-width: 100% !important;
-    margin: 0 !important;
-  }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > :is(.active-games,.no-active-games,.dropped-games) { padding: 24px !important; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .row { padding: 0 !important; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .row > .col-sm-12 {
-    box-sizing: border-box;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0;
-    padding: 0 !important;
-    margin: 0 !important;
-    flex: none !important;
-  }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row:has(> .col-sm-8):has(> .col-sm-4) > .col-sm-4 {
-    grid-column: 2;
-    grid-row: 4 / span 2;
-    display: flex !important;
-    flex-direction: column;
-    align-items: stretch;
-    align-self: start;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0;
-    padding: 0 !important;
-    margin: 0 !important;
-    gap: 0;
-  }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-4 > h2 { order: -2; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-4 > .activity-card { order: -1; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-4 > h2,
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .row > .col-sm-12 > h2 {
-    box-sizing: border-box;
-    font-size: 1.3rem;
-    font-weight: 700;
-    line-height: 1.35;
-    margin: 0 0 16px !important;
-    padding: 0 !important;
-  }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-4 > div:empty { display: none; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-4 > .activity-card,
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .row > .col-sm-12 > .Card {
-    margin: 0 !important;
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-  }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-4 > .activity-card { padding: 24px !important; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .activity-card h4 { margin: 0 0 .25rem; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .activity-card > div { margin-bottom: .85rem; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .activity-card > div:last-child { margin-bottom: 0; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .activity-card { overflow-wrap: anywhere; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.GameHistoryTable,.review-history-table,.ReviewsAndDemosTable) { max-width: 100%; min-width: 0; font-variant-numeric: tabular-nums; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.GameHistoryTable,.review-history-table,.ReviewsAndDemosTable) td { border-bottom: 1px solid var(--pd-line); }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.GameHistoryTable,.review-history-table,.ReviewsAndDemosTable) th { font-weight: 650; }
-  /* Preserve native win/loss backgrounds, chart colors, links and controls. */
-  @media (max-width: 950px) {
-    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) { --cover-height: 280px; --avatar-size: 138px; }
-    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container > .avatar-buttons { grid-column: 1 / -1; grid-row: auto; justify-content: flex-start; }
-    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row:has(> .col-sm-8):has(> .col-sm-4) { display: flex !important; flex-direction: column; align-items: stretch; }
-    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row:has(> .col-sm-8):has(> .col-sm-4) > .col-sm-4 { width: 100% !important; }
-}
-  @media (max-width: 600px) {
-    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) { --cover-height: 190px; --avatar-size: 112px; --avatar-overlap: 48px; --hero-inset: 12px; }
-    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-and-ratings-row > .avatar-container {
-      grid-template-columns: minmax(0,1fr);
-      min-height: 0;
-      padding: calc(var(--cover-height) + var(--avatar-size) - var(--avatar-overlap) + 12px) 12px 18px !important;
-      justify-items: center;
-      text-align: center;
-    }
-    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container > :is(img,.PlayerIcon-128) { left: calc(50% - var(--avatar-size) / 2); }
-    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container > .username { font-size: 1.35rem !important; grid-column: 1; }
-    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container :is(.avatar-subtext,.country-line,.website-url) { text-align: center; justify-content: center; }
-    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container > .avatar-buttons { justify-content: center; }
-    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .ratings-container .rating-entry { padding: .1rem; }
-}
-  /* V4.3: spacing on actual OGS containers; keep the chart and controls native. */
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .profile-card .ratings-container,
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .ratings-row > .ratings-chart,
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .Card,
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > :is(.active-games,.dropped-games,.no-active-games),
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .row > .col-sm-12 > .Card,
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-4 .Card {
-    box-sizing: border-box !important;
-    padding: 24px !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-  }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .profile-card .ratings-container > .ratings-title {
-    margin: 0 0 16px !important;
-    padding: 0 !important;
-    width: 100%;
-  }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .ratings-container .ratings-grid { margin: 0 0 12px !important; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .ratings-container .toggle-container { margin: 8px 0 0 !important; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .ratings-row:not(:has(.ratings-chart)) { display: none !important; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .ratings-row .graph-type-toggle { top: 19px !important; transform: translateX(24px); }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row:has(> .col-sm-8):has(> .col-sm-4)::before,
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row:has(> .col-sm-8):has(> .col-sm-4)::after,
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .row::before,
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .row::after { content: none !important; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > :is(.Card,.active-games,.dropped-games,.no-active-games),
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .row:has(.GameHistoryTable) { margin-bottom: 20px !important; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .row > .col-sm-12 > .Card { overflow-x: auto; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .row > .col-sm-12 > .Card > div { min-width: 0; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.GameHistoryTable,.review-history-table) :is(th,td) { padding: 7px 6px !important; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .GameHistoryTable-options { margin-bottom: 12px !important; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .row > .col-sm-12 > .Card .search { margin-bottom: 8px; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-4 > :is(h2,.activity-card) { align-self: stretch; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .activity-card > h4 { margin: 0 0 6px !important; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .activity-card > div { margin-bottom: 16px !important; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .activity-card > div:last-child { margin-bottom: 0 !important; }
-  /* An About card that only contains a stylesheet does not need decorative padding.
-     Do not hide the container or its contents: text can still remain visible. */
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .Card:has(.about-markdown :is(style,link[rel="stylesheet"])):not(:has(.about-markdown :is(p,h1,h2,h3,h4,h5,h6,ul,ol,blockquote,img,table,a,pre,iframe,video,hr))) {
-    padding: 0 !important;
-    margin: 0 !important;
-    border: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-  }
-  @media (max-width: 950px) {
-    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row:has(> .col-sm-8):has(> .col-sm-4) { gap: 20px; }
-    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > :is(.Card,.active-games,.dropped-games,.no-active-games,.row) { margin-bottom: 0 !important; }
-}
-  @media (max-width: 700px) {
-    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) { --pd-gap: 14px; --pd-padding: 14px; }
-    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .profile-card .ratings-container,
-    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .ratings-row > .ratings-chart,
-    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .Card,
-    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > :is(.active-games,.dropped-games,.no-active-games),
-    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .row > .col-sm-12 > .Card,
-    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-4 .Card { padding: 14px !important; }
-    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .ratings-row .graph-type-toggle { top: 9px !important; transform: translateX(14px); }
-    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row:has(> .col-sm-8):has(> .col-sm-4) { gap: 14px; }
-    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.GameHistoryTable,.review-history-table) :is(th,td) { padding: 5px 4px !important; }
+
+/* =====================================================
+   OGS V4.6 - ORBITAL LIGHT
+   Player ID: 2013582
+   Animated Cover + Running Light + Facebook Layout
+   ===================================================== */
+
+@property --ogs-cover-angle-2013582 {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
 }
 
-
-
-/* 01. Keep static image under a transparent GIF layer. */
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container::before,
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container::after {
-  box-sizing: border-box;
-  position: absolute;
-  inset: 0 0 auto;
-  width: 100%;
-  height: var(--cover-height);
-  border-radius: var(--pd-radius) var(--pd-radius) 8px 8px;
-  border: 1px solid rgb(56 189 248 / .65);
-  box-shadow: inset 0 0 12px rgb(56 189 248 / .24);
-  pointer-events: none;
-}
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container::before {
-  z-index: 0;
-  animation: var(--cover-glow);
-}
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container::after {
-  content: "";
-  z-index: 1;
-  background-color: transparent;
-  background-image: var(--cover-animated);
-  background-position: var(--cover-position);
-  background-size: cover;
-  background-repeat: no-repeat;
-  opacity: 1;
-  animation: var(--cover-animation), var(--cover-glow);
-}
-/* The existing absolute avatar stays above both cover layers. */
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container > :is(img,.PlayerIcon-128) { z-index: 3; }
-
-/* JPG 0-2.8 s; fade in GIF; GIF 5-13.4 s; fade out; JPG. */
+/* Luân phiên JPG và GIF */
 @keyframes ogs-cover-switch-2013582 {
   0%, 10% { opacity: 0; }
   18%, 48% { opacity: 1; }
   58%, 100% { opacity: 0; }
 }
-@keyframes ogs-ocean-glow-2013582 {
-  0%, 100% {
-    border-color: rgb(56 189 248 / .4);
-    box-shadow: inset 0 0 8px rgb(56 189 248 / .15);
+
+/* Ánh sáng chạy quanh ảnh bìa */
+@keyframes ogs-cover-orbit-2013582 {
+  from {
+    --ogs-cover-angle-2013582: 0deg;
   }
-  50% {
-    border-color: rgb(125 211 252 / .95);
-    box-shadow: inset 0 0 18px rgb(56 189 248 / .38);
+
+  to {
+    --ogs-cover-angle-2013582: 360deg;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container::before { animation: none !important; }
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container::after {
+
+/* =====================================================
+   01. GIỚI HẠN PROFILE
+   ===================================================== */
+
+.User:has(
+  .profile-card .avatar-container > .username a:is(
+    [href="/player/2013582"],
+    [href^="/player/2013582/"],
+    [href="/user/view/2013582"],
+    [href^="/user/view/2013582/"]
+  )
+) {
+
+  /* ===================================================
+     02. CẤU HÌNH
+     =================================================== */
+
+  & {
+
+    /* Ảnh bìa */
+    --cover-image: url("./wallpapers/eren_sea.jpg");
+    --cover-animated: url("./wallpapers/eren_sea.gif");
+
+    --cover-animation:
+      ogs-cover-switch-2013582
+      28s ease-in-out infinite;
+
+    --cover-height: clamp(220px, 30vw, 450px);
+    --cover-position: center 50%;
+
+    /* Viền ánh sáng */
+    --cover-glow-speed: 6s;
+    --cover-border-width: 3px;
+
+    /* Avatar */
+    --avatar-size: 156px;
+    --avatar-overlap: 18px;
+
+    /* Màu kết quả thi đấu */
+    --result-win-stronger: #169b52;
+    --result-win-weaker: #28acb4;
+
+    --result-loss-stronger: #f09a35;
+    --result-loss-weaker: #dc4265;
+
+    --result-neutral: #8996a6;
+
+    /* Biểu đồ Rating */
+    --rating-line: #1492c9;
+
+    /* Màu giao diện OGS */
+    --pd-surface:
+      var(--card-background-color, var(--bg, #fff));
+
+    --pd-fg:
+      var(--fg, #172536);
+
+    --pd-accent:
+      color-mix(in srgb, #1492c9 62%, var(--pd-fg));
+
+    --pd-muted:
+      color-mix(in srgb, var(--pd-fg) 76%, var(--pd-surface));
+
+    --pd-line:
+      color-mix(in srgb, var(--pd-fg) 13%, var(--pd-surface));
+
+    --pd-soft:
+      color-mix(in srgb, var(--pd-fg) 4%, var(--pd-surface));
+
+    --pd-shadow:
+      0 2px 10px rgb(0 0 0 / .07);
+
+    /* Khoảng cách */
+    --pd-gap: 20px;
+    --pd-padding: 24px;
+    --pd-radius: 12px;
+
+    --hero-inset:
+      clamp(16px, 3vw, 40px);
+
+    /* Kích thước trang */
+    box-sizing: border-box;
+
+    width: min(100%, 1460px) !important;
+    max-width: 1460px !important;
+
+    margin-inline: auto;
+
+    padding-inline:
+      clamp(.5rem, 1.5vw, 1.4rem) !important;
+
+    padding-bottom: 2rem;
+
+    background: var(--pd-soft);
+  }
+
+  /* ===================================================
+     03. BỐ CỤC PROFILE
+     =================================================== */
+
+  & .profile-card {
+    margin: 0 !important;
+    padding: 0 !important;
+    min-width: 0;
+  }
+
+  & .avatar-and-ratings-row {
+    display: grid !important;
+
+    grid-template-columns:
+      minmax(0, 1fr) !important;
+
+    gap: var(--pd-gap);
+
+    width: 100%;
+  }
+
+  & .avatar-and-ratings-row > :is(
+    .avatar-container,
+    .ratings-container
+  ),
+
+  & > .ratings-row > .ratings-chart,
+
+  & > .row:has(> .col-sm-8):has(> .col-sm-4)
+  :is(
+    .Card,
+    .active-games,
+    .dropped-games,
+    .no-active-games
+  ) {
+
+    box-sizing: border-box;
+    min-width: 0;
+
+    background-color: var(--pd-surface) !important;
+
+    border: 1px solid var(--pd-line) !important;
+    border-radius: var(--pd-radius) !important;
+
+    box-shadow: var(--pd-shadow) !important;
+  }
+
+  /* ===================================================
+     04. PROFILE HEADER - FACEBOOK STYLE
+     =================================================== */
+
+  & .avatar-and-ratings-row > .avatar-container {
+
+    position: relative;
+    isolation: isolate;
+
+    display: grid !important;
+
+    grid-template-columns:
+      minmax(0, 1fr) auto;
+
+    grid-auto-rows: min-content;
+
+    align-items: start;
+    align-content: start;
+
+    justify-items: start;
+    justify-content: stretch;
+
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+
+    min-height: calc(
+      var(--cover-height)
+      + var(--avatar-size)
+      - var(--avatar-overlap)
+      + 28px
+    );
+
+    padding:
+      calc(var(--cover-height) + 20px)
+      var(--hero-inset)
+      24px
+      calc(
+        var(--hero-inset)
+        + var(--avatar-size)
+        + 22px
+      ) !important;
+
+    margin: 0 !important;
+
+    gap: .45rem 1rem;
+
+    text-align: left;
+
+    overflow: visible;
+
+    order: 0;
+  }
+
+  /* ===================================================
+     05. AVATAR
+     =================================================== */
+
+  & .avatar-container > * {
+
+    grid-column: 1 / -1;
+
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  & .avatar-container > :is(
+    img,
+    .PlayerIcon-128
+  ) {
+
+    position: absolute !important;
+
+    grid-area: auto !important;
+
+    top: calc(
+      var(--cover-height)
+      - var(--avatar-overlap)
+    );
+
+    left: var(--hero-inset);
+
+    z-index: 3;
+
+    box-sizing: border-box;
+
+    width: var(--avatar-size) !important;
+    height: var(--avatar-size) !important;
+
+    min-width: 0 !important;
+    max-width: none !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    border-radius: 50% !important;
+
+    border:
+      5px solid var(--pd-surface) !important;
+
+    outline: none !important;
+
+    object-fit: cover;
+
+    background-size: cover !important;
+    background-position: center !important;
+
+    background-color: var(--pd-surface);
+
+    box-shadow:
+      0 3px 14px rgb(0 0 0 / .2);
+  }
+
+  & .avatar-container > .PlayerIcon-128 img {
+
+    width: 100% !important;
+    height: 100% !important;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+  }
+
+  /* ===================================================
+     06. TÊN VÀ THÔNG TIN
+     =================================================== */
+
+  & .avatar-container > .username {
+
+    grid-column: 1;
+    grid-row: 1;
+
+    font-size:
+      clamp(1.35rem, 2.4vw, 2.15rem) !important;
+
+    font-weight: 750 !important;
+
+    line-height: 1.25;
+
+    margin: 0 !important;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  & .avatar-container > .username a {
+    text-decoration: none;
+  }
+
+  & .avatar-container > .username a:hover {
+    text-decoration: underline;
+  }
+
+  & .avatar-container .Player-rank {
+
+    font-size: .65em !important;
+
+    vertical-align: middle;
+  }
+
+  & .avatar-container :is(
+    .avatar-subtext,
+    .country-line,
+    .website-url
+  ) {
+
+    text-align: left;
+
+    color: var(--pd-muted);
+
+    overflow-wrap: anywhere;
+
+    justify-content: flex-start;
+  }
+
+  /* ===================================================
+     07. NÚT THAO TÁC
+     =================================================== */
+
+  & .avatar-container > .avatar-buttons {
+
+    grid-column: 2;
+    grid-row: 1;
+
+    display: flex !important;
+
+    flex-wrap: wrap;
+
+    justify-content: flex-end;
+    align-items: center;
+
+    gap: .5rem;
+
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  & .avatar-buttons button {
+    border-radius: 7px !important;
+  }
+
+  /* ===================================================
+     08. ẢNH BÌA VÀ VIỀN ÁNH SÁNG CHẠY
+     =================================================== */
+
+  & .avatar-container::before,
+  & .avatar-container::after {
+
+    content: "";
+
+    box-sizing: border-box;
+
+    position: absolute;
+
+    inset: 0 0 auto;
+
+    width: 100%;
+
+    height: var(--cover-height);
+
+    border-radius:
+      var(--pd-radius)
+      var(--pd-radius)
+      8px 8px;
+
+    border:
+      var(--cover-border-width)
+      solid transparent;
+
+    background-origin: padding-box;
+    background-clip: padding-box;
+
+    pointer-events: none;
+  }
+
+  /* Ảnh JPG và viền sáng */
+  & .avatar-container::before {
+
+    z-index: 0;
+
+    --ogs-cover-angle-2013582: 0deg;
+
+    background-color: transparent;
+
+    background-image:
+
+      linear-gradient(
+        180deg,
+        transparent 78%,
+        rgb(0 0 0 / .18)
+      ),
+
+      var(--cover-image),
+
+      linear-gradient(
+        var(--pd-soft),
+        var(--pd-soft)
+      ),
+
+      conic-gradient(
+        from var(--ogs-cover-angle-2013582),
+
+        #28668a 0deg,
+        #28668a 295deg,
+
+        #3299c9 315deg,
+        #52cfff 335deg,
+
+        #adf4ff 348deg,
+        #ffffff 354deg,
+
+        #28668a 360deg
+      );
+
+    background-origin:
+      padding-box,
+      padding-box,
+      padding-box,
+      border-box;
+
+    background-clip:
+      padding-box,
+      padding-box,
+      padding-box,
+      border-box;
+
+    background-size:
+      cover,
+      cover,
+      100% 100%,
+      100% 100%;
+
+    background-position:
+      center,
+      var(--cover-position),
+      center,
+      center;
+
+    background-repeat: no-repeat;
+
+    box-shadow:
+      0 0 12px rgb(56 189 248 / .22),
+      inset 0 0 9px rgb(56 189 248 / .16);
+
+    animation:
+      ogs-cover-orbit-2013582
+      var(--cover-glow-speed)
+      linear infinite;
+  }
+
+  /* Ảnh GIF chuyển động */
+  & .avatar-container::after {
+
+    z-index: 1;
+
+    background-color: transparent;
+
+    background-image: var(--cover-animated);
+
+    background-position: var(--cover-position);
+
+    background-size: cover;
+
+    background-repeat: no-repeat;
+
+    opacity: 1;
+
+    animation: var(--cover-animation);
+  }
+
+  /* ===================================================
+     09. BẢNG RATINGS
+     =================================================== */
+
+  & .avatar-and-ratings-row > .ratings-container {
+
+    order: 1;
+
+    width: 100% !important;
+    max-width: 100% !important;
+
+    padding: 24px !important;
+    margin: 0 !important;
+
+    overflow-x: auto;
+  }
+
+  & .ratings-container .ratings-grid {
+
+    width: 100%;
+
+    margin: .6rem 0 !important;
+  }
+
+  & .ratings-container .rating-entry {
+
+    border-radius: 7px;
+
+    padding: .3rem .15rem;
+  }
+
+  & .ratings-container .rating-entry.active {
+
+    border-color: var(--pd-accent);
+  }
+
+  /* ===================================================
+     10. BIỂU ĐỒ RATINGS
+     =================================================== */
+
+  & > .ratings-row {
+
+    width: 100%;
+    min-width: 0;
+
+    margin:
+      var(--pd-gap) 0 0 !important;
+  }
+
+  & > .ratings-row:empty {
+    margin: 0 !important;
+  }
+
+  & > .ratings-row > .ratings-chart {
+
+    width: 100% !important;
+    max-width: 100%;
+
+    padding: 24px !important;
+  }
+
+  /* ===================================================
+     11. BỐ CỤC GAME HISTORY VÀ ACTIVITY
+     =================================================== */
+
+  & > .row:has(> .col-sm-8):has(> .col-sm-4) {
+
+    display: grid !important;
+
+    grid-template-columns:
+      minmax(0, 2.2fr)
+      minmax(0, 1fr);
+
+    grid-template-rows:
+      repeat(5, auto);
+
+    align-items: start;
+
+    column-gap: var(--pd-gap);
+    row-gap: 0;
+
+    width: 100%;
+    min-width: 0;
+
+    margin:
+      var(--pd-gap) 0 0 !important;
+
+    padding: 0 !important;
+  }
+
+  & > .row:has(> .col-sm-8):has(> .col-sm-4)
+  > .col-sm-8 {
+
+    display: contents !important;
+  }
+
+  /* About */
+  & > .row > .col-sm-8
+  > .Card:has(.about-container) {
+
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  /* Active Games */
+  & > .row > .col-sm-8
+  > :is(.active-games,.no-active-games) {
+
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  /* Dropped Games */
+  & > .row > .col-sm-8 > .dropped-games {
+
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  /* Game History */
+  & > .row > .col-sm-8
+  > .row:has(.GameHistoryTable) {
+
+    grid-column: 1;
+    grid-row: 4;
+  }
+
+  /* Reviews and Demos */
+  & > .row > .col-sm-8
+  > .row:has(
+    :is(
+      .review-history-table,
+      .ReviewsAndDemosTable
+    )
+  ) {
+
+    grid-column: 1;
+    grid-row: 5;
+  }
+
+  & > .row > .col-sm-8
+  > :is(
+    .Card,
+    .active-games,
+    .no-active-games,
+    .dropped-games,
+    .row
+  ) {
+
+    box-sizing: border-box;
+
+    width: 100% !important;
+
+    min-width: 0;
+    max-width: 100% !important;
+
+    margin: 0 !important;
+  }
+
+  & > .row > .col-sm-8
+  > :is(
+    .active-games,
+    .no-active-games,
+    .dropped-games
+  ) {
+
+    padding: 24px !important;
+  }
+
+  & > .row > .col-sm-8 > .row {
+
+    padding: 0 !important;
+  }
+
+  & > .row > .col-sm-8 > .row > .col-sm-12 {
+
+    box-sizing: border-box;
+
+    width: 100% !important;
+    max-width: 100% !important;
+
+    min-width: 0;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    flex: none !important;
+  }
+
+  /* ===================================================
+     12. ACTIVITY
+     =================================================== */
+
+  & > .row:has(> .col-sm-8):has(> .col-sm-4)
+  > .col-sm-4 {
+
+    grid-column: 2;
+    grid-row: 4 / span 2;
+
+    display: flex !important;
+
+    flex-direction: column;
+
+    align-items: stretch;
+    align-self: start;
+
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    gap: 0;
+  }
+
+  & > .row > .col-sm-4 > h2 {
+    order: -2;
+  }
+
+  & > .row > .col-sm-4 > .activity-card {
+    order: -1;
+  }
+
+  & > .row > .col-sm-4 > h2,
+
+  & > .row > .col-sm-8 > .row
+  > .col-sm-12 > h2 {
+
+    box-sizing: border-box;
+
+    font-size: 1.3rem;
+    font-weight: 700;
+
+    line-height: 1.35;
+
+    margin: 0 0 16px !important;
+    padding: 0 !important;
+  }
+
+  & > .row > .col-sm-4 > div:empty {
+
+    display: none;
+  }
+
+  & > .row > .col-sm-4 > .activity-card,
+
+  & > .row > .col-sm-8 > .row
+  > .col-sm-12 > .Card {
+
+    margin: 0 !important;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  & > .row > .col-sm-4 > .activity-card {
+
+    padding: 24px !important;
+  }
+
+  & .activity-card h4 {
+    margin: 0 0 .25rem;
+  }
+
+  & .activity-card > div {
+    margin-bottom: .85rem;
+  }
+
+  & .activity-card > div:last-child {
+    margin-bottom: 0;
+  }
+
+  & .activity-card {
+    overflow-wrap: anywhere;
+  }
+
+  /* ===================================================
+     13. GAME HISTORY VÀ REVIEWS
+     =================================================== */
+
+  & :is(
+    .GameHistoryTable,
+    .review-history-table,
+    .ReviewsAndDemosTable
+  ) {
+
+    max-width: 100%;
+    min-width: 0;
+
+    font-variant-numeric: tabular-nums;
+  }
+
+  & :is(
+    .GameHistoryTable,
+    .review-history-table,
+    .ReviewsAndDemosTable
+  ) td {
+
+    border-bottom:
+      1px solid var(--pd-line);
+  }
+
+  & :is(
+    .GameHistoryTable,
+    .review-history-table,
+    .ReviewsAndDemosTable
+  ) th {
+
+    font-weight: 650;
+  }
+
+  /* ===================================================
+     14. TABLET
+     =================================================== */
+
+  @media (max-width: 950px) {
+
+    & {
+
+      --cover-height: 280px;
+      --avatar-size: 138px;
+    }
+
+    & .avatar-container > .avatar-buttons {
+
+      grid-column: 1 / -1;
+      grid-row: auto;
+
+      justify-content: flex-start;
+    }
+
+    & > .row:has(> .col-sm-8):has(> .col-sm-4) {
+
+      display: flex !important;
+
+      flex-direction: column;
+
+      align-items: stretch;
+    }
+
+    & > .row:has(> .col-sm-8):has(> .col-sm-4)
+    > .col-sm-4 {
+
+      width: 100% !important;
+    }
+  }
+
+  /* ===================================================
+     15. MOBILE HEADER
+     =================================================== */
+
+  @media (max-width: 600px) {
+
+    & {
+
+      --cover-height: 190px;
+
+      --avatar-size: 112px;
+      --avatar-overlap: 48px;
+
+      --hero-inset: 12px;
+    }
+
+    & .avatar-and-ratings-row > .avatar-container {
+
+      grid-template-columns:
+        minmax(0, 1fr);
+
+      min-height: 0;
+
+      padding:
+        calc(
+          var(--cover-height)
+          + var(--avatar-size)
+          - var(--avatar-overlap)
+          + 12px
+        )
+        12px 18px !important;
+
+      justify-items: center;
+
+      text-align: center;
+    }
+
+    & .avatar-container > :is(
+      img,
+      .PlayerIcon-128
+    ) {
+
+      left: calc(
+        50% - var(--avatar-size) / 2
+      );
+    }
+
+    & .avatar-container > .username {
+
+      font-size: 1.35rem !important;
+
+      grid-column: 1;
+    }
+
+    & .avatar-container :is(
+      .avatar-subtext,
+      .country-line,
+      .website-url
+    ) {
+
+      text-align: center;
+
+      justify-content: center;
+    }
+
+    & .avatar-container > .avatar-buttons {
+
+      justify-content: center;
+    }
+
+    & .ratings-container .rating-entry {
+
+      padding: .1rem;
+    }
+  }
+
+  /* ===================================================
+     16. KHOẢNG CÁCH NỘI DUNG
+     =================================================== */
+
+  & .profile-card .ratings-container,
+
+  & > .ratings-row > .ratings-chart,
+
+  & > .row > .col-sm-8 > .Card,
+
+  & > .row > .col-sm-8
+  > :is(
+    .active-games,
+    .dropped-games,
+    .no-active-games
+  ),
+
+  & > .row > .col-sm-8 > .row
+  > .col-sm-12 > .Card,
+
+  & > .row > .col-sm-4 .Card {
+
+    box-sizing: border-box !important;
+
+    padding: 24px !important;
+
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  & .profile-card .ratings-container
+  > .ratings-title {
+
+    margin: 0 0 16px !important;
+
+    padding: 0 !important;
+
+    width: 100%;
+  }
+
+  & .ratings-container .ratings-grid {
+
+    margin: 0 0 12px !important;
+  }
+
+  & .ratings-container .toggle-container {
+
+    margin: 8px 0 0 !important;
+  }
+
+  & > .ratings-row:not(:has(.ratings-chart)) {
+
+    display: none !important;
+  }
+
+  & > .ratings-row .graph-type-toggle {
+
+    top: 19px !important;
+
+    transform: translateX(24px);
+  }
+
+  /* Xử lý khoảng trống thừa */
+
+  & > .row:has(> .col-sm-8):has(> .col-sm-4)::before,
+
+  & > .row:has(> .col-sm-8):has(> .col-sm-4)::after,
+
+  & > .row > .col-sm-8 > .row::before,
+
+  & > .row > .col-sm-8 > .row::after {
+
     content: none !important;
-    animation: none !important;
-    background-image: none !important;
+  }
+
+  & > .row > .col-sm-8
+  > :is(
+    .Card,
+    .active-games,
+    .dropped-games,
+    .no-active-games
+  ),
+
+  & > .row > .col-sm-8
+  > .row:has(.GameHistoryTable) {
+
+    margin-bottom: 20px !important;
+  }
+
+  & > .row > .col-sm-8 > .row
+  > .col-sm-12 > .Card {
+
+    overflow-x: auto;
+  }
+
+  & > .row > .col-sm-8 > .row
+  > .col-sm-12 > .Card > div {
+
+    min-width: 0;
+  }
+
+  & :is(
+    .GameHistoryTable,
+    .review-history-table
+  ) :is(th,td) {
+
+    padding: 7px 6px !important;
+  }
+
+  & .GameHistoryTable-options {
+
+    margin-bottom: 12px !important;
+  }
+
+  & > .row > .col-sm-8 > .row
+  > .col-sm-12 > .Card .search {
+
+    margin-bottom: 8px;
+  }
+
+  & > .row > .col-sm-4
+  > :is(h2,.activity-card) {
+
+    align-self: stretch;
+  }
+
+  & .activity-card > h4 {
+
+    margin: 0 0 6px !important;
+  }
+
+  & .activity-card > div {
+
+    margin-bottom: 16px !important;
+  }
+
+  & .activity-card > div:last-child {
+
+    margin-bottom: 0 !important;
+  }
+
+  /* ===================================================
+     17. ABOUT CHỈ CHỨA STYLESHEET
+     =================================================== */
+
+  & > .row > .col-sm-8
+  > .Card:has(
+    .about-markdown :is(
+      style,
+      link[rel="stylesheet"]
+    )
+  ):not(:has(
+    .about-markdown :is(
+      p,h1,h2,h3,h4,h5,h6,
+      ul,ol,blockquote,img,
+      table,a,pre,iframe,video,hr
+    )
+  )) {
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    border: 0 !important;
+
+    background: transparent !important;
+
+    box-shadow: none !important;
+  }
+
+  /* ===================================================
+     18. BẢNG MÀU BIỂU ĐỒ
+     =================================================== */
+
+  & :is(
+    .RatingsChart,
+    .RatingsChartByGame
+  ) {
+
+    --strong-win:
+      var(--result-win-stronger);
+
+    --weak-win:
+      var(--result-win-weaker);
+
+    --strong-loss:
+      var(--result-loss-stronger);
+
+    --weak-loss:
+      var(--result-loss-weaker);
+
+    --chart-line:
+      var(--rating-line);
+
+    --chart-area:
+      color-mix(
+        in srgb,
+        var(--rating-line) 18%,
+        transparent
+      );
+  }
+
+  /* Đường Rating */
+
+  & :is(
+    .RatingsChart,
+    .RatingsChartByGame
+  ) .rating.line {
+
+    stroke: var(--chart-line) !important;
+
+    fill: none !important;
+  }
+
+  & :is(
+    .RatingsChart,
+    .RatingsChartByGame
+  ) .area {
+
+    stroke: var(--chart-line) !important;
+
+    fill: var(--chart-area) !important;
+  }
+
+  & :is(
+    .RatingsChart,
+    .RatingsChartByGame
+  ) .deviation-area {
+
+    fill: var(--chart-area) !important;
+  }
+
+  /* Thắng đối thủ mạnh hơn */
+
+  & :is(
+    .RatingsChart,
+    .RatingsChartByGame
+  ) .strong-wins {
+
+    --result-color: var(--strong-win);
+  }
+
+  /* Thắng đối thủ yếu hơn */
+
+  & :is(
+    .RatingsChart,
+    .RatingsChartByGame
+  ) .weak-wins {
+
+    --result-color: var(--weak-win);
+  }
+
+  /* Thua đối thủ mạnh hơn */
+
+  & :is(
+    .RatingsChart,
+    .RatingsChartByGame
+  ) .strong-losses {
+
+    --result-color: var(--strong-loss);
+  }
+
+  /* Thua đối thủ yếu hơn */
+
+  & :is(
+    .RatingsChart,
+    .RatingsChartByGame
+  ) .weak-losses {
+
+    --result-color: var(--weak-loss);
+  }
+
+  /* Đồng bộ biểu đồ cột và tròn */
+
+  & :is(
+    .RatingsChart,
+    .RatingsChartByGame
+  ) svg :is(
+    .strong-wins,
+    .weak-wins,
+    .strong-losses,
+    .weak-losses
+  ) {
+
+    fill: var(--result-color) !important;
+  }
+
+  /* Chú thích màu */
+
+  & :is(
+    .RatingsChart,
+    .RatingsChartByGame
+  ) .win-loss-legend-block:is(
+    .strong-wins,
+    .weak-wins,
+    .strong-losses,
+    .weak-losses
+  ) {
+
+    background-color:
+      var(--result-color) !important;
+
+    border-radius: 3px;
+  }
+
+  /* Biểu đồ tròn */
+
+  & :is(
+    .RatingsChart,
+    .RatingsChartByGame
+  ) .pie {
+
+    stroke: var(--pd-surface) !important;
+
+    stroke-width: 1.5px;
+  }
+
+  & :is(
+    .RatingsChart,
+    .RatingsChartByGame
+  ) .pie-title {
+
+    fill: var(--pd-fg) !important;
+
+    font-weight: 700;
+  }
+
+  /* Tổng cộng */
+
+  & :is(
+    .RatingsChart,
+    .RatingsChartByGame
+  ) .win-loss-stats {
+
+    gap: 8px 12px;
+
+    margin-top: 12px;
+  }
+
+  & :is(
+    .RatingsChart,
+    .RatingsChartByGame
+  ) .win-loss-stats > div {
+
+    align-items: center;
+
+    gap: 4px;
+
+    min-width: 140px;
+
+    padding: 6px 8px;
+
+    border-radius: 7px;
+
+    background: var(--pd-soft);
+  }
+
+  /* ===================================================
+     19. MÀU LỊCH SỬ ĐẤU
+     =================================================== */
+
+  /* Xanh lá: thắng đối thủ mạnh hơn */
+
+  & .GameHistoryTable
+  td.library-won-result-vs-stronger {
+
+    --result-color:
+      var(--result-win-stronger);
+  }
+
+  /* Xanh ngọc: thắng đối thủ yếu hơn */
+
+  & .GameHistoryTable
+  td.library-won-result-vs-weaker {
+
+    --result-color:
+      var(--result-win-weaker);
+  }
+
+  /* Cam: thua đối thủ mạnh hơn */
+
+  & .GameHistoryTable
+  td.library-lost-result-vs-stronger {
+
+    --result-color:
+      var(--result-loss-stronger);
+  }
+
+  /* Đỏ: thua đối thủ yếu hơn */
+
+  & .GameHistoryTable
+  td.library-lost-result-vs-weaker {
+
+    --result-color:
+      var(--result-loss-weaker);
+  }
+
+  /* Thắng thường */
+
+  & .GameHistoryTable td:is(
+    .library-won-result,
+    .library-won-result-unranked
+  ) {
+
+    --result-color:
+      var(--result-win-stronger);
+  }
+
+  /* Thua thường */
+
+  & .GameHistoryTable td:is(
+    .library-lost-result,
+    .library-lost-result-unranked
+  ) {
+
+    --result-color:
+      var(--result-loss-weaker);
+  }
+
+  /* ===================================================
+     20. ĐỊNH DẠNG Ô KẾT QUẢ RANKED
+     =================================================== */
+
+  & .GameHistoryTable td:is(
+    .library-won-result-vs-stronger,
+    .library-won-result-vs-weaker,
+    .library-lost-result-vs-stronger,
+    .library-lost-result-vs-weaker
+  ):not(.annulled) {
+
+    background-color:
+      color-mix(
+        in srgb,
+        var(--result-color) 32%,
+        var(--pd-surface)
+      ) !important;
+
+    color: var(--pd-fg) !important;
+
+    box-shadow:
+      inset 5px 0 0 var(--result-color);
+
+    border-radius: 6px;
+
+    font-weight: 700;
+
+    padding-inline-start: 10px !important;
+  }
+
+  /* ===================================================
+     21. KẾT QUẢ KHÔNG RANKED
+     =================================================== */
+
+  & .GameHistoryTable td:is(
+    .library-won-result,
+    .library-lost-result,
+    .library-won-result-unranked,
+    .library-lost-result-unranked
+  ):not(.annulled) {
+
+    color:
+      color-mix(
+        in srgb,
+        var(--result-color) 50%,
+        var(--pd-fg)
+      ) !important;
+
+    background-color:
+      transparent !important;
+
+    font-weight: 650;
+  }
+
+  /* Hòa */
+
+  & .GameHistoryTable
+  td.library-tie-result:not(.annulled) {
+
+    background-color:
+      color-mix(
+        in srgb,
+        var(--result-neutral) 14%,
+        var(--pd-surface)
+      ) !important;
+
+    color: var(--pd-fg) !important;
+
+    box-shadow:
+      inset 4px 0 0 var(--result-neutral);
+
+    border-radius: 6px;
+  }
+
+  /* Ván bị hủy */
+
+  & .GameHistoryTable td.annulled:is(
+    .library-tie-result,
+    .library-won-result,
+    .library-lost-result,
+    .library-won-result-vs-stronger,
+    .library-won-result-vs-weaker,
+    .library-lost-result-vs-stronger,
+    .library-lost-result-vs-weaker,
+    .library-won-result-unranked,
+    .library-lost-result-unranked
+  ) {
+
+    background-color:
+      transparent !important;
+
+    box-shadow: none !important;
+
+    color: var(--pd-muted) !important;
+  }
+
+  /* ===================================================
+     22. RESPONSIVE TABLET
+     =================================================== */
+
+  @media (max-width: 950px) {
+
+    & > .row:has(> .col-sm-8):has(> .col-sm-4) {
+
+      gap: 20px;
+    }
+
+    & > .row > .col-sm-8
+    > :is(
+      .Card,
+      .active-games,
+      .dropped-games,
+      .no-active-games,
+      .row
+    ) {
+
+      margin-bottom: 0 !important;
+    }
+  }
+
+  /* ===================================================
+     23. RESPONSIVE MOBILE
+     =================================================== */
+
+  @media (max-width: 700px) {
+
+    & {
+
+      --pd-gap: 14px;
+      --pd-padding: 14px;
+    }
+
+    & .profile-card .ratings-container,
+
+    & > .ratings-row > .ratings-chart,
+
+    & > .row > .col-sm-8 > .Card,
+
+    & > .row > .col-sm-8
+    > :is(
+      .active-games,
+      .dropped-games,
+      .no-active-games
+    ),
+
+    & > .row > .col-sm-8
+    > .row > .col-sm-12 > .Card,
+
+    & > .row > .col-sm-4 .Card {
+
+      padding: 14px !important;
+    }
+
+    & > .ratings-row .graph-type-toggle {
+
+      top: 9px !important;
+
+      transform: translateX(14px);
+    }
+
+    & > .row:has(> .col-sm-8):has(> .col-sm-4) {
+
+      gap: 14px;
+    }
+
+    & :is(
+      .GameHistoryTable,
+      .review-history-table
+    ) :is(th,td) {
+
+      padding: 5px 4px !important;
+    }
+  }
+
+  /* ===================================================
+     24. GIẢM CHUYỂN ĐỘNG
+     =================================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+
+    & .avatar-container::before {
+
+      animation: none !important;
+    }
+
+    & .avatar-container::after {
+
+      content: none !important;
+
+      animation: none !important;
+
+      background-image: none !important;
+    }
   }
 }
 
-/* 02. Same result categories in both native rating chart modes.
-   OG.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) strong/weak refers to the effective opponent strength,
-   including handicap; the original data and labels stay intact. */
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.RatingsChart,.RatingsChartByGame) {
-  --strong-win: var(--result-win-stronger);
-  --weak-win: var(--result-win-weaker);
-  --strong-loss: var(--result-loss-stronger);
-  --weak-loss: var(--result-loss-weaker);
-  --chart-line: var(--rating-line);
-  --chart-area: color-mix(in srgb, var(--rating-line) 18%, transparent);
-}
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.RatingsChart,.RatingsChartByGame) .rating.line {
-  stroke: var(--chart-line) !important;
-  fill: none !important;
-}
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.RatingsChart,.RatingsChartByGame) .area {
-  stroke: var(--chart-line) !important;
-  fill: var(--chart-area) !important;
-}
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.RatingsChart,.RatingsChartByGame) .deviation-area {
-  fill: var(--chart-area) !important;
-}
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.RatingsChart,.RatingsChartByGame) .strong-wins { --result-color: var(--strong-win); }
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.RatingsChart,.RatingsChartByGame) .weak-wins { --result-color: var(--weak-win); }
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.RatingsChart,.RatingsChartByGame) .strong-losses { --result-color: var(--strong-loss); }
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.RatingsChart,.RatingsChartByGame) .weak-losses { --result-color: var(--weak-loss); }
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.RatingsChart,.RatingsChartByGame) svg :is(.strong-wins,.weak-wins,.strong-losses,.weak-losses) {
-  fill: var(--result-color) !important;
-}
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.RatingsChart,.RatingsChartByGame) .win-loss-legend-block:is(.strong-wins,.weak-wins,.strong-losses,.weak-losses) {
-  background-color: var(--result-color) !important;
-  border-radius: 3px;
-}
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.RatingsChart,.RatingsChartByGame) .pie {
-  stroke: var(--pd-surface) !important;
-  stroke-width: 1.5px;
-}
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.RatingsChart,.RatingsChartByGame) .pie-title {
-  fill: var(--pd-fg) !important;
-  font-weight: 700;
-}
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.RatingsChart,.RatingsChartByGame) .win-loss-stats {
-  gap: 8px 12px;
-  margin-top: 12px;
-}
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.RatingsChart,.RatingsChartByGame) .win-loss-stats > div {
-  align-items: center;
-  gap: 4px;
-  min-width: 140px;
-  padding: 6px 8px;
-  border-radius: 7px;
-  background: var(--pd-soft);
-}
-
-/* 03. Game history: one palette for the chart and ranked results.
-   Unranked/unknown rating results retain the native text-only distinction.
-   OG.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) can use the tie class for annulled games, so keep it neutral. */
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .GameHistoryTable td.library-won-result-vs-stronger { --result-color: var(--result-win-stronger); }
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .GameHistoryTable td.library-won-result-vs-weaker { --result-color: var(--result-win-weaker); }
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .GameHistoryTable td.library-lost-result-vs-stronger { --result-color: var(--result-loss-stronger); }
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .GameHistoryTable td.library-lost-result-vs-weaker { --result-color: var(--result-loss-weaker); }
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .GameHistoryTable td:is(.library-won-result,.library-won-result-unranked) { --result-color: var(--result-win-stronger); }
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .GameHistoryTable td:is(.library-lost-result,.library-lost-result-unranked) { --result-color: var(--result-loss-weaker); }
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .GameHistoryTable td:is(.library-won-result-vs-stronger,.library-won-result-vs-weaker,.library-lost-result-vs-stronger,.library-lost-result-vs-weaker):not(.annulled) {
-  background-color: color-mix(in srgb, var(--result-color) 32%, var(--pd-surface)) !important;
-  color: var(--pd-fg) !important;
-  box-shadow: inset 5px 0 0 var(--result-color);
-  border-radius: 6px;
-  font-weight: 700;
-  padding-inline-start: 10px !important;
-}
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .GameHistoryTable td:is(.library-won-result,.library-lost-result,.library-won-result-unranked,.library-lost-result-unranked):not(.annulled) {
-  color: color-mix(in srgb, var(--result-color) 50%, var(--pd-fg)) !important;
-  background-color: transparent !important;
-  font-weight: 650;
-}
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .GameHistoryTable td.library-tie-result:not(.annulled) {
-  background-color: color-mix(in srgb, var(--result-neutral) 14%, var(--pd-surface)) !important;
-  color: var(--pd-fg) !important;
-  box-shadow: inset 4px 0 0 var(--result-neutral);
-  border-radius: 6px;
-}
-/* Preserve native annulled opacity and moderation flags. */
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .GameHistoryTable td.annulled:is(.library-tie-result,.library-won-result,.library-lost-result,.library-won-result-vs-stronger,.library-won-result-vs-weaker,.library-lost-result-vs-stronger,.library-lost-result-vs-weaker,.library-won-result-unranked,.library-lost-result-unranked) {
-  background-color: transparent !important;
-  box-shadow: none !important;
-  color: var(--pd-muted) !important;
-}
-/* END V4.5 */
+/* ================= END V4.6 ================= */
