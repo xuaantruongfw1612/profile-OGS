@@ -311,3 +311,91 @@
     .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.GameHistoryTable,.review-history-table) :is(th,td) { padding: 5px 4px !important; }
 }
 /* End V4.3 */
+/* OGS V4.4 - Ocean Glow | 2013582
+   Append after V4.3. No JS, no layout changes. */
+
+/* 1. Color palette for both rating chart modes. */
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) {
+  --ocean-blue: #169cce;
+  --ocean-strong-win: #168762;
+  --ocean-weak-win: #79c9ac;
+  --ocean-strong-loss: #e99589;
+  --ocean-weak-loss: #d14d63;
+  --strong-win: var(--ocean-strong-win);
+  --weak-win: var(--ocean-weak-win);
+  --strong-loss: var(--ocean-strong-loss);
+  --weak-loss: var(--ocean-weak-loss);
+  --chart-line: color-mix(in srgb, var(--ocean-blue) 85%, var(--pd-fg));
+  --chart-area: color-mix(in srgb, var(--ocean-blue) 17%, transparent);
+}
+
+/* 2. Match chart line and shaded area, leave axes and data intact. */
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.RatingsChart,.RatingsChartByGame) .area {
+  stroke: var(--chart-line) !important;
+  fill: var(--chart-area) !important;
+}
+
+/* 3. Result colors, derived from OGS's own result classes. */
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .GameHistoryTable td:is(.library-won-result,.library-won-result-vs-stronger,.library-won-result-unranked) {
+  --result-color: var(--ocean-strong-win);
+}
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .GameHistoryTable td.library-won-result-vs-weaker {
+  --result-color: var(--ocean-weak-win);
+}
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .GameHistoryTable td:is(.library-lost-result,.library-lost-result-vs-weaker,.library-lost-result-unranked) {
+  --result-color: var(--ocean-weak-loss);
+}
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .GameHistoryTable td.library-lost-result-vs-stronger {
+  --result-color: var(--ocean-strong-loss);
+}
+
+/* Ranked results: a soft background and colored accent. */
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .GameHistoryTable td:is(.library-won-result-vs-stronger,.library-won-result-vs-weaker,.library-lost-result-vs-stronger,.library-lost-result-vs-weaker):not(.annulled) {
+  background-color: color-mix(in srgb, var(--result-color) 16%, var(--pd-surface)) !important;
+  color: color-mix(in srgb, var(--result-color) 28%, var(--pd-fg)) !important;
+  box-shadow: inset 3px 0 0 var(--result-color);
+  border-radius: 6px;
+  font-weight: 600;
+}
+/* Other wins/losses: text only, do not imply ranked status. */
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .GameHistoryTable td:is(.library-won-result,.library-lost-result,.library-won-result-unranked,.library-lost-result-unranked):not(.annulled) {
+  color: color-mix(in srgb, var(--result-color) 40%, var(--pd-fg)) !important;
+  font-weight: 600;
+}
+
+/* 4. Slow cyan glow, confined to the existing cover. */
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container::before {
+  box-sizing: border-box;
+  border: 1px solid rgb(56 189 248 / .65);
+  box-shadow: inset 0 0 10px rgb(56 189 248 / .20), 0 0 5px rgb(56 189 248 / .15);
+  animation: ogs-ocean-glow-2013582 6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes ogs-ocean-glow-2013582 {
+  0%, 100% {
+    border-color: rgb(56 189 248 / .4);
+    box-shadow: inset 0 0 8px rgb(56 189 248 / .12), 0 0 4px rgb(56 189 248 / .10);
+  }
+  50% {
+    border-color: rgb(125 211 252 / .95);
+    box-shadow: inset 0 0 18px rgb(56 189 248 / .30), 0 0 10px rgb(56 189 248 / .25);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container::before {
+    animation: none !important;
+  }
+}
+
+/* 5. Only the chosen decorative GIF in About, no intro card. */
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .about-markdown img[src*="/wallpapers/decor.gif"] {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 640px);
+  max-height: 280px;
+  object-fit: contain;
+  margin: 0 auto;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgb(0 0 0 / .12);
+}
