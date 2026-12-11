@@ -1,41 +1,65 @@
 /* =========================================================
-   CUSTOM PROFILE THEME CHO OGS (Dán toàn bộ vào OGS Plus)
-   Đổi tông màu bằng cách sửa các mã màu trong khối :root
+   CUSTOM PROFILE THEME CHO OGS (Tương thích Theme Trắng & Đen)
+   Tự động đổi màu theo cài đặt Sáng / Tối của người xem trên OGS
    ========================================================= */
 
+/* 1. BẢNG MÀU MẶC ĐỊNH: THEME TRẮNG (LIGHT MODE) */
 :root {
-  --bg-dark: #0b0f19;
-  --bg-gradient: radial-gradient(circle at top right, #172554 0%, #0b0f19 55%, #060911 100%);
-  --card-bg: rgba(17, 24, 39, 0.82);
-  --card-border: rgba(56, 189, 248, 0.28);
-  --accent: #38bdf8;
-  --accent-hover: #7dd3fc;
-  --gold: #fbbf24;
-  --text-main: #f1f5f9;
+  --bg-base: #f4f6fa;
+  --bg-gradient: radial-gradient(circle at top right, #e0f2fe 0%, #f4f6fa 55%, #e2e8f0 100%);
+  --grid-line: rgba(14, 116, 144, 0.07);
+  --card-bg: rgba(255, 255, 255, 0.88);
+  --card-border: rgba(2, 132, 199, 0.22);
+  --card-border-hover: rgba(2, 132, 199, 0.55);
+  --card-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --accent: #0284c7;
+  --accent-hover: #0369a1;
+  --highlight: #b45309;
+  --highlight-border: rgba(180, 83, 9, 0.25);
+  --row-hover: rgba(2, 132, 199, 0.06);
+  --row-divider: rgba(15, 23, 42, 0.08);
+  --scroll-track: #e2e8f0;
+  --scroll-thumb: #94a3b8;
 }
 
-/* 1. Nền tổng thể & hiệu ứng lưới bàn cờ mờ */
+/* 2. BẢNG MÀU KHI BẬT THEME ĐEN (DARK MODE TRÊN OGS) */
+body.dark,
+html.dark,
+[data-theme="dark"] {
+  --bg-base: #0b0f19;
+  --bg-gradient: radial-gradient(circle at top right, #172554 0%, #0b0f19 55%, #060911 100%);
+  --grid-line: rgba(56, 189, 248, 0.05);
+  --card-bg: rgba(17, 24, 39, 0.84);
+  --card-border: rgba(56, 189, 248, 0.28);
+  --card-border-hover: rgba(56, 189, 248, 0.6);
+  --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-hover: #7dd3fc;
+  --highlight: #fbbf24;
+  --highlight-border: rgba(251, 191, 36, 0.3);
+  --row-hover: rgba(56, 189, 248, 0.08);
+  --row-divider: rgba(148, 163, 184, 0.14);
+  --scroll-track: #060911;
+  --scroll-thumb: #1e293b;
+}
+
+/* 3. NỀN TỔNG THỂ & LƯỚI BÀN CỜ MỜ */
 body {
-  background-color: var(--bg-dark) !important;
+  background-color: var(--bg-base) !important;
   background-image:
-    linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
     var(--bg-gradient) !important;
   background-size: 36px 36px, 36px 36px, cover !important;
   background-attachment: fixed !important;
   color: var(--text-main) !important;
 }
 
-/* Nếu muốn dùng ảnh nền riêng, xóa dòng mở và đóng chú thích của khối dưới rồi dán link ảnh:
-body {
-  background-image: linear-gradient(rgba(11, 15, 25, 0.78), rgba(11, 15, 25, 0.88)),
-    url("https://LINK-ANH-CUA-BAN.jpg") !important;
-  background-size: cover !important;
-  background-position: center !important;
-}
-*/
-
-/* 2. Các khung thông tin, thẻ tiểu sử, lịch sử đấu */
+/* 4. KHUNG THÔNG TIN, THẺ TIỂU SỬ & LỊCH SỬ ĐẤU */
 .card,
 .panel,
 .well,
@@ -46,44 +70,45 @@ body {
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--card-border) !important;
   border-radius: 12px !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: var(--card-shadow) !important;
+  color: var(--text-main) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .card:hover,
 .panel:hover {
-  border-color: rgba(56, 189, 248, 0.55) !important;
-  box-shadow: 0 10px 28px rgba(56, 189, 248, 0.14) !important;
+  border-color: var(--card-border-hover) !important;
 }
 
-/* 3. Tiêu đề & chữ nổi bật */
+/* 5. TIÊU ĐỀ & VĂN BẢN (Giữ nguyên màu biểu đồ SVG và nút bấm) */
 h1, h2, h3, h4 {
   color: var(--text-main) !important;
   letter-spacing: 0.3px;
 }
 
-h1 {
-  text-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
-}
-
 h2, h3 {
-  border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+  border-bottom: 1px solid var(--card-border);
   padding-bottom: 6px;
 }
 
-/* 4. Liên kết (giữ nguyên màu chữ của các nút bấm .btn) */
+.text-muted,
+small {
+  color: var(--text-muted) !important;
+}
+
+/* 6. LIÊN KẾT (Không đè màu chữ của các nút .btn) */
 a:not(.btn) {
   color: var(--accent) !important;
   text-decoration: none;
-  transition: color 0.15s ease, text-shadow 0.15s ease;
+  transition: color 0.15s ease;
 }
 
 a:not(.btn):hover {
   color: var(--accent-hover) !important;
-  text-shadow: 0 0 8px rgba(125, 211, 252, 0.5);
+  text-decoration: underline;
 }
 
-/* 5. Bảng lịch sử ván đấu & thống kê */
+/* 7. BẢNG LỊCH SỬ VÁN ĐẤU & THỐNG KÊ */
 table {
   color: var(--text-main) !important;
   border-collapse: separate;
@@ -91,34 +116,16 @@ table {
 }
 
 th {
-  color: var(--gold) !important;
-  border-bottom: 1px solid rgba(251, 191, 36, 0.3) !important;
+  color: var(--highlight) !important;
+  border-bottom: 1px solid var(--highlight-border) !important;
 }
 
 td {
-  border-top: 1px solid rgba(148, 163, 184, 0.12) !important;
+  border-top: 1px solid var(--row-divider) !important;
 }
 
 tr:hover td {
-  background-color: rgba(56, 189, 248, 0.08) !important;
+  background-color: var(--row-hover) !important;
 }
 
-/* 6. Thanh cuộn trình duyệt */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #060911;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #1e293b;
-  border-radius: 999px;
-  border: 1px solid rgba(56, 189, 248, 0.3);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--accent);
-}
+/*
