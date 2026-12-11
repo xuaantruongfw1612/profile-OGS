@@ -31,7 +31,7 @@
 
   & {
     --cover-image: url("./wallpapers/eren_sea.jpg");
-    --cover-animated: url("./wallpapers/eren_cry.gif");
+    --cover-animated: url("./wallpapers/eren_hd.webp");
 
     /* GIF hien thi lien tuc */
     --cover-animation: none;
