@@ -1,658 +1,96 @@
-
-/* ==========================================================
-   OGS PLAYER DASHBOARD V4.1 - FACEBOOK STYLE
-   Player ID: 2013582
-   Cover: wallpapers/eren_sea.jpg
-   Compatible with OGS Plus & Light / Dark Theme
-   ========================================================== */
-
-.User:has(
-  .profile-card .avatar-container > .username a:is(
-    [href="/player/2013582"],
-    [href^="/player/2013582/"],
-    [href="/user/view/2013582"],
-    [href^="/user/view/2013582/"]
-  )
-) {
-
-  /* ========================================================
-     01. CAU HINH THEME
-     ======================================================== */
-
+/* OGS V4.2 - Facebook-inspired profile | ID 2013582
+   Replace style.css completely. Relative image URL assumes hosted CSS.
+   For CSS pasted into OGS Plus, replace it with an absolute image URL. */
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) {
   & {
-    /* Anh bia */
     --cover-image: url("./wallpapers/eren_sea.jpg");
-    --cover-height: clamp(220px, 30vw, 400px);
+    --cover-height: clamp(220px, 30vw, 450px);
     --cover-position: center 50%;
-
-    /* Avatar */
     --avatar-size: 156px;
-    --avatar-border: 5px;
-
-    /* Mau sac tu theme OGS */
+    --avatar-overlap: 18px;
     --pd-surface: var(--card-background-color, var(--bg, #fff));
     --pd-fg: var(--fg, #172536);
-
-    --pd-accent: color-mix(
-      in srgb, #1492c9 62%, var(--pd-fg)
-    );
-
-    --pd-gold: color-mix(
-      in srgb, #bf8b35 66%, var(--pd-fg)
-    );
-
-    --pd-muted: color-mix(
-      in srgb, var(--pd-fg) 76%, var(--pd-surface)
-    );
-
-    --pd-line: color-mix(
-      in srgb, var(--pd-accent) 24%, var(--pd-surface)
-    );
-
-    --pd-soft: color-mix(
-      in srgb, var(--pd-accent) 7%, var(--pd-surface)
-    );
-
-    --pd-grid: color-mix(
-      in srgb, var(--pd-accent) 5%, transparent
-    );
-
-    --pd-shadow: 0 5px 24px rgb(0 0 0 / .10);
-    --pd-radius: 16px;
-    --pd-gap: clamp(.65rem, 1.5vw, 1.2rem);
-
-    /* Kich thuoc trang */
+    --pd-accent: color-mix(in srgb, #1492c9 62%, var(--pd-fg));
+    --pd-muted: color-mix(in srgb, var(--pd-fg) 76%, var(--pd-surface));
+    --pd-line: color-mix(in srgb, var(--pd-fg) 13%, var(--pd-surface));
+    --pd-soft: color-mix(in srgb, var(--pd-fg) 4%, var(--pd-surface));
+    --pd-shadow: 0 3px 12px rgb(0 0 0 / .08);
+    --pd-gap: clamp(.75rem, 1.5vw, 1.25rem);
+    --hero-inset: clamp(16px, 3vw, 40px);
+    --pd-radius: 12px;
     box-sizing: border-box;
     width: min(100%, 1460px) !important;
     max-width: 1460px !important;
-
     margin-inline: auto;
-
     padding-inline: clamp(.5rem, 1.5vw, 1.4rem) !important;
     padding-bottom: 2rem;
-
-    /* Nen trang */
-    background-color: var(--pd-soft);
-
-    background-image:
-      radial-gradient(
-        ellipse at top right,
-        color-mix(in srgb, var(--pd-accent) 12%, transparent),
-        transparent 55%
-      ),
-      linear-gradient(
-        var(--pd-grid) 1px,
-        transparent 1px
-      ),
-      linear-gradient(
-        90deg,
-        var(--pd-grid) 1px,
-        transparent 1px
-      );
-
-    background-size:
-      100% 100%,
-      32px 32px,
-      32px 32px;
-
-    border-radius: 0 0 18px 18px;
+    background: var(--pd-soft);
   }
-
-  /* ========================================================
-     02. BO CUC TRANG CA NHAN
-     ======================================================== */
-
-  & .profile-card {
-    margin: 0 !important;
-    padding: 0 !important;
-    min-width: 0;
-  }
-
-  /* Thong tin ca nhan tren, rating duoi */
+  & .profile-card { margin: 0 !important; padding: 0 !important; min-width: 0; }
   & .avatar-and-ratings-row {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) !important;
     gap: var(--pd-gap);
-    align-items: stretch;
     width: 100%;
   }
-
-  /* ========================================================
-     03. THIET KE CAC KHUNG NOI DUNG
-     ======================================================== */
-
-  & .avatar-and-ratings-row > :is(
-    .avatar-container,
-    .ratings-container
-  ),
-
+  & .avatar-and-ratings-row > :is(.avatar-container,.ratings-container),
   & > .ratings-row > .ratings-chart,
-
-  & > .row :is(
-    .Card,
-    .active-games,
-    .dropped-games,
-    .no-active-games
-  ) {
+  & > .row:has(> .col-sm-8):has(> .col-sm-4) :is(.Card,.active-games,.dropped-games,.no-active-games) {
     box-sizing: border-box;
-
+    min-width: 0;
     background-color: var(--pd-surface) !important;
-
     border: 1px solid var(--pd-line) !important;
     border-radius: var(--pd-radius) !important;
-
     box-shadow: var(--pd-shadow) !important;
-
-    min-width: 0;
   }
-
-  /* ========================================================
-     04. PROFILE HEADER - FACEBOOK STYLE
-     ======================================================== */
-
-  & .avatar-container {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-
+  /* Cover above, avatar on left, identity and controls on right. */
+  & .avatar-and-ratings-row > .avatar-container {
     position: relative;
     isolation: isolate;
-
-    order: 0;
-
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) auto;
+    grid-auto-rows: min-content;
+    align-items: start;
+    align-content: start;
+    justify-items: start;
+    justify-content: stretch;
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
-
-    padding: 0 0 1.5rem !important;
+    min-height: calc(var(--cover-height) + var(--avatar-size) - var(--avatar-overlap) + 28px);
+    padding: calc(var(--cover-height) + 20px) var(--hero-inset) 24px calc(var(--hero-inset) + var(--avatar-size) + 22px) !important;
     margin: 0 !important;
-
-    gap: .5rem;
-
-    text-align: center;
-
-    background: var(--pd-surface) !important;
-
-    border: 1px solid var(--pd-line) !important;
-    border-radius: var(--pd-radius) !important;
-
-    overflow: hidden;
+    gap: .45rem 1rem;
+    text-align: left;
+    overflow: visible;
+    order: 0;
   }
-
-  /* ========================================================
-     05. ANH BIA EREN SEA
-     ======================================================== */
-
   & .avatar-container::before {
     content: "";
-
-    display: block;
-    order: -10;
-
-    width: 100%;
+    position: absolute;
+    inset: 0 0 auto;
     height: var(--cover-height);
-
-    flex-shrink: 0;
-
+    border-radius: var(--pd-radius) var(--pd-radius) 8px 8px;
     background-color: var(--pd-soft);
-
-    background-image:
-      linear-gradient(
-        to bottom,
-        transparent 65%,
-        rgb(0 0 0 / .13) 100%
-      ),
-      var(--cover-image);
-
+    background-image: linear-gradient(180deg, transparent 78%, rgb(0 0 0 / .18)), var(--cover-image);
+    background-position: center, var(--cover-position);
     background-size: cover;
-    background-position: var(--cover-position);
     background-repeat: no-repeat;
-
-    border-radius:
-      var(--pd-radius)
-      var(--pd-radius)
-      0 0;
-
     pointer-events: none;
   }
-
-  /* ========================================================
-     06. AVATAR TRON DE LEN ANH BIA
-     ======================================================== */
-
-  & .avatar-container > :is(
-    img,
-    .PlayerIcon-128
-  ) {
-    order: -9 !important;
-
-    position: relative;
+  & .avatar-container > * { grid-column: 1 / -1; min-width: 0; max-width: 100%; }
+  & .avatar-container > :is(img,.PlayerIcon-128) {
+    position: absolute !important;
+    grid-area: auto !important;
+    top: calc(var(--cover-height) - var(--avatar-overlap));
+    left: var(--hero-inset);
     z-index: 2;
-
     box-sizing: border-box;
-
     width: var(--avatar-size) !important;
     height: var(--avatar-size) !important;
-
-    min-width: var(--avatar-size);
-    max-width: 100%;
-
-    flex-shrink: 0;
-
-    margin:
-      calc(var(--avatar-size) / -2)
-      0
-      .25rem !important;
-
-    padding: 0 !important;
-
-    object-fit: cover;
-
-    border-radius: 50% !important;
-
-    border:
-      var(--avatar-border)
-      solid
-      var(--pd-surface) !important;
-
-    outline: none !important;
-
-    background-color: var(--pd-surface);
-
-    box-shadow:
-      0 6px 24px rgb(0 0 0 / .25);
-
-    transition: box-shadow .2s ease;
-  }
-
-  & .avatar-container > :is(
-    img,
-    .PlayerIcon-128
-  ):hover {
-    box-shadow:
-      0 6px 24px rgb(0 0 0 / .25),
-      0 0 0 3px var(--pd-accent);
-  }
-
-  /* Truong hop PlayerIcon chua the img */
-  & .avatar-container > .PlayerIcon-128 img {
-    width: 100% !important;
-    height: 100% !important;
-
-    border-radius: 50% !important;
-    object-fit: cover;
-  }
-
-  /* ========================================================
-     07. TEN NGUOI CHOI
-     ======================================================== */
-
-  & .avatar-container > .username {
-    font-size: clamp(1.4rem, 2.5vw, 2.1rem) !important;
-
-    font-weight: 750 !important;
-    line-height: 1.3;
-
-    letter-spacing: .3px;
-
-    max-width: 100%;
-
-    margin: .3rem 0 !important;
-    padding: 0 1rem;
-
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
-
-  & .avatar-container > .username a {
-    text-decoration: none;
-  }
-
-  & .avatar-container > .username a:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-
-  /* ========================================================
-     08. RANK BADGE CANH TEN
-     ======================================================== */
-
-  & .avatar-container .Player-rank {
-    display: inline-block;
-
-    font-size: .65em !important;
-    font-weight: 650;
-
-    vertical-align: middle;
-
-    padding: .2em .5em;
-    margin-inline: .15em;
-
-    color: var(--pd-accent);
-
-    background-color: var(--pd-soft);
-
-    border: 1px solid var(--pd-line);
-    border-radius: 7px;
-  }
-
-  /* ========================================================
-     09. THONG TIN BO SUNG
-     ======================================================== */
-
-  & .avatar-container :is(
-    .country-line,
-    .avatar-subtext
-  ) {
-    color: var(--pd-muted);
-    font-size: .95rem;
-    line-height: 1.5;
-  }
-
-  /* ========================================================
-     10. CAC NUT THAO TAC
-     ======================================================== */
-
-  & .avatar-buttons {
-    display: flex !important;
-    flex-wrap: wrap;
-
-    justify-content: center;
-    align-items: center;
-
-    gap: .5rem;
-
-    max-width: 100%;
-
-    padding: .5rem .75rem;
-    margin-top: .25rem;
-  }
-
-  & .avatar-buttons :is(
-    button,
-    .btn,
-    .Button
-  ) {
-    border-radius: 9px !important;
-
-    transition:
-      background-color .15s ease,
-      border-color .15s ease;
-  }
-
-  /* ========================================================
-     11. BANG XEP HANG BEN DUOI PROFILE
-     ======================================================== */
-
-  & .ratings-container {
-    order: 1;
-
-    box-sizing: border-box;
-
-    width: 100% !important;
-    max-width: 100% !important;
     min-width: 0 !important;
-
+    max-width: none !important;
+    padding: 0 !important;
     margin: 0 !important;
-
-    padding: clamp(.65rem, 2vw, 1.25rem) !important;
-
-    background-color: var(--pd-surface) !important;
-
-    border: 1px solid var(--pd-line) !important;
-    border-radius: var(--pd-radius) !important;
-
-    box-shadow: var(--pd-shadow);
-
-    overflow-x: auto;
-  }
-
-  & .ratings-container table {
-    width: 100%;
-
-    border-collapse: separate;
-    border-spacing: 4px;
-
-    font-variant-numeric: tabular-nums;
-  }
-
-  & .ratings-container th {
-    font-weight: 650;
-    color: var(--pd-muted);
-  }
-
-  & .ratings-container td {
-    padding: .5rem;
-
-    border-radius: 7px;
-
-    transition: background-color .15s ease;
-  }
-
-  & .ratings-container td:hover {
-    background-color: var(--pd-soft);
-  }
-
-  /* ========================================================
-     12. BIEU DO RATING
-     ======================================================== */
-
-  & > .ratings-row {
-    width: 100%;
-
-    margin-top: var(--pd-gap);
-
-    min-width: 0;
-  }
-
-  & > .ratings-row > .ratings-chart {
-    box-sizing: border-box;
-
-    width: 100% !important;
-    max-width: 100% !important;
-
-    padding: clamp(.5rem, 1vw, 1rem);
-
-    min-width: 0;
-  }
-
-  /* Giu nguyen mau va chuc nang cua SVG */
-
-  /* ========================================================
-     13. CAC VAN DAU VA NOI DUNG KHAC
-     ======================================================== */
-
-  & > .row {
-    box-sizing: border-box;
-
-    min-width: 0;
-
-    margin-top: var(--pd-gap);
-  }
-
-  & > .row :is(
-    .active-games,
-    .dropped-games,
-    .no-active-games
-  ) {
-    padding: .75rem;
-  }
-
-  /* ========================================================
-     14. LICH SU THI DAU
-     ======================================================== */
-
-  & :is(
-    .GameHistoryTable,
-    .ReviewsAndDemosTable
-  ) {
-    box-sizing: border-box;
-
-    min-width: 0;
-    max-width: 100%;
-
-    border-radius: 12px;
-
-    font-variant-numeric: tabular-nums;
-  }
-
-  & :is(
-    .GameHistoryTable,
-    .ReviewsAndDemosTable
-  ) table {
-    width: 100%;
-
-    border-collapse: separate;
-    border-spacing: 0;
-  }
-
-  & :is(
-    .GameHistoryTable,
-    .ReviewsAndDemosTable
-  ) th {
-    font-weight: 650;
-
-    border-bottom:
-      1px solid var(--pd-line);
-  }
-
-  & :is(
-    .GameHistoryTable,
-    .ReviewsAndDemosTable
-  ) td {
-    border-bottom:
-      1px solid var(--pd-line);
-  }
-
-  & :is(
-    .GameHistoryTable,
-    .ReviewsAndDemosTable
-  ) tbody tr:hover td {
-    background-color: color-mix(
-      in srgb,
-      var(--pd-accent) 6%,
-      transparent
-    );
-  }
-
-  /* ========================================================
-     15. TIEU DE CAC KHUNG
-     ======================================================== */
-
-  & :is(
-    .profile-card,
-    .ratings-container,
-    .Card
-  ) :is(h2, h3) {
-    font-weight: 650;
-    letter-spacing: .15px;
-  }
-
-  /* ========================================================
-     16. THANH CUON
-     ======================================================== */
-
-  & :is(
-    .ratings-container,
-    .GameHistoryTable,
-    .ReviewsAndDemosTable
-  ) {
-    scrollbar-width: thin;
-
-    scrollbar-color:
-      var(--pd-line)
-      transparent;
-  }
-
-  /* ========================================================
-     17. TABLET
-     ======================================================== */
-
-  @media (max-width: 1000px) {
-    & {
-      --cover-height: 280px;
-      --avatar-size: 138px;
-      --pd-gap: .8rem;
-    }
-  }
-
-  /* ========================================================
-     18. DIEN THOAI
-     ======================================================== */
-
-  @media (max-width: 700px) {
-    & {
-      --cover-height: 190px;
-      --avatar-size: 112px;
-      --avatar-border: 4px;
-
-      --pd-radius: 12px;
-      --pd-gap: .65rem;
-
-      padding-inline: .4rem !important;
-    }
-
-    & .avatar-container {
-      padding-bottom: 1rem !important;
-    }
-
-    & .avatar-container > .username {
-      font-size: 1.35rem !important;
-    }
-
-    & .avatar-buttons {
-      gap: .35rem;
-      padding-inline: .5rem;
-    }
-
-    & .ratings-container {
-      padding: .5rem !important;
-    }
-
-    & .ratings-container table {
-      border-spacing: 2px;
-    }
-
-    & .ratings-container td {
-      padding: .3rem;
-    }
-
-    & > .ratings-row > .ratings-chart {
-      padding: .35rem;
-    }
-  }
-
-  /* ========================================================
-     19. MAN HINH RAT NHO
-     ======================================================== */
-
-  @media (max-width: 380px) {
-    & {
-      --cover-height: 155px;
-      --avatar-size: 96px;
-    }
-  }
-
-  /* ========================================================
-     20. GIAM HIEU UNG NEU NGUOI DUNG YEU CAU
-     ======================================================== */
-
-  @media (prefers-reduced-motion: reduce) {
-    & .avatar-container > :is(
-      img,
-      .PlayerIcon-128
-    ),
-
-    & .avatar-buttons :is(
-      button,
-      .btn,
-      .Button
-    ),
-
-    & .ratings-container td {
-      transition: none !important;
-    }
-  }
-}
-
-/* ====================== END V4.1 ======================== */
+    border-radius: 50% !important;
+    border: 5px solid var(--pd-surface) !important;
