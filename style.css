@@ -94,3 +94,220 @@
     margin: 0 !important;
     border-radius: 50% !important;
     border: 5px solid var(--pd-surface) !important;
+    outline: none !important;
+    object-fit: cover;
+    background-size: cover !important;
+    background-position: center !important;
+    background-color: var(--pd-surface);
+    box-shadow: 0 3px 14px rgb(0 0 0 / .2);
+  }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container > .PlayerIcon-128 img { width: 100% !important; height: 100% !important; border-radius: 50%; object-fit: cover; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container > .username {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: clamp(1.35rem, 2.4vw, 2.15rem) !important;
+    font-weight: 750 !important;
+    line-height: 1.25;
+    margin: 0 !important;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container > .username a { text-decoration: none; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container > .username a:hover { text-decoration: underline; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container .Player-rank { font-size: .65em !important; vertical-align: middle; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container :is(.avatar-subtext,.country-line,.website-url) {
+    text-align: left;
+    color: var(--pd-muted);
+    overflow-wrap: anywhere;
+    justify-content: flex-start;
+  }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container > .avatar-buttons {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: .5rem;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-buttons button { border-radius: 7px !important; }
+  /* Native ratings grid uses divs, not HTML table elements. */
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-and-ratings-row > .ratings-container {
+    order: 1;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 24px !important;
+    margin: 0 !important;
+    overflow-x: auto;
+  }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .ratings-container .ratings-grid { width: 100%; margin: .6rem 0 !important; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .ratings-container .rating-entry { border-radius: 7px; padding: .3rem .15rem; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .ratings-container .rating-entry.active { border-color: var(--pd-accent); }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .ratings-row { width: 100%; min-width: 0; margin: var(--pd-gap) 0 0 !important; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .ratings-row:empty { margin: 0 !important; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .ratings-row > .ratings-chart { width: 100% !important; max-width: 100%; padding: 24px !important; }
+  /* About and active games occupy full width. History and Activity
+     start on the same grid row, with no hard-coded pixel offsets. */
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row:has(> .col-sm-8):has(> .col-sm-4) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+    grid-template-rows: repeat(5, auto);
+    align-items: start;
+    column-gap: var(--pd-gap);
+    row-gap: 0;
+    width: 100%;
+    min-width: 0;
+    margin: var(--pd-gap) 0 0 !important;
+    padding: 0 !important;
+  }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row:has(> .col-sm-8):has(> .col-sm-4) > .col-sm-8 { display: contents !important; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .Card:has(.about-container) { grid-column: 1 / -1; grid-row: 1; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > :is(.active-games,.no-active-games) { grid-column: 1 / -1; grid-row: 2; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .dropped-games { grid-column: 1 / -1; grid-row: 3; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .row:has(.GameHistoryTable) { grid-column: 1; grid-row: 4; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .row:has(:is(.review-history-table,.ReviewsAndDemosTable)) { grid-column: 1; grid-row: 5; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > :is(.Card,.active-games,.no-active-games,.dropped-games,.row) {
+    box-sizing: border-box;
+    width: 100% !important;
+    min-width: 0;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > :is(.active-games,.no-active-games,.dropped-games) { padding: 24px !important; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .row { padding: 0 !important; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .row > .col-sm-12 {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0;
+    padding: 0 !important;
+    margin: 0 !important;
+    flex: none !important;
+  }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row:has(> .col-sm-8):has(> .col-sm-4) > .col-sm-4 {
+    grid-column: 2;
+    grid-row: 4 / span 2;
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    align-self: start;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0;
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 0;
+  }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-4 > h2 { order: -2; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-4 > .activity-card { order: -1; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-4 > h2,
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .row > .col-sm-12 > h2 {
+    box-sizing: border-box;
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 0 0 16px !important;
+    padding: 0 !important;
+  }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-4 > div:empty { display: none; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-4 > .activity-card,
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .row > .col-sm-12 > .Card {
+    margin: 0 !important;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-4 > .activity-card { padding: 24px !important; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .activity-card h4 { margin: 0 0 .25rem; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .activity-card > div { margin-bottom: .85rem; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .activity-card > div:last-child { margin-bottom: 0; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .activity-card { overflow-wrap: anywhere; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.GameHistoryTable,.review-history-table,.ReviewsAndDemosTable) { max-width: 100%; min-width: 0; font-variant-numeric: tabular-nums; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.GameHistoryTable,.review-history-table,.ReviewsAndDemosTable) td { border-bottom: 1px solid var(--pd-line); }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.GameHistoryTable,.review-history-table,.ReviewsAndDemosTable) th { font-weight: 650; }
+  /* Preserve native win/loss backgrounds, chart colors, links and controls. */
+  @media (max-width: 950px) {
+    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) { --cover-height: 280px; --avatar-size: 138px; }
+    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container > .avatar-buttons { grid-column: 1 / -1; grid-row: auto; justify-content: flex-start; }
+    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row:has(> .col-sm-8):has(> .col-sm-4) { display: flex !important; flex-direction: column; align-items: stretch; }
+    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row:has(> .col-sm-8):has(> .col-sm-4) > .col-sm-4 { width: 100% !important; }
+}
+  @media (max-width: 600px) {
+    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) { --cover-height: 190px; --avatar-size: 112px; --avatar-overlap: 48px; --hero-inset: 12px; }
+    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-and-ratings-row > .avatar-container {
+      grid-template-columns: minmax(0,1fr);
+      min-height: 0;
+      padding: calc(var(--cover-height) + var(--avatar-size) - var(--avatar-overlap) + 12px) 12px 18px !important;
+      justify-items: center;
+      text-align: center;
+    }
+    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container > :is(img,.PlayerIcon-128) { left: calc(50% - var(--avatar-size) / 2); }
+    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container > .username { font-size: 1.35rem !important; grid-column: 1; }
+    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container :is(.avatar-subtext,.country-line,.website-url) { text-align: center; justify-content: center; }
+    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container > .avatar-buttons { justify-content: center; }
+    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .ratings-container .rating-entry { padding: .1rem; }
+}
+  /* V4.3: spacing on actual OGS containers; keep the chart and controls native. */
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .profile-card .ratings-container,
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .ratings-row > .ratings-chart,
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .Card,
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > :is(.active-games,.dropped-games,.no-active-games),
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .row > .col-sm-12 > .Card,
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-4 .Card {
+    box-sizing: border-box !important;
+    padding: 24px !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .profile-card .ratings-container > .ratings-title {
+    margin: 0 0 16px !important;
+    padding: 0 !important;
+    width: 100%;
+  }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .ratings-container .ratings-grid { margin: 0 0 12px !important; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .ratings-container .toggle-container { margin: 8px 0 0 !important; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .ratings-row:not(:has(.ratings-chart)) { display: none !important; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .ratings-row .graph-type-toggle { top: 19px !important; transform: translateX(24px); }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row:has(> .col-sm-8):has(> .col-sm-4)::before,
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row:has(> .col-sm-8):has(> .col-sm-4)::after,
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .row::before,
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .row::after { content: none !important; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > :is(.Card,.active-games,.dropped-games,.no-active-games),
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .row:has(.GameHistoryTable) { margin-bottom: 20px !important; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .row > .col-sm-12 > .Card { overflow-x: auto; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .row > .col-sm-12 > .Card > div { min-width: 0; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.GameHistoryTable,.review-history-table) :is(th,td) { padding: 7px 6px !important; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .GameHistoryTable-options { margin-bottom: 12px !important; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .row > .col-sm-12 > .Card .search { margin-bottom: 8px; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-4 > :is(h2,.activity-card) { align-self: stretch; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .activity-card > h4 { margin: 0 0 6px !important; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .activity-card > div { margin-bottom: 16px !important; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .activity-card > div:last-child { margin-bottom: 0 !important; }
+  /* An About card that only contains a stylesheet does not need decorative padding.
+     Do not hide the container or its contents: text can still remain visible. */
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .Card:has(.about-markdown :is(style,link[rel="stylesheet"])):not(:has(.about-markdown :is(p,h1,h2,h3,h4,h5,h6,ul,ol,blockquote,img,table,a,pre,iframe,video,hr))) {
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  @media (max-width: 950px) {
+    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row:has(> .col-sm-8):has(> .col-sm-4) { gap: 20px; }
+    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > :is(.Card,.active-games,.dropped-games,.no-active-games,.row) { margin-bottom: 0 !important; }
+}
+  @media (max-width: 700px) {
+    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) { --pd-gap: 14px; --pd-padding: 14px; }
+    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .profile-card .ratings-container,
+    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .ratings-row > .ratings-chart,
+    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .Card,
+    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > :is(.active-games,.dropped-games,.no-active-games),
+    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-8 > .row > .col-sm-12 > .Card,
+    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row > .col-sm-4 .Card { padding: 14px !important; }
+    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .ratings-row .graph-type-toggle { top: 9px !important; transform: translateX(14px); }
+    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row:has(> .col-sm-8):has(> .col-sm-4) { gap: 14px; }
+    .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.GameHistoryTable,.review-history-table) :is(th,td) { padding: 5px 4px !important; }
+}
+/* End V4.3 */
