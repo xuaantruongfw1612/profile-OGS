@@ -94,3 +94,142 @@
     width: auto !important;
     min-width: 0 !important;
     max-width: 100%;
+/* =========================================
+   OGS Profile Upgrade Patch
+   ID: 2013582
+   Cover + Avatar tròn + Rank xuống dưới
+   ========================================= */
+
+/* Giới hạn cho profile của bạn */
+body:has(a[href="/user/view/2013582"]),
+main:has(a[href="/user/view/2013582"]) {
+  --cover-height: 220px;
+  --cover-overlay-light: linear-gradient(to bottom, rgba(255,255,255,0.08), rgba(255,255,255,0.85));
+  --cover-overlay-dark: linear-gradient(to bottom, rgba(0,0,0,0.10), rgba(7,10,18,0.88));
+}
+
+/* 1) Ảnh bìa giả lập cho phần đầu profile */
+body:has(a[href="/user/view/2013582"]) .card:first-of-type,
+body:has(a[href="/user/view/2013582"]) .panel:first-of-type {
+  position: relative;
+  overflow: hidden;
+  padding-top: calc(var(--cover-height) + 18px) !important;
+}
+
+body:has(a[href="/user/view/2013582"]) .card:first-of-type::before,
+body:has(a[href="/user/view/2013582"]) .panel:first-of-type::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: var(--cover-height);
+  background-image:
+    var(--cover-overlay-light),
+    url("https://images.unsplash.com/photo-1527443154391-507e9dc6c5cc?auto=format&fit=crop&w=1600&q=80");
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px 12px 0 0;
+  z-index: 0;
+}
+
+body.dark:has(a[href="/user/view/2013582"]) .card:first-of-type::before,
+html.dark body:has(a[href="/user/view/2013582"]) .card:first-of-type::before,
+[data-theme="dark"] body:has(a[href="/user/view/2013582"]) .card:first-of-type::before,
+body.dark:has(a[href="/user/view/2013582"]) .panel:first-of-type::before,
+html.dark body:has(a[href="/user/view/2013582"]) .panel:first-of-type::before,
+[data-theme="dark"] body:has(a[href="/user/view/2013582"]) .panel:first-of-type::before {
+  background-image:
+    var(--cover-overlay-dark),
+    url("https://images.unsplash.com/photo-1527443154391-507e9dc6c5cc?auto=format&fit=crop&w=1600&q=80");
+}
+
+/* Nội dung phần đầu nổi lên trên cover */
+body:has(a[href="/user/view/2013582"]) .card:first-of-type > *,
+body:has(a[href="/user/view/2013582"]) .panel:first-of-type > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 2) Avatar tròn kiểu Facebook */
+body:has(a[href="/user/view/2013582"]) img[alt*="avatar"],
+body:has(a[href="/user/view/2013582"]) .avatar img,
+body:has(a[href="/user/view/2013582"]) [class*="avatar"] img,
+body:has(a[href="/user/view/2013582"]) .PlayerIcon img,
+body:has(a[href="/user/view/2013582"]) .user-image img {
+  width: 132px !important;
+  height: 132px !important;
+  object-fit: cover !important;
+  border-radius: 50% !important;
+  border: 4px solid rgba(255,255,255,0.96) !important;
+  box-shadow:
+    0 8px 20px rgba(15,23,42,0.18),
+    0 0 0 1px rgba(2,132,199,0.18) !important;
+  background: #fff !important;
+}
+
+body.dark:has(a[href="/user/view/2013582"]) img[alt*="avatar"],
+html.dark body:has(a[href="/user/view/2013582"]) img[alt*="avatar"],
+[data-theme="dark"] body:has(a[href="/user/view/2013582"]) img[alt*="avatar"],
+body.dark:has(a[href="/user/view/2013582"]) .avatar img,
+html.dark body:has(a[href="/user/view/2013582"]) .avatar img,
+[data-theme="dark"] body:has(a[href="/user/view/2013582"]) .avatar img,
+body.dark:has(a[href="/user/view/2013582"]) [class*="avatar"] img,
+html.dark body:has(a[href="/user/view/2013582"]) [class*="avatar"] img,
+[data-theme="dark"] body:has(a[href="/user/view/2013582"]) [class*="avatar"] img {
+  border-color: rgba(15,23,42,0.95) !important;
+  box-shadow:
+    0 10px 24px rgba(0,0,0,0.35),
+    0 0 0 1px rgba(56,189,248,0.25) !important;
+  background: #0f172a !important;
+}
+
+/* 3) Layout đầu profile: name / bio / stats */
+body:has(a[href="/user/view/2013582"]) .card:first-of-type,
+body:has(a[href="/user/view/2013582"]) .panel:first-of-type {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 16px !important;
+  align-items: flex-start !important;
+}
+
+/* 4) Đẩy khối xếp hạng / rating xuống dưới */
+body:has(a[href="/user/view/2013582"]) [class*="rank"],
+body:has(a[href="/user/view/2013582"]) [class*="rating"],
+body:has(a[href="/user/view/2013582"]) .ratings,
+body:has(a[href="/user/view/2013582"]) .ranking,
+body:has(a[href="/user/view/2013582"]) .rankings {
+  order: 20 !important;
+  width: 100% !important;
+  margin-top: 10px !important;
+}
+
+/* 5) Phần tên và thông tin cơ bản ưu tiên lên trên */
+body:has(a[href="/user/view/2013582"]) h1,
+body:has(a[href="/user/view/2013582"]) h2,
+body:has(a[href="/user/view/2013582"]) .username,
+body:has(a[href="/user/view/2013582"]) .user-name {
+  order: 2 !important;
+  width: auto !important;
+}
+
+/* 6) Mobile */
+@media (max-width: 700px) {
+  body:has(a[href="/user/view/2013582"]),
+  main:has(a[href="/user/view/2013582"]) {
+    --cover-height: 160px;
+  }
+
+  body:has(a[href="/user/view/2013582"]) img[alt*="avatar"],
+  body:has(a[href="/user/view/2013582"]) .avatar img,
+  body:has(a[href="/user/view/2013582"]) [class*="avatar"] img,
+  body:has(a[href="/user/view/2013582"]) .PlayerIcon img,
+  body:has(a[href="/user/view/2013582"]) .user-image img {
+    width: 104px !important;
+    height: 104px !important;
+  }
+
+  body:has(a[href="/user/view/2013582"]) .card:first-of-type,
+  body:has(a[href="/user/view/2013582"]) .panel:first-of-type {
+    gap: 12px !important;
+    padding-top: calc(var(--cover-height) + 12px) !important;
+  }
+}
