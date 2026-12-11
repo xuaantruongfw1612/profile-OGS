@@ -35,7 +35,7 @@
   & {
     /* Cover */
     --cover-image: url("./wallpapers/eren_sea.jpg");
-    --cover-animated: url("./wallpapers/eren_cry.gif");
+    --cover-animated: url("./wallpapers/eren_hd.webp");
     --cover-height: clamp(220px, 30vw, 450px);
     --cover-position: center 50%;
     --cover-glow-speed: 4s;
