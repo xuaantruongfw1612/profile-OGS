@@ -1,128 +1,96 @@
-/* ============================================================
-   OGS AZURE ZEN V2.0 | Profile-only stylesheet
-   Native text, controls, ranks and chart colors are preserved.
-   No remote images, fonts, animations or JavaScript.
-   ============================================================ */
+/* OGS Azure Zen V3.0 | Personal Edition | player 2013582
+   Paste raw CSS into OGS Plus Custom stylesheets.
+   Theme colors inherit from OGS, not the operating system.
+   Scope requires the actual profile header link. Editing mode intentionally
+   falls back to native styling because OGS replaces the link with an input.
+   No global selectors, external resources or JavaScript. */
 
-/* 1. Palette: safe neutral fallback, even on unknown OGS themes. */
-:is(#main-content, .container):has(.avatar-container):has(.about-container) {
-  --az-glow: rgba(14, 165, 233, .085);
-  --az-gold-glow: rgba(202, 138, 4, .045);
-  --az-grid: rgba(14, 165, 233, .065);
-  --az-border: rgba(14, 165, 233, .30);
-  --az-border-hover: rgba(14, 165, 233, .55);
-  --az-accent: #0ea5e9;
-  --az-gold: #ca8a04;
-  --az-shadow: 0 5px 20px rgba(15, 23, 42, .12);
-  --az-radius: 13px;
+.User:has(.profile-card .avatar-container .username a:is([href="/player/2013582"], [href^="/player/2013582/"], [href="/user/view/2013582"], [href^="/user/view/2013582/"])) {
+  --az-surface: var(--card-background-color, #ffffff);
+  --az-fg: var(--fg, #172536);
+  --az-accent: color-mix(in srgb, #087cba 62%, var(--az-fg) 38%);
+  --az-border: color-mix(in srgb, var(--az-accent) 25%, var(--az-surface));
+  --az-strong-border: color-mix(in srgb, var(--az-accent) 65%, var(--az-surface));
+  --az-soft: color-mix(in srgb, var(--az-accent) 7%, var(--az-surface));
+  --az-grid: color-mix(in srgb, var(--az-accent) 7%, transparent);
+  --az-divider: color-mix(in srgb, var(--az-fg) 12%, var(--az-surface));
+  --az-muted: color-mix(in srgb, var(--az-fg) 78%, var(--az-surface));
+  --az-radius: 14px;
+  --az-shadow: 0 4px 16px rgba(0, 0, 0, .10);
+  background-color: var(--az-soft) !important;
+  background-image: linear-gradient(var(--az-grid) 1px, transparent 1px), linear-gradient(90deg, var(--az-grid) 1px, transparent 1px), radial-gradient(ellipse at 92% 0%, color-mix(in srgb, var(--az-accent) 12%, var(--az-surface)), transparent 55%) !important;
+  background-size: 28px 28px, 28px 28px, 100% 100% !important;
+  border-radius: 0 0 20px 20px;
+  padding-bottom: 1.5rem;
 }
 
-/* Follow OGS's own theme classes, not the OS preference.
-   Unknown or accessibility themes keep their native surfaces. */
-:is(.light, .theme-light, [data-theme="light"], [data-theme="day"])
-  :is(#main-content, .container):has(.avatar-container):has(.about-container) {
-  --az-glow: rgba(2, 132, 199, .12);
-  --az-gold-glow: rgba(180, 83, 9, .055);
-  --az-grid: rgba(2, 132, 199, .075);
-  --az-border: rgba(2, 132, 199, .24);
-  --az-border-hover: rgba(2, 132, 199, .50);
-  --az-accent: #0369a1;
-  --az-gold: #a16207;
-  --az-shadow: 0 5px 20px rgba(15, 23, 42, .08);
-}
-
-:is(.dark, .theme-dark, [data-theme="dark"], [data-theme="night"])
-  :is(#main-content, .container):has(.avatar-container):has(.about-container) {
-  --az-glow: rgba(56, 189, 248, .12);
-  --az-gold-glow: rgba(251, 191, 36, .045);
-  --az-grid: rgba(56, 189, 248, .055);
-  --az-border: rgba(56, 189, 248, .28);
-  --az-border-hover: rgba(56, 189, 248, .60);
-  --az-accent: #38bdf8;
-  --az-gold: #fbbf24;
-  --az-shadow: 0 6px 22px rgba(0, 0, 0, .32);
-}
-
-/* 2. Go-board grid and soft light, over the native OGS background.
-   Only the deepest matching profile container receives the texture. */
-:is(#main-content, .container):has(.avatar-container):has(.about-container):not(:has(.container:has(.avatar-container):has(.about-container))) {
-  background-image:
-    radial-gradient(ellipse at 95% 0%, var(--az-glow), transparent 58%),
-    radial-gradient(ellipse at 0% 90%, var(--az-gold-glow), transparent 55%),
-    linear-gradient(var(--az-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--az-grid) 1px, transparent 1px) !important;
-  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px !important;
-  background-repeat: no-repeat, no-repeat, repeat, repeat;
-}
-
-/* 3. Profile cards. No forced surface or text colors. */
-:is(#main-content, .container):has(.avatar-container):has(.about-container)
-  :is(.card, .Card, .panel, .well, .about-container) {
+.User:has(.profile-card .avatar-container .username a:is([href="/player/2013582"], [href^="/player/2013582/"], [href="/user/view/2013582"], [href^="/user/view/2013582/"])) .profile-card,
+.User:has(.profile-card .avatar-container .username a:is([href="/player/2013582"], [href^="/player/2013582/"], [href="/user/view/2013582"], [href^="/user/view/2013582/"])) .ratings-chart,
+.User:has(.profile-card .avatar-container .username a:is([href="/player/2013582"], [href^="/player/2013582/"], [href="/user/view/2013582"], [href^="/user/view/2013582/"])) .Card:not(.next):not(.todo):not(.done) {
+  background-color: var(--az-surface) !important;
   border: 1px solid var(--az-border) !important;
   border-radius: var(--az-radius) !important;
-  box-shadow: var(--az-shadow);
-  transition: border-color 160ms ease, box-shadow 160ms ease;
+  box-shadow: var(--az-shadow) !important;
 }
 
-:is(#main-content, .container):has(.avatar-container):has(.about-container)
-  :is(.card, .Card, .panel, .well, .about-container):hover {
-  border-color: var(--az-border-hover) !important;
+.User:has(.profile-card .avatar-container .username a:is([href="/player/2013582"], [href^="/player/2013582/"], [href="/user/view/2013582"], [href^="/user/view/2013582/"])) .profile-card {
+  border-top: 3px solid var(--az-accent) !important;
+  background-image: radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--az-accent) 10%, transparent), transparent 65%);
+  padding: clamp(.65rem, 2vw, 1.4rem) !important;
 }
 
-/* 4. Player identity. Leave rank suffixes and badges intact. */
-:is(#main-content, .container):has(.avatar-container):has(.about-container)
-  .avatar-container .Player-username {
-  font-weight: 700;
-  letter-spacing: .02em;
-  text-decoration-color: var(--az-accent);
-  text-underline-offset: .19em;
+.User:has(.profile-card .avatar-container .username a:is([href="/player/2013582"], [href^="/player/2013582/"], [href="/user/view/2013582"], [href^="/user/view/2013582/"])) .avatar-and-ratings-row {
+  gap: 1rem;
 }
 
-:is(#main-content, .container):has(.avatar-container):has(.about-container)
-  .avatar-container :is(img.PlayerIcon, .PlayerIcon img, img.avatar) {
-  border-radius: 12px;
-  outline: 2px solid var(--az-border);
-  outline-offset: 3px;
-}
-
-/* 5. Section titles: subtle blue-to-gold underline, native text. */
-:is(#main-content, .container):has(.avatar-container):has(.about-container)
-  :is(h2, h3):not(.modal-title):not([role="button"]) {
-  background-image: linear-gradient(90deg, var(--az-accent), var(--az-gold) 65%, transparent);
-  background-size: min(100%, 110px) 2px;
-  background-repeat: no-repeat;
-  background-position: left bottom;
-  padding-bottom: .38em;
-  letter-spacing: .015em;
-}
-
-/* 6. About box: readable bio, no hiding or clipping. */
-:is(#main-content, .container):has(.avatar-container):has(.about-container)
-  .about-container {
-  padding: 12px;
-  overflow-wrap: anywhere;
-}
-
-:is(#main-content, .container):has(.avatar-container):has(.about-container)
-  .about-container :is(p, li, blockquote) {
-  line-height: 1.65;
-}
-
-:is(#main-content, .container):has(.avatar-container):has(.about-container)
-  .about-container img:not(.PlayerIcon) {
+.User:has(.profile-card .avatar-container .username a:is([href="/player/2013582"], [href^="/player/2013582/"], [href="/user/view/2013582"], [href^="/user/view/2013582/"])) .avatar-container {
+  box-sizing: border-box;
+  min-width: min(20rem, 100%) !important;
   max-width: 100%;
-  height: auto;
+  gap: .35rem;
 }
 
-/* 7. History tables: keep win/loss backgrounds and chart colors.
-   Use an inset accent on hover instead of recoloring table cells. */
-@media (hover: hover) {
-  :is(#main-content, .container):has(.avatar-container):has(.about-container)
-    tbody tr:hover > td:first-child {
-    box-shadow: inset 3px 0 var(--az-accent);
-  }
+.User:has(.profile-card .avatar-container .username a:is([href="/player/2013582"], [href^="/player/2013582/"], [href="/user/view/2013582"], [href^="/user/view/2013582/"])) .avatar-container .username {
+  font-size: clamp(1.1rem, 2vw, 1.45rem) !important;
+  font-weight: 750;
+  letter-spacing: .025em;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
 }
 
-/* 8. Small screens and reduced motion. Keep native table layout. */
-@media (max-width: 600px) {
-  :is(#main-content, .container):has(.avatar-container):has(.about-container) {
+.User:has(.profile-card .avatar-container .username a:is([href="/player/2013582"], [href^="/player/2013582/"], [href="/user/view/2013582"], [href^="/user/view/2013582/"])) .avatar-container > .PlayerIcon-128 {
+  border-radius: 50% !important;
+  box-sizing: border-box;
+  outline: 2px solid var(--az-accent);
+  outline-offset: 3px;
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--az-accent) 25%, transparent);
+  margin: .6rem 0 !important;
+  object-fit: cover;
+}
+
+.User:has(.profile-card .avatar-container .username a:is([href="/player/2013582"], [href^="/player/2013582/"], [href="/user/view/2013582"], [href^="/user/view/2013582/"])) .avatar-container :is(.avatar-subtext, .country-line) {
+  color: var(--az-muted);
+}
+
+.User:has(.profile-card .avatar-container .username a:is([href="/player/2013582"], [href^="/player/2013582/"], [href="/user/view/2013582"], [href^="/user/view/2013582/"])) .ratings-container {
+  min-width: 0;
+  max-width: 100%;
+  padding: .5rem 0;
+}
+
+.User:has(.profile-card .avatar-container .username a:is([href="/player/2013582"], [href^="/player/2013582/"], [href="/user/view/2013582"], [href^="/user/view/2013582/"])) .ratings-grid {
+  margin-right: 0 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.User:has(.profile-card .avatar-container .username a:is([href="/player/2013582"], [href^="/player/2013582/"], [href="/user/view/2013582"], [href^="/user/view/2013582/"])) .ratings-grid .rating-entry {
+  border-radius: 6px !important;
+  border-color: var(--az-divider);
+  background-color: var(--az-soft);
+}
+
+.User:has(.profile-card .avatar-container .username a:is([href="/player/2013582"], [href^="/player/2013582/"], [href="/user/view/2013582"], [href^="/user/view/2013582/"])) .ratings-grid .rating-entry.active {
+  border-color: var(--az-strong-border) !important;
+  background-color: color-mix(in srgb, var(--az-accent) 15%, var(--az-surface)) !important;
+  box-shadow: inset 0 0 0 1px var(--az-border);
