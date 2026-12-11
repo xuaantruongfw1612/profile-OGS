@@ -49,8 +49,8 @@
   & {
 
     /* Ảnh bìa */
-    --cover-image: url("./wallpapers/eren_sea.jpg");
-    --cover-animated: url("./wallpapers/eren_sea.gif");
+    /* --cover-image: url("./wallpapers/eren_sea.jpg"); */
+    --cover-animated: url("./wallpapers/eren_cry.gif");
 
     --cover-animation:
       ogs-cover-switch-2013582
@@ -60,7 +60,7 @@
     --cover-position: center 50%;
 
     /* Viền ánh sáng */
-    --cover-glow-speed: 6s;
+    --cover-glow-speed: 4s;
     --cover-border-width: 3px;
 
     /* Avatar */
