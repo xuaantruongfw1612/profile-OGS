@@ -1,96 +1,96 @@
-/* OGS Azure Zen V3.0 | Personal Edition | player 2013582
-   Paste raw CSS into OGS Plus Custom stylesheets.
-   Theme colors inherit from OGS, not the operating system.
-   Scope requires the actual profile header link. Editing mode intentionally
-   falls back to native styling because OGS replaces the link with an input.
-   No global selectors, external resources or JavaScript. */
+/* OGS Player Dashboard V4.0 | 2013582
+   Paste the entire file into OGS Plus Custom stylesheets.
+   CSS only; no external assets, fake ratings, or hidden controls.
+   The native layout is restored while editing the username/profile.
+   Based on the OGS User, AvatarCard, GameHistoryTable and ReviewsAndDemosTable components.
+*/
 
-.User:has(.profile-card .avatar-container .username a:is([href="/player/2013582"], [href^="/player/2013582/"], [href="/user/view/2013582"], [href^="/user/view/2013582/"])) {
-  --az-surface: var(--card-background-color, #ffffff);
-  --az-fg: var(--fg, #172536);
-  --az-accent: color-mix(in srgb, #087cba 62%, var(--az-fg) 38%);
-  --az-border: color-mix(in srgb, var(--az-accent) 25%, var(--az-surface));
-  --az-strong-border: color-mix(in srgb, var(--az-accent) 65%, var(--az-surface));
-  --az-soft: color-mix(in srgb, var(--az-accent) 7%, var(--az-surface));
-  --az-grid: color-mix(in srgb, var(--az-accent) 7%, transparent);
-  --az-divider: color-mix(in srgb, var(--az-fg) 12%, var(--az-surface));
-  --az-muted: color-mix(in srgb, var(--az-fg) 78%, var(--az-surface));
-  --az-radius: 14px;
-  --az-shadow: 0 4px 16px rgba(0, 0, 0, .10);
-  background-color: var(--az-soft) !important;
-  background-image: linear-gradient(var(--az-grid) 1px, transparent 1px), linear-gradient(90deg, var(--az-grid) 1px, transparent 1px), radial-gradient(ellipse at 92% 0%, color-mix(in srgb, var(--az-accent) 12%, var(--az-surface)), transparent 55%) !important;
-  background-size: 28px 28px, 28px 28px, 100% 100% !important;
-  border-radius: 0 0 20px 20px;
-  padding-bottom: 1.5rem;
-}
+/* Modern Chromium / Firefox: native CSS nesting. */
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) {
+  /* 01. Palette: derive from OGS theme tokens rather than OS preference. */
+  & {
+    --pd-surface: var(--card-background-color, var(--bg, #fff));
+    --pd-fg: var(--fg, #172536);
+    --pd-accent: color-mix(in srgb, #1492c9 62%, var(--pd-fg));
+    --pd-gold: color-mix(in srgb, #bf8b35 66%, var(--pd-fg));
+    --pd-muted: color-mix(in srgb, var(--pd-fg) 76%, var(--pd-surface));
+    --pd-line: color-mix(in srgb, var(--pd-accent) 24%, var(--pd-surface));
+    --pd-soft: color-mix(in srgb, var(--pd-accent) 7%, var(--pd-surface));
+    --pd-grid: color-mix(in srgb, var(--pd-accent) 6%, transparent);
+    --pd-shadow: 0 4px 20px rgb(0 0 0 / .10);
+    --pd-gap: clamp(.6rem, 1.4vw, 1.1rem);
+    box-sizing: border-box;
+    width: min(100%, 1560px) !important;
+    max-width: 1560px !important;
+    margin-inline: auto;
+    padding-inline: clamp(.5rem, 1.5vw, 1.4rem) !important;
+    padding-bottom: 1.5rem;
+    background-color: var(--pd-soft);
+    background-image: radial-gradient(ellipse at top right, color-mix(in srgb, var(--pd-accent) 13%, transparent), transparent 55%), linear-gradient(var(--pd-grid) 1px, transparent 1px), linear-gradient(90deg, var(--pd-grid) 1px, transparent 1px);
+    background-size: 100% 100%, 32px 32px, 32px 32px;
+    border-radius: 0 0 18px 18px;
+  }
 
-.User:has(.profile-card .avatar-container .username a:is([href="/player/2013582"], [href^="/player/2013582/"], [href="/user/view/2013582"], [href^="/user/view/2013582/"])) .profile-card,
-.User:has(.profile-card .avatar-container .username a:is([href="/player/2013582"], [href^="/player/2013582/"], [href="/user/view/2013582"], [href^="/user/view/2013582/"])) .ratings-chart,
-.User:has(.profile-card .avatar-container .username a:is([href="/player/2013582"], [href^="/player/2013582/"], [href="/user/view/2013582"], [href^="/user/view/2013582/"])) .Card:not(.next):not(.todo):not(.done) {
-  background-color: var(--az-surface) !important;
-  border: 1px solid var(--az-border) !important;
-  border-radius: var(--az-radius) !important;
-  box-shadow: var(--az-shadow) !important;
-}
-
-.User:has(.profile-card .avatar-container .username a:is([href="/player/2013582"], [href^="/player/2013582/"], [href="/user/view/2013582"], [href^="/user/view/2013582/"])) .profile-card {
-  border-top: 3px solid var(--az-accent) !important;
-  background-image: radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--az-accent) 10%, transparent), transparent 65%);
-  padding: clamp(.65rem, 2vw, 1.4rem) !important;
-}
-
-.User:has(.profile-card .avatar-container .username a:is([href="/player/2013582"], [href^="/player/2013582/"], [href="/user/view/2013582"], [href^="/user/view/2013582/"])) .avatar-and-ratings-row {
-  gap: 1rem;
-}
-
-.User:has(.profile-card .avatar-container .username a:is([href="/player/2013582"], [href^="/player/2013582/"], [href="/user/view/2013582"], [href^="/user/view/2013582/"])) .avatar-container {
-  box-sizing: border-box;
-  min-width: min(20rem, 100%) !important;
-  max-width: 100%;
-  gap: .35rem;
-}
-
-.User:has(.profile-card .avatar-container .username a:is([href="/player/2013582"], [href^="/player/2013582/"], [href="/user/view/2013582"], [href^="/user/view/2013582/"])) .avatar-container .username {
-  font-size: clamp(1.1rem, 2vw, 1.45rem) !important;
-  font-weight: 750;
-  letter-spacing: .025em;
-  max-width: 100%;
-  overflow-wrap: anywhere;
-  text-align: center;
-}
-
-.User:has(.profile-card .avatar-container .username a:is([href="/player/2013582"], [href^="/player/2013582/"], [href="/user/view/2013582"], [href^="/user/view/2013582/"])) .avatar-container > .PlayerIcon-128 {
-  border-radius: 50% !important;
-  box-sizing: border-box;
-  outline: 2px solid var(--az-accent);
-  outline-offset: 3px;
-  box-shadow: 0 4px 16px color-mix(in srgb, var(--az-accent) 25%, transparent);
-  margin: .6rem 0 !important;
-  object-fit: cover;
-}
-
-.User:has(.profile-card .avatar-container .username a:is([href="/player/2013582"], [href^="/player/2013582/"], [href="/user/view/2013582"], [href^="/user/view/2013582/"])) .avatar-container :is(.avatar-subtext, .country-line) {
-  color: var(--az-muted);
-}
-
-.User:has(.profile-card .avatar-container .username a:is([href="/player/2013582"], [href^="/player/2013582/"], [href="/user/view/2013582"], [href^="/user/view/2013582/"])) .ratings-container {
-  min-width: 0;
-  max-width: 100%;
-  padding: .5rem 0;
-}
-
-.User:has(.profile-card .avatar-container .username a:is([href="/player/2013582"], [href^="/player/2013582/"], [href="/user/view/2013582"], [href^="/user/view/2013582/"])) .ratings-grid {
-  margin-right: 0 !important;
-  font-variant-numeric: tabular-nums;
-}
-
-.User:has(.profile-card .avatar-container .username a:is([href="/player/2013582"], [href^="/player/2013582/"], [href="/user/view/2013582"], [href^="/user/view/2013582/"])) .ratings-grid .rating-entry {
-  border-radius: 6px !important;
-  border-color: var(--az-divider);
-  background-color: var(--az-soft);
-}
-
-.User:has(.profile-card .avatar-container .username a:is([href="/player/2013582"], [href^="/player/2013582/"], [href="/user/view/2013582"], [href^="/user/view/2013582/"])) .ratings-grid .rating-entry.active {
-  border-color: var(--az-strong-border) !important;
-  background-color: color-mix(in srgb, var(--az-accent) 15%, var(--az-surface)) !important;
-  box-shadow: inset 0 0 0 1px var(--az-border);
+  /* 02. Profile hero: two balanced panels, native controls stay intact. */
+  & .profile-card {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  & .avatar-and-ratings-row {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+    gap: var(--pd-gap);
+    align-items: stretch;
+  }
+  & .avatar-and-ratings-row > .avatar-container:only-child { grid-column: 1 / -1; }
+  & .avatar-and-ratings-row > :is(.avatar-container,.ratings-container),
+  & > .ratings-row > .ratings-chart,
+  & > .row :is(.Card,.active-games,.dropped-games,.no-active-games) {
+    box-sizing: border-box;
+    background-color: var(--pd-surface) !important;
+    border: 1px solid var(--pd-line) !important;
+    border-radius: 14px !important;
+    box-shadow: var(--pd-shadow) !important;
+    min-width: 0;
+  }
+  & .avatar-container {
+    min-width: 0 !important;
+    max-width: 100%;
+    width: auto !important;
+    padding: 1rem .75rem !important;
+    gap: .45rem;
+    border-top: 3px solid var(--pd-accent) !important;
+    background-image: radial-gradient(ellipse at top, color-mix(in srgb, var(--pd-accent) 12%, transparent), transparent 75%);
+    text-align: center;
+  }
+  & .avatar-container > :is(img,.PlayerIcon-128) {
+    order: -1;
+    border-radius: 50% !important;
+    outline: 2px solid var(--pd-accent);
+    outline-offset: 4px;
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--pd-accent) 20%, transparent);
+    margin: .65rem 0;
+    max-width: 100%;
+    object-fit: cover;
+  }
+  & .avatar-container > .username {
+    font-size: clamp(1rem, 1.65vw, 1.45rem) !important;
+    font-weight: 750;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  & .avatar-container .Player-rank {
+    display: inline-block;
+    font-size: .78em;
+    padding: .1em .4em;
+    background-color: var(--pd-soft);
+    border: 1px solid var(--pd-line);
+    border-radius: 6px;
+  }
+  & .avatar-container :is(.country-line,.avatar-subtext) { color: var(--pd-muted); }
+  & .avatar-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; }
+  & .ratings-container {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100%;
