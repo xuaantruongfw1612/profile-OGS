@@ -1,5 +1,8 @@
-
-/* OGS V4.7 - CONTINUOUS GIF | ID 2013582 */
+/* =====================================================
+   OGS V4.8 - ORBITAL LIGHT REFINED
+   Player ID: 2013582
+   Full replacement style.css
+   ===================================================== */
 
 @property --ogs-cover-angle-2013582 {
   syntax: "<angle>";
@@ -7,16 +10,14 @@
   initial-value: 0deg;
 }
 
-@keyframes ogs-cover-switch-2013582 {
-  0%, 10% { opacity: 0; }
-  18%, 48% { opacity: 1; }
-  58%, 100% { opacity: 0; }
-}
-
 @keyframes ogs-cover-orbit-2013582 {
   from { --ogs-cover-angle-2013582: 0deg; }
-  to { --ogs-cover-angle-2013582: 360deg; }
+  to   { --ogs-cover-angle-2013582: 360deg; }
 }
+
+/* =====================================================
+   01. GIỚI HẠN CHO PROFILE 2013582
+   ===================================================== */
 
 .User:has(
   .profile-card .avatar-container > .username a:is(
@@ -27,45 +28,46 @@
   )
 ) {
 
-  /* 01. CAU HINH */
+  /* ===================================================
+     02. CẤU HÌNH CHUNG
+     =================================================== */
 
   & {
+    /* Cover */
     --cover-image: url("./wallpapers/eren_sea.jpg");
-    --cover-animated: url("./wallpapers/eren_hd.webp");
-
-    /* GIF hien thi lien tuc */
-    --cover-animation: none;
-
+    --cover-animated: url("./wallpapers/eren_cry.gif");
     --cover-height: clamp(220px, 30vw, 450px);
     --cover-position: center 50%;
-
     --cover-glow-speed: 4s;
     --cover-border-width: 3px;
 
-    --avatar-size: 156px;
+    /* Avatar */
+    --avatar-size: 128px;
     --avatar-overlap: 18px;
+    --avatar-focus-y: 28%;
+    --avatar-ring: 5px;
 
+    /* Layout */
+    --hero-inset: clamp(16px, 3vw, 36px);
+    --pd-gap: 20px;
+    --pd-padding: 24px;
+    --pd-radius: 12px;
+
+    /* Colors */
     --result-win-stronger: #169b52;
     --result-win-weaker: #28acb4;
     --result-loss-stronger: #f09a35;
     --result-loss-weaker: #dc4265;
     --result-neutral: #8996a6;
-
     --rating-line: #1492c9;
 
     --pd-surface: var(--card-background-color, var(--bg, #fff));
     --pd-fg: var(--fg, #172536);
-
     --pd-accent: color-mix(in srgb, #1492c9 62%, var(--pd-fg));
     --pd-muted: color-mix(in srgb, var(--pd-fg) 76%, var(--pd-surface));
     --pd-line: color-mix(in srgb, var(--pd-fg) 13%, var(--pd-surface));
     --pd-soft: color-mix(in srgb, var(--pd-fg) 4%, var(--pd-surface));
-
     --pd-shadow: 0 2px 10px rgb(0 0 0 / .07);
-    --pd-gap: 20px;
-    --pd-padding: 24px;
-    --pd-radius: 12px;
-    --hero-inset: clamp(16px, 3vw, 40px);
 
     box-sizing: border-box;
     width: min(100%, 1460px) !important;
@@ -76,7 +78,9 @@
     background: var(--pd-soft);
   }
 
-  /* 02. BO CUC PROFILE */
+  /* ===================================================
+     03. CARD CƠ BẢN
+     =================================================== */
 
   & .profile-card {
     margin: 0 !important;
@@ -106,7 +110,9 @@
     box-shadow: var(--pd-shadow) !important;
   }
 
-  /* 03. PROFILE HEADER */
+  /* ===================================================
+     04. HEADER PROFILE
+     =================================================== */
 
   & .avatar-and-ratings-row > .avatar-container {
     position: relative;
@@ -124,31 +130,37 @@
     min-width: 0 !important;
 
     min-height: calc(
-      var(--cover-height) + var(--avatar-size)
-      - var(--avatar-overlap) + 28px
+      var(--cover-height)
+      + var(--avatar-size)
+      - var(--avatar-overlap)
+      + 28px
     );
 
     padding:
-      calc(var(--cover-height) + 20px)
+      calc(var(--cover-height) + 18px)
       var(--hero-inset)
-      24px
-      calc(var(--hero-inset) + var(--avatar-size) + 22px)
+      22px
+      calc(var(--hero-inset) + var(--avatar-size) + 20px)
       !important;
 
     margin: 0 !important;
-    gap: .45rem 1rem;
+    gap: 0;
     text-align: left;
     overflow: visible;
     order: 0;
   }
 
-  /* 04. AVATAR */
-
   & .avatar-container > * {
     grid-column: 1 / -1;
     min-width: 0;
     max-width: 100%;
+    position: relative;
+    z-index: 2;
   }
+
+  /* ===================================================
+     05. AVATAR TRÒN NHỎ HƠN + FIT ẢNH TỐT HƠN
+     =================================================== */
 
   & .avatar-container > :is(img, .PlayerIcon-128) {
     position: absolute !important;
@@ -165,14 +177,16 @@
 
     padding: 0 !important;
     margin: 0 !important;
+    overflow: hidden;
 
     border-radius: 50% !important;
-    border: 5px solid var(--pd-surface) !important;
+    border: var(--avatar-ring) solid var(--pd-surface) !important;
     outline: none !important;
 
     object-fit: cover;
+    object-position: center var(--avatar-focus-y);
     background-size: cover !important;
-    background-position: center !important;
+    background-position: center var(--avatar-focus-y) !important;
     background-color: var(--pd-surface);
 
     box-shadow: 0 3px 14px rgb(0 0 0 / .2);
@@ -183,17 +197,22 @@
     height: 100% !important;
     border-radius: 50%;
     object-fit: cover;
+    object-position: center var(--avatar-focus-y);
   }
 
-  /* 05. TEN VA THONG TIN */
+  /* ===================================================
+     06. TÊN / QUỐC GIA / LINK - CHIA ĐỀU HƠN
+     =================================================== */
 
   & .avatar-container > .username {
     grid-column: 1;
     grid-row: 1;
-    font-size: clamp(1.35rem, 2.4vw, 2.15rem) !important;
+
+    font-size: clamp(1.3rem, 2.3vw, 2.05rem) !important;
     font-weight: 750 !important;
-    line-height: 1.25;
-    margin: 0 !important;
+    line-height: 1.22;
+    margin: 0 0 10px !important;
+
     white-space: normal;
     overflow-wrap: anywhere;
   }
@@ -211,36 +230,66 @@
     vertical-align: middle;
   }
 
-  & .avatar-container :is(
-    .avatar-subtext,
-    .country-line,
-    .website-url
-  ) {
+  & .avatar-container .country-line,
+  & .avatar-container .website-url,
+  & .avatar-container .avatar-subtext {
     text-align: left;
     color: var(--pd-muted);
     overflow-wrap: anywhere;
     justify-content: flex-start;
+    line-height: 1.45;
+    margin: 0 !important;
   }
 
-  /* 06. NUT THAO TAC */
+  & .avatar-container .country-line {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    margin-bottom: 10px !important;
+    min-height: 1.45em;
+  }
+
+  & .avatar-container .website-url {
+    display: block;
+    margin-bottom: 2px !important;
+  }
+
+  & .avatar-container .website-url a {
+    line-height: 1.45;
+    word-break: break-word;
+  }
+
+  & .avatar-container .avatar-subtext:not(.country-line):not(.website-url) {
+    margin-bottom: 8px !important;
+  }
+
+  /* ===================================================
+     07. NÚT CHỈNH SỬA / ACTION
+     =================================================== */
 
   & .avatar-container > .avatar-buttons {
     grid-column: 2;
     grid-row: 1;
+
     display: flex !important;
     flex-wrap: wrap;
     justify-content: flex-end;
-    align-items: center;
+    align-items: flex-start;
+    align-self: start;
+
     gap: .5rem;
     margin: 0 !important;
     padding: 0 !important;
   }
 
-  & .avatar-buttons button {
+  & .avatar-buttons button,
+  & .avatar-buttons .btn {
     border-radius: 7px !important;
   }
 
-  /* 07. ANH BIA VA VIEN SANG */
+  /* ===================================================
+     08. COVER + VIỀN SÁNG CHẠY QUANH BÌA
+     =================================================== */
 
   & .avatar-container::before,
   & .avatar-container::after {
@@ -257,17 +306,12 @@
       8px 8px;
 
     border: var(--cover-border-width) solid transparent;
-    background-origin: padding-box;
-    background-clip: padding-box;
     pointer-events: none;
   }
 
-  /* Anh tinh du phong va vien sang */
-
+  /* layer nền + viền sáng */
   & .avatar-container::before {
     z-index: 0;
-    --ogs-cover-angle-2013582: 0deg;
-    background-color: transparent;
 
     background-image:
       linear-gradient(
@@ -289,18 +333,28 @@
       );
 
     background-origin:
-      padding-box, padding-box,
-      padding-box, border-box;
+      padding-box,
+      padding-box,
+      padding-box,
+      border-box;
 
     background-clip:
-      padding-box, padding-box,
-      padding-box, border-box;
+      padding-box,
+      padding-box,
+      padding-box,
+      border-box;
 
     background-size:
-      cover, cover, 100% 100%, 100% 100%;
+      cover,
+      cover,
+      100% 100%,
+      100% 100%;
 
     background-position:
-      center, var(--cover-position), center, center;
+      center,
+      var(--cover-position),
+      center,
+      center;
 
     background-repeat: no-repeat;
 
@@ -314,8 +368,7 @@
       linear infinite;
   }
 
-  /* GIF luon hien thi */
-
+  /* layer gif/video-converted-webp */
   & .avatar-container::after {
     z-index: 1;
     background-color: transparent;
@@ -323,12 +376,12 @@
     background-position: var(--cover-position);
     background-size: cover;
     background-repeat: no-repeat;
-
     opacity: 1;
-    animation: var(--cover-animation);
   }
 
-  /* 08. BANG RATINGS */
+  /* ===================================================
+     09. RATINGS BOX
+     =================================================== */
 
   & .avatar-and-ratings-row > .ratings-container {
     order: 1;
@@ -353,7 +406,9 @@
     border-color: var(--pd-accent);
   }
 
-  /* 09. BIEU DO */
+  /* ===================================================
+     10. BIỂU ĐỒ RATINGS
+     =================================================== */
 
   & > .ratings-row {
     width: 100%;
@@ -371,7 +426,9 @@
     padding: 24px !important;
   }
 
-  /* 10. GAME HISTORY VA ACTIVITY */
+  /* ===================================================
+     11. GAME HISTORY + ACTIVITY LAYOUT
+     =================================================== */
 
   & > .row:has(> .col-sm-8):has(> .col-sm-4) {
     display: grid !important;
@@ -386,8 +443,7 @@
     padding: 0 !important;
   }
 
-  & > .row:has(> .col-sm-8):has(> .col-sm-4)
-  > .col-sm-8 {
+  & > .row:has(> .col-sm-8):has(> .col-sm-4) > .col-sm-8 {
     display: contents !important;
   }
 
@@ -396,8 +452,7 @@
     grid-row: 1;
   }
 
-  & > .row > .col-sm-8
-  > :is(.active-games, .no-active-games) {
+  & > .row > .col-sm-8 > :is(.active-games, .no-active-games) {
     grid-column: 1 / -1;
     grid-row: 2;
   }
@@ -412,14 +467,12 @@
     grid-row: 4;
   }
 
-  & > .row > .col-sm-8
-  > .row:has(:is(.review-history-table, .ReviewsAndDemosTable)) {
+  & > .row > .col-sm-8 > .row:has(:is(.review-history-table, .ReviewsAndDemosTable)) {
     grid-column: 1;
     grid-row: 5;
   }
 
-  & > .row > .col-sm-8
-  > :is(.Card, .active-games, .no-active-games, .dropped-games, .row) {
+  & > .row > .col-sm-8 > :is(.Card, .active-games, .no-active-games, .dropped-games, .row) {
     box-sizing: border-box;
     width: 100% !important;
     min-width: 0;
@@ -427,8 +480,7 @@
     margin: 0 !important;
   }
 
-  & > .row > .col-sm-8
-  > :is(.active-games, .no-active-games, .dropped-games) {
+  & > .row > .col-sm-8 > :is(.active-games, .no-active-games, .dropped-games) {
     padding: 24px !important;
   }
 
@@ -446,16 +498,19 @@
     flex: none !important;
   }
 
-  /* 11. ACTIVITY */
+  /* ===================================================
+     12. ACTIVITY
+     =================================================== */
 
-  & > .row:has(> .col-sm-8):has(> .col-sm-4)
-  > .col-sm-4 {
+  & > .row:has(> .col-sm-8):has(> .col-sm-4) > .col-sm-4 {
     grid-column: 2;
     grid-row: 4 / span 2;
+
     display: flex !important;
     flex-direction: column;
     align-items: stretch;
     align-self: start;
+
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0;
@@ -514,121 +569,217 @@
     overflow-wrap: anywhere;
   }
 
-  /* 12. BANG LICH SU */
+  /* ===================================================
+     13. TABLES
+     =================================================== */
 
-  & :is(
-    .GameHistoryTable,
-    .review-history-table,
-    .ReviewsAndDemosTable
-  ) {
+  & :is(.GameHistoryTable, .review-history-table, .ReviewsAndDemosTable) {
     max-width: 100%;
     min-width: 0;
     font-variant-numeric: tabular-nums;
   }
 
-  & :is(
-    .GameHistoryTable,
-    .review-history-table,
-    .ReviewsAndDemosTable
-  ) td {
+  & :is(.GameHistoryTable, .review-history-table, .ReviewsAndDemosTable) td {
     border-bottom: 1px solid var(--pd-line);
   }
 
-  & :is(
-    .GameHistoryTable,
-    .review-history-table,
-    .ReviewsAndDemosTable
-  ) th {
+  & :is(.GameHistoryTable, .review-history-table, .ReviewsAndDemosTable) th {
     font-weight: 650;
   }
 
-  /* 13. TABLET */
+  /* ===================================================
+     14. ABOUT CHỈ CHỨA LINK STYLE
+     =================================================== */
 
-  @media (max-width: 950px) {
-
-    & {
-      --cover-height: 280px;
-      --avatar-size: 138px;
-    }
-
-    & .avatar-container > .avatar-buttons {
-      grid-column: 1 / -1;
-      grid-row: auto;
-      justify-content: flex-start;
-    }
-
-    & > .row:has(> .col-sm-8):has(> .col-sm-4) {
-      display: flex !important;
-      flex-direction: column;
-      align-items: stretch;
-    }
-
-    & > .row:has(> .col-sm-8):has(> .col-sm-4)
-    > .col-sm-4 {
-      width: 100% !important;
-    }
+  & > .row > .col-sm-8 > .Card:has(
+    .about-markdown :is(style, link[rel="stylesheet"])
+  ):not(:has(
+    .about-markdown :is(
+      p,h1,h2,h3,h4,h5,h6,
+      ul,ol,blockquote,img,
+      table,a,pre,iframe,video,hr
+    )
+  )) {
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
   }
 
-  /* 14. MOBILE HEADER */
+  /* ===================================================
+     15. MÀU BIỂU ĐỒ
+     =================================================== */
 
-  @media (max-width: 600px) {
-
-    & {
-      --cover-height: 190px;
-      --avatar-size: 112px;
-      --avatar-overlap: 48px;
-      --hero-inset: 12px;
-    }
-
-    & .avatar-and-ratings-row > .avatar-container {
-      grid-template-columns: minmax(0, 1fr);
-      min-height: 0;
-
-      padding:
-        calc(
-          var(--cover-height) + var(--avatar-size)
-          - var(--avatar-overlap) + 12px
-        )
-        12px 18px !important;
-
-      justify-items: center;
-      text-align: center;
-    }
-
-    & .avatar-container > :is(img, .PlayerIcon-128) {
-      left: calc(50% - var(--avatar-size) / 2);
-    }
-
-    & .avatar-container > .username {
-      font-size: 1.35rem !important;
-      grid-column: 1;
-    }
-
-    & .avatar-container :is(
-      .avatar-subtext,
-      .country-line,
-      .website-url
-    ) {
-      text-align: center;
-      justify-content: center;
-    }
-
-    & .avatar-container > .avatar-buttons {
-      justify-content: center;
-    }
-
-    & .ratings-container .rating-entry {
-      padding: .1rem;
-    }
+  & :is(.RatingsChart, .RatingsChartByGame) {
+    --strong-win: var(--result-win-stronger);
+    --weak-win: var(--result-win-weaker);
+    --strong-loss: var(--result-loss-stronger);
+    --weak-loss: var(--result-loss-weaker);
+    --chart-line: var(--rating-line);
+    --chart-area: color-mix(in srgb, var(--rating-line) 18%, transparent);
   }
 
-  /* 15. PADDING VA KHOANG CACH */
+  & :is(.RatingsChart, .RatingsChartByGame) .rating.line {
+    stroke: var(--chart-line) !important;
+    fill: none !important;
+  }
+
+  & :is(.RatingsChart, .RatingsChartByGame) .area {
+    stroke: var(--chart-line) !important;
+    fill: var(--chart-area) !important;
+  }
+
+  & :is(.RatingsChart, .RatingsChartByGame) .deviation-area {
+    fill: var(--chart-area) !important;
+  }
+
+  & :is(.RatingsChart, .RatingsChartByGame) .strong-wins {
+    --result-color: var(--strong-win);
+  }
+
+  & :is(.RatingsChart, .RatingsChartByGame) .weak-wins {
+    --result-color: var(--weak-win);
+  }
+
+  & :is(.RatingsChart, .RatingsChartByGame) .strong-losses {
+    --result-color: var(--strong-loss);
+  }
+
+  & :is(.RatingsChart, .RatingsChartByGame) .weak-losses {
+    --result-color: var(--weak-loss);
+  }
+
+  & :is(.RatingsChart, .RatingsChartByGame) svg :is(
+    .strong-wins,
+    .weak-wins,
+    .strong-losses,
+    .weak-losses
+  ) {
+    fill: var(--result-color) !important;
+  }
+
+  & :is(.RatingsChart, .RatingsChartByGame) .win-loss-legend-block:is(
+    .strong-wins,
+    .weak-wins,
+    .strong-losses,
+    .weak-losses
+  ) {
+    background-color: var(--result-color) !important;
+    border-radius: 3px;
+  }
+
+  & :is(.RatingsChart, .RatingsChartByGame) .pie {
+    stroke: var(--pd-surface) !important;
+    stroke-width: 1.5px;
+  }
+
+  & :is(.RatingsChart, .RatingsChartByGame) .pie-title {
+    fill: var(--pd-fg) !important;
+    font-weight: 700;
+  }
+
+  & :is(.RatingsChart, .RatingsChartByGame) .win-loss-stats {
+    gap: 8px 12px;
+    margin-top: 12px;
+  }
+
+  & :is(.RatingsChart, .RatingsChartByGame) .win-loss-stats > div {
+    align-items: center;
+    gap: 4px;
+    min-width: 140px;
+    padding: 6px 8px;
+    border-radius: 7px;
+    background: var(--pd-soft);
+  }
+
+  /* ===================================================
+     16. MÀU LỊCH SỬ ĐẤU
+     =================================================== */
+
+  & .GameHistoryTable td.library-won-result-vs-stronger {
+    --result-color: var(--result-win-stronger);
+  }
+
+  & .GameHistoryTable td.library-won-result-vs-weaker {
+    --result-color: var(--result-win-weaker);
+  }
+
+  & .GameHistoryTable td.library-lost-result-vs-stronger {
+    --result-color: var(--result-loss-stronger);
+  }
+
+  & .GameHistoryTable td.library-lost-result-vs-weaker {
+    --result-color: var(--result-loss-weaker);
+  }
+
+  & .GameHistoryTable td:is(.library-won-result, .library-won-result-unranked) {
+    --result-color: var(--result-win-stronger);
+  }
+
+  & .GameHistoryTable td:is(.library-lost-result, .library-lost-result-unranked) {
+    --result-color: var(--result-loss-weaker);
+  }
+
+  & .GameHistoryTable td:is(
+    .library-won-result-vs-stronger,
+    .library-won-result-vs-weaker,
+    .library-lost-result-vs-stronger,
+    .library-lost-result-vs-weaker
+  ):not(.annulled) {
+    background-color:
+      color-mix(in srgb, var(--result-color) 32%, var(--pd-surface)) !important;
+    color: var(--pd-fg) !important;
+    box-shadow: inset 5px 0 0 var(--result-color);
+    border-radius: 6px;
+    font-weight: 700;
+    padding-inline-start: 10px !important;
+  }
+
+  & .GameHistoryTable td:is(
+    .library-won-result,
+    .library-lost-result,
+    .library-won-result-unranked,
+    .library-lost-result-unranked
+  ):not(.annulled) {
+    color:
+      color-mix(in srgb, var(--result-color) 50%, var(--pd-fg)) !important;
+    background-color: transparent !important;
+    font-weight: 650;
+  }
+
+  & .GameHistoryTable td.library-tie-result:not(.annulled) {
+    background-color:
+      color-mix(in srgb, var(--result-neutral) 14%, var(--pd-surface)) !important;
+    color: var(--pd-fg) !important;
+    box-shadow: inset 4px 0 0 var(--result-neutral);
+    border-radius: 6px;
+  }
+
+  & .GameHistoryTable td.annulled:is(
+    .library-tie-result,
+    .library-won-result,
+    .library-lost-result,
+    .library-won-result-vs-stronger,
+    .library-won-result-vs-weaker,
+    .library-lost-result-vs-stronger,
+    .library-lost-result-vs-weaker,
+    .library-won-result-unranked,
+    .library-lost-result-unranked
+  ) {
+    background-color: transparent !important;
+    box-shadow: none !important;
+    color: var(--pd-muted) !important;
+  }
+
+  /* ===================================================
+     17. SPACING CHUNG
+     =================================================== */
 
   & .profile-card .ratings-container,
   & > .ratings-row > .ratings-chart,
   & > .row > .col-sm-8 > .Card,
-  & > .row > .col-sm-8
-  > :is(.active-games, .dropped-games, .no-active-games),
+  & > .row > .col-sm-8 > :is(.active-games, .dropped-games, .no-active-games),
   & > .row > .col-sm-8 > .row > .col-sm-12 > .Card,
   & > .row > .col-sm-4 .Card {
     box-sizing: border-box !important;
@@ -667,8 +818,12 @@
     content: none !important;
   }
 
-  & > .row > .col-sm-8
-  > :is(.Card, .active-games, .dropped-games, .no-active-games),
+  & > .row > .col-sm-8 > :is(
+    .Card,
+    .active-games,
+    .dropped-games,
+    .no-active-games
+  ),
   & > .row > .col-sm-8 > .row:has(.GameHistoryTable) {
     margin-bottom: 20px !important;
   }
@@ -681,7 +836,7 @@
     min-width: 0;
   }
 
-  & :is(.GameHistoryTable, .review-history-table) :is(th,td) {
+  & :is(.GameHistoryTable, .review-history-table) :is(th, td) {
     padding: 7px 6px !important;
   }
 
@@ -693,7 +848,7 @@
     margin-bottom: 8px;
   }
 
-  & > .row > .col-sm-4 > :is(h2,.activity-card) {
+  & > .row > .col-sm-4 > :is(h2, .activity-card) {
     align-self: stretch;
   }
 
@@ -709,231 +864,50 @@
     margin-bottom: 0 !important;
   }
 
-  /* 16. ABOUT */
-
-  & > .row > .col-sm-8
-  > .Card:has(
-    .about-markdown :is(style, link[rel="stylesheet"])
-  ):not(:has(
-    .about-markdown :is(
-      p,h1,h2,h3,h4,h5,h6,
-      ul,ol,blockquote,img,
-      table,a,pre,iframe,video,hr
-    )
-  )) {
-    padding: 0 !important;
-    margin: 0 !important;
-    border: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-  }
-
-  /* 17. MAU BIEU DO */
-
-  & :is(.RatingsChart, .RatingsChartByGame) {
-    --strong-win: var(--result-win-stronger);
-    --weak-win: var(--result-win-weaker);
-    --strong-loss: var(--result-loss-stronger);
-    --weak-loss: var(--result-loss-weaker);
-    --chart-line: var(--rating-line);
-    --chart-area: color-mix(
-      in srgb,
-      var(--rating-line) 18%,
-      transparent
-    );
-  }
-
-  & :is(.RatingsChart, .RatingsChartByGame) .rating.line {
-    stroke: var(--chart-line) !important;
-    fill: none !important;
-  }
-
-  & :is(.RatingsChart, .RatingsChartByGame) .area {
-    stroke: var(--chart-line) !important;
-    fill: var(--chart-area) !important;
-  }
-
-  & :is(.RatingsChart, .RatingsChartByGame) .deviation-area {
-    fill: var(--chart-area) !important;
-  }
-
-  & :is(.RatingsChart, .RatingsChartByGame) .strong-wins {
-    --result-color: var(--strong-win);
-  }
-
-  & :is(.RatingsChart, .RatingsChartByGame) .weak-wins {
-    --result-color: var(--weak-win);
-  }
-
-  & :is(.RatingsChart, .RatingsChartByGame) .strong-losses {
-    --result-color: var(--strong-loss);
-  }
-
-  & :is(.RatingsChart, .RatingsChartByGame) .weak-losses {
-    --result-color: var(--weak-loss);
-  }
-
-  & :is(.RatingsChart, .RatingsChartByGame)
-  svg :is(
-    .strong-wins,
-    .weak-wins,
-    .strong-losses,
-    .weak-losses
-  ) {
-    fill: var(--result-color) !important;
-  }
-
-  & :is(.RatingsChart, .RatingsChartByGame)
-  .win-loss-legend-block:is(
-    .strong-wins,
-    .weak-wins,
-    .strong-losses,
-    .weak-losses
-  ) {
-    background-color: var(--result-color) !important;
-    border-radius: 3px;
-  }
-
-  & :is(.RatingsChart, .RatingsChartByGame) .pie {
-    stroke: var(--pd-surface) !important;
-    stroke-width: 1.5px;
-  }
-
-  & :is(.RatingsChart, .RatingsChartByGame) .pie-title {
-    fill: var(--pd-fg) !important;
-    font-weight: 700;
-  }
-
-  & :is(.RatingsChart, .RatingsChartByGame) .win-loss-stats {
-    gap: 8px 12px;
-    margin-top: 12px;
-  }
-
-  & :is(.RatingsChart, .RatingsChartByGame) .win-loss-stats > div {
-    align-items: center;
-    gap: 4px;
-    min-width: 140px;
-    padding: 6px 8px;
-    border-radius: 7px;
-    background: var(--pd-soft);
-  }
-
-  /* 18. MAU KET QUA LICH SU DAU */
-
-  & .GameHistoryTable td.library-won-result-vs-stronger {
-    --result-color: var(--result-win-stronger);
-  }
-
-  & .GameHistoryTable td.library-won-result-vs-weaker {
-    --result-color: var(--result-win-weaker);
-  }
-
-  & .GameHistoryTable td.library-lost-result-vs-stronger {
-    --result-color: var(--result-loss-stronger);
-  }
-
-  & .GameHistoryTable td.library-lost-result-vs-weaker {
-    --result-color: var(--result-loss-weaker);
-  }
-
-  & .GameHistoryTable td:is(
-    .library-won-result,
-    .library-won-result-unranked
-  ) {
-    --result-color: var(--result-win-stronger);
-  }
-
-  & .GameHistoryTable td:is(
-    .library-lost-result,
-    .library-lost-result-unranked
-  ) {
-    --result-color: var(--result-loss-weaker);
-  }
-
-  /* Ranked */
-
-  & .GameHistoryTable td:is(
-    .library-won-result-vs-stronger,
-    .library-won-result-vs-weaker,
-    .library-lost-result-vs-stronger,
-    .library-lost-result-vs-weaker
-  ):not(.annulled) {
-    background-color: color-mix(
-      in srgb,
-      var(--result-color) 32%,
-      var(--pd-surface)
-    ) !important;
-
-    color: var(--pd-fg) !important;
-    box-shadow: inset 5px 0 0 var(--result-color);
-    border-radius: 6px;
-    font-weight: 700;
-    padding-inline-start: 10px !important;
-  }
-
-  /* Unranked */
-
-  & .GameHistoryTable td:is(
-    .library-won-result,
-    .library-lost-result,
-    .library-won-result-unranked,
-    .library-lost-result-unranked
-  ):not(.annulled) {
-    color: color-mix(
-      in srgb,
-      var(--result-color) 50%,
-      var(--pd-fg)
-    ) !important;
-
-    background-color: transparent !important;
-    font-weight: 650;
-  }
-
-  /* Draw */
-
-  & .GameHistoryTable td.library-tie-result:not(.annulled) {
-    background-color: color-mix(
-      in srgb,
-      var(--result-neutral) 14%,
-      var(--pd-surface)
-    ) !important;
-
-    color: var(--pd-fg) !important;
-    box-shadow: inset 4px 0 0 var(--result-neutral);
-    border-radius: 6px;
-  }
-
-  /* Annulled */
-
-  & .GameHistoryTable td.annulled:is(
-    .library-tie-result,
-    .library-won-result,
-    .library-lost-result,
-    .library-won-result-vs-stronger,
-    .library-won-result-vs-weaker,
-    .library-lost-result-vs-stronger,
-    .library-lost-result-vs-weaker,
-    .library-won-result-unranked,
-    .library-lost-result-unranked
-  ) {
-    background-color: transparent !important;
-    box-shadow: none !important;
-    color: var(--pd-muted) !important;
-  }
-
-  /* 19. RESPONSIVE */
+  /* ===================================================
+     18. TABLET
+     =================================================== */
 
   @media (max-width: 950px) {
 
+    & {
+      --cover-height: 280px;
+      --avatar-size: 118px;
+      --avatar-focus-y: 26%;
+    }
+
+    & .avatar-container > .avatar-buttons {
+      grid-column: 1 / -1;
+      grid-row: auto;
+      justify-content: flex-start;
+      margin-top: 10px !important;
+    }
+
     & > .row:has(> .col-sm-8):has(> .col-sm-4) {
+      display: flex !important;
+      flex-direction: column;
+      align-items: stretch;
       gap: 20px;
     }
 
-    & > .row > .col-sm-8
-    > :is(.Card, .active-games, .dropped-games, .no-active-games, .row) {
+    & > .row:has(> .col-sm-8):has(> .col-sm-4) > .col-sm-4 {
+      width: 100% !important;
+    }
+
+    & > .row > .col-sm-8 > :is(
+      .Card,
+      .active-games,
+      .dropped-games,
+      .no-active-games,
+      .row
+    ) {
       margin-bottom: 0 !important;
     }
   }
+
+  /* ===================================================
+     19. MOBILE
+     =================================================== */
 
   @media (max-width: 700px) {
 
@@ -945,8 +919,7 @@
     & .profile-card .ratings-container,
     & > .ratings-row > .ratings-chart,
     & > .row > .col-sm-8 > .Card,
-    & > .row > .col-sm-8
-    > :is(.active-games, .dropped-games, .no-active-games),
+    & > .row > .col-sm-8 > :is(.active-games, .dropped-games, .no-active-games),
     & > .row > .col-sm-8 > .row > .col-sm-12 > .Card,
     & > .row > .col-sm-4 .Card {
       padding: 14px !important;
@@ -961,25 +934,73 @@
       gap: 14px;
     }
 
-    & :is(.GameHistoryTable, .review-history-table) :is(th,td) {
+    & :is(.GameHistoryTable, .review-history-table) :is(th, td) {
       padding: 5px 4px !important;
     }
   }
 
-  /* 20. REDUCED MOTION */
+  @media (max-width: 600px) {
 
-  @media (prefers-reduced-motion: reduce) {
-
-    & .avatar-container::before {
-      animation: none !important;
+    & {
+      --cover-height: 190px;
+      --avatar-size: 96px;
+      --avatar-overlap: 46px;
+      --avatar-focus-y: 24%;
+      --hero-inset: 12px;
     }
 
-    & .avatar-container::after {
-      content: none !important;
+    & .avatar-and-ratings-row > .avatar-container {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
+      padding:
+        calc(var(--cover-height) + var(--avatar-size) - var(--avatar-overlap) + 12px)
+        12px
+        18px !important;
+
+      justify-items: center;
+      text-align: center;
+    }
+
+    & .avatar-container > :is(img, .PlayerIcon-128) {
+      left: calc(50% - var(--avatar-size) / 2);
+    }
+
+    & .avatar-container > .username {
+      font-size: 1.28rem !important;
+      margin-bottom: 8px !important;
+      text-align: center;
+      grid-column: 1;
+    }
+
+    & .avatar-container .country-line,
+    & .avatar-container .website-url,
+    & .avatar-container .avatar-subtext {
+      text-align: center;
+      justify-content: center;
+    }
+
+    & .avatar-container .country-line {
+      margin-bottom: 8px !important;
+    }
+
+    & .avatar-container > .avatar-buttons {
+      justify-content: center;
+    }
+
+    & .ratings-container .rating-entry {
+      padding: .1rem;
+    }
+  }
+
+  /* ===================================================
+     20. REDUCED MOTION
+     =================================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+    & .avatar-container::before {
       animation: none !important;
-      background-image: none !important;
     }
   }
 }
 
-/* END V4.7 */
+/* ================= END V4.8 ================= */
