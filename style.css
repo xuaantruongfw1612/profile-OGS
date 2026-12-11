@@ -1,8 +1,22 @@
-/* OGS V4.3 - Facebook-inspired profile | ID 2013582
-   Replace style.css completely. Relative image URL assumes hosted CSS.
-   For CSS pasted into OGS Plus, replace it with an absolute image URL. */
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) {
+/* ==========================================================
+   OGS V4.5 - OCEAN GLOW / ANIMATED COVER
+   Player ID: 2013582 | Full replacement for style.css
+   No JavaScript. Keep the CSS file beside wallpapers/.
+   JPG is the fallback if the GIF is unavailable.
+   If pasting CSS into OGS Plus, use absolute image URLs.
+   ========================================================== */
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) {
+    /* Cover: relative to this hosted stylesheet. */
     --cover-image: url("./wallpapers/eren_sea.jpg");
+    --cover-animated: url("./wallpapers/eren_sea.gif");
+    --cover-animation: ogs-cover-switch-2013582 28s ease-in-out infinite;
+    --cover-glow: ogs-ocean-glow-2013582 6s ease-in-out infinite;
+    --result-win-stronger: #169b52;
+    --result-win-weaker: #28acb4;
+    --result-loss-stronger: #f09a35;
+    --result-loss-weaker: #dc4265;
+    --result-neutral: #8996a6;
+    --rating-line: #1492c9;
     --cover-height: clamp(220px, 30vw, 450px);
     --cover-position: center 50%;
     --avatar-size: 156px;
@@ -310,92 +324,151 @@
     .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) > .row:has(> .col-sm-8):has(> .col-sm-4) { gap: 14px; }
     .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.GameHistoryTable,.review-history-table) :is(th,td) { padding: 5px 4px !important; }
 }
-/* End V4.3 */
-/* OGS V4.4 - Ocean Glow | 2013582
-   Append after V4.3. No JS, no layout changes. */
 
-/* 1. Color palette for both rating chart modes. */
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) {
-  --ocean-blue: #169cce;
-  --ocean-strong-win: #168762;
-  --ocean-weak-win: #79c9ac;
-  --ocean-strong-loss: #e99589;
-  --ocean-weak-loss: #d14d63;
-  --strong-win: var(--ocean-strong-win);
-  --weak-win: var(--ocean-weak-win);
-  --strong-loss: var(--ocean-strong-loss);
-  --weak-loss: var(--ocean-weak-loss);
-  --chart-line: color-mix(in srgb, var(--ocean-blue) 85%, var(--pd-fg));
-  --chart-area: color-mix(in srgb, var(--ocean-blue) 17%, transparent);
-}
 
-/* 2. Match chart line and shaded area, leave axes and data intact. */
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.RatingsChart,.RatingsChartByGame) .area {
-  stroke: var(--chart-line) !important;
-  fill: var(--chart-area) !important;
-}
 
-/* 3. Result colors, derived from OGS's own result classes. */
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .GameHistoryTable td:is(.library-won-result,.library-won-result-vs-stronger,.library-won-result-unranked) {
-  --result-color: var(--ocean-strong-win);
-}
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .GameHistoryTable td.library-won-result-vs-weaker {
-  --result-color: var(--ocean-weak-win);
-}
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .GameHistoryTable td:is(.library-lost-result,.library-lost-result-vs-weaker,.library-lost-result-unranked) {
-  --result-color: var(--ocean-weak-loss);
-}
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .GameHistoryTable td.library-lost-result-vs-stronger {
-  --result-color: var(--ocean-strong-loss);
-}
-
-/* Ranked results: a soft background and colored accent. */
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .GameHistoryTable td:is(.library-won-result-vs-stronger,.library-won-result-vs-weaker,.library-lost-result-vs-stronger,.library-lost-result-vs-weaker):not(.annulled) {
-  background-color: color-mix(in srgb, var(--result-color) 16%, var(--pd-surface)) !important;
-  color: color-mix(in srgb, var(--result-color) 28%, var(--pd-fg)) !important;
-  box-shadow: inset 3px 0 0 var(--result-color);
-  border-radius: 6px;
-  font-weight: 600;
-}
-/* Other wins/losses: text only, do not imply ranked status. */
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .GameHistoryTable td:is(.library-won-result,.library-lost-result,.library-won-result-unranked,.library-lost-result-unranked):not(.annulled) {
-  color: color-mix(in srgb, var(--result-color) 40%, var(--pd-fg)) !important;
-  font-weight: 600;
-}
-
-/* 4. Slow cyan glow, confined to the existing cover. */
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container::before {
+/* 01. Keep static image under a transparent GIF layer. */
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container::before,
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container::after {
   box-sizing: border-box;
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: var(--cover-height);
+  border-radius: var(--pd-radius) var(--pd-radius) 8px 8px;
   border: 1px solid rgb(56 189 248 / .65);
-  box-shadow: inset 0 0 10px rgb(56 189 248 / .20), 0 0 5px rgb(56 189 248 / .15);
-  animation: ogs-ocean-glow-2013582 6s ease-in-out infinite;
+  box-shadow: inset 0 0 12px rgb(56 189 248 / .24);
   pointer-events: none;
+}
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container::before {
+  z-index: 0;
+  animation: var(--cover-glow);
+}
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container::after {
+  content: "";
+  z-index: 1;
+  background-color: transparent;
+  background-image: var(--cover-animated);
+  background-position: var(--cover-position);
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 1;
+  animation: var(--cover-animation), var(--cover-glow);
+}
+/* The existing absolute avatar stays above both cover layers. */
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container > :is(img,.PlayerIcon-128) { z-index: 3; }
+
+/* JPG 0-2.8 s; fade in GIF; GIF 5-13.4 s; fade out; JPG. */
+@keyframes ogs-cover-switch-2013582 {
+  0%, 10% { opacity: 0; }
+  18%, 48% { opacity: 1; }
+  58%, 100% { opacity: 0; }
 }
 @keyframes ogs-ocean-glow-2013582 {
   0%, 100% {
     border-color: rgb(56 189 248 / .4);
-    box-shadow: inset 0 0 8px rgb(56 189 248 / .12), 0 0 4px rgb(56 189 248 / .10);
+    box-shadow: inset 0 0 8px rgb(56 189 248 / .15);
   }
   50% {
     border-color: rgb(125 211 252 / .95);
-    box-shadow: inset 0 0 18px rgb(56 189 248 / .30), 0 0 10px rgb(56 189 248 / .25);
+    box-shadow: inset 0 0 18px rgb(56 189 248 / .38);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container::before {
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container::before { animation: none !important; }
+  .User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .avatar-container::after {
+    content: none !important;
     animation: none !important;
+    background-image: none !important;
   }
 }
 
-/* 5. Only the chosen decorative GIF in About, no intro card. */
-.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .about-markdown img[src*="/wallpapers/decor.gif"] {
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: min(100%, 640px);
-  max-height: 280px;
-  object-fit: contain;
-  margin: 0 auto;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px rgb(0 0 0 / .12);
+/* 02. Same result categories in both native rating chart modes.
+   OG.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) strong/weak refers to the effective opponent strength,
+   including handicap; the original data and labels stay intact. */
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.RatingsChart,.RatingsChartByGame) {
+  --strong-win: var(--result-win-stronger);
+  --weak-win: var(--result-win-weaker);
+  --strong-loss: var(--result-loss-stronger);
+  --weak-loss: var(--result-loss-weaker);
+  --chart-line: var(--rating-line);
+  --chart-area: color-mix(in srgb, var(--rating-line) 18%, transparent);
 }
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.RatingsChart,.RatingsChartByGame) .rating.line {
+  stroke: var(--chart-line) !important;
+  fill: none !important;
+}
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.RatingsChart,.RatingsChartByGame) .area {
+  stroke: var(--chart-line) !important;
+  fill: var(--chart-area) !important;
+}
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.RatingsChart,.RatingsChartByGame) .deviation-area {
+  fill: var(--chart-area) !important;
+}
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.RatingsChart,.RatingsChartByGame) .strong-wins { --result-color: var(--strong-win); }
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.RatingsChart,.RatingsChartByGame) .weak-wins { --result-color: var(--weak-win); }
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.RatingsChart,.RatingsChartByGame) .strong-losses { --result-color: var(--strong-loss); }
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.RatingsChart,.RatingsChartByGame) .weak-losses { --result-color: var(--weak-loss); }
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.RatingsChart,.RatingsChartByGame) svg :is(.strong-wins,.weak-wins,.strong-losses,.weak-losses) {
+  fill: var(--result-color) !important;
+}
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.RatingsChart,.RatingsChartByGame) .win-loss-legend-block:is(.strong-wins,.weak-wins,.strong-losses,.weak-losses) {
+  background-color: var(--result-color) !important;
+  border-radius: 3px;
+}
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.RatingsChart,.RatingsChartByGame) .pie {
+  stroke: var(--pd-surface) !important;
+  stroke-width: 1.5px;
+}
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.RatingsChart,.RatingsChartByGame) .pie-title {
+  fill: var(--pd-fg) !important;
+  font-weight: 700;
+}
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.RatingsChart,.RatingsChartByGame) .win-loss-stats {
+  gap: 8px 12px;
+  margin-top: 12px;
+}
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) :is(.RatingsChart,.RatingsChartByGame) .win-loss-stats > div {
+  align-items: center;
+  gap: 4px;
+  min-width: 140px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: var(--pd-soft);
+}
+
+/* 03. Game history: one palette for the chart and ranked results.
+   Unranked/unknown rating results retain the native text-only distinction.
+   OG.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) can use the tie class for annulled games, so keep it neutral. */
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .GameHistoryTable td.library-won-result-vs-stronger { --result-color: var(--result-win-stronger); }
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .GameHistoryTable td.library-won-result-vs-weaker { --result-color: var(--result-win-weaker); }
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .GameHistoryTable td.library-lost-result-vs-stronger { --result-color: var(--result-loss-stronger); }
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .GameHistoryTable td.library-lost-result-vs-weaker { --result-color: var(--result-loss-weaker); }
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .GameHistoryTable td:is(.library-won-result,.library-won-result-unranked) { --result-color: var(--result-win-stronger); }
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .GameHistoryTable td:is(.library-lost-result,.library-lost-result-unranked) { --result-color: var(--result-loss-weaker); }
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .GameHistoryTable td:is(.library-won-result-vs-stronger,.library-won-result-vs-weaker,.library-lost-result-vs-stronger,.library-lost-result-vs-weaker):not(.annulled) {
+  background-color: color-mix(in srgb, var(--result-color) 32%, var(--pd-surface)) !important;
+  color: var(--pd-fg) !important;
+  box-shadow: inset 5px 0 0 var(--result-color);
+  border-radius: 6px;
+  font-weight: 700;
+  padding-inline-start: 10px !important;
+}
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .GameHistoryTable td:is(.library-won-result,.library-lost-result,.library-won-result-unranked,.library-lost-result-unranked):not(.annulled) {
+  color: color-mix(in srgb, var(--result-color) 50%, var(--pd-fg)) !important;
+  background-color: transparent !important;
+  font-weight: 650;
+}
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .GameHistoryTable td.library-tie-result:not(.annulled) {
+  background-color: color-mix(in srgb, var(--result-neutral) 14%, var(--pd-surface)) !important;
+  color: var(--pd-fg) !important;
+  box-shadow: inset 4px 0 0 var(--result-neutral);
+  border-radius: 6px;
+}
+/* Preserve native annulled opacity and moderation flags. */
+.User:has(.profile-card .avatar-container > .username a:is([href="/player/2013582"],[href^="/player/2013582/"],[href="/user/view/2013582"],[href^="/user/view/2013582/"])) .GameHistoryTable td.annulled:is(.library-tie-result,.library-won-result,.library-lost-result,.library-won-result-vs-stronger,.library-won-result-vs-weaker,.library-lost-result-vs-stronger,.library-lost-result-vs-weaker,.library-won-result-unranked,.library-lost-result-unranked) {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--pd-muted) !important;
+}
+/* END V4.5 */
