@@ -1,131 +1,128 @@
-/* =========================================================
-   CUSTOM PROFILE THEME CHO OGS (Tương thích Theme Trắng & Đen)
-   Tự động đổi màu theo cài đặt Sáng / Tối của người xem trên OGS
-   ========================================================= */
+/* ============================================================
+   OGS AZURE ZEN V2.0 | Profile-only stylesheet
+   Native text, controls, ranks and chart colors are preserved.
+   No remote images, fonts, animations or JavaScript.
+   ============================================================ */
 
-/* 1. BẢNG MÀU MẶC ĐỊNH: THEME TRẮNG (LIGHT MODE) */
-:root {
-  --bg-base: #f4f6fa;
-  --bg-gradient: radial-gradient(circle at top right, #e0f2fe 0%, #f4f6fa 55%, #e2e8f0 100%);
-  --grid-line: rgba(14, 116, 144, 0.07);
-  --card-bg: rgba(255, 255, 255, 0.88);
-  --card-border: rgba(2, 132, 199, 0.22);
-  --card-border-hover: rgba(2, 132, 199, 0.55);
-  --card-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-  --text-main: #0f172a;
-  --text-muted: #475569;
-  --accent: #0284c7;
-  --accent-hover: #0369a1;
-  --highlight: #b45309;
-  --highlight-border: rgba(180, 83, 9, 0.25);
-  --row-hover: rgba(2, 132, 199, 0.06);
-  --row-divider: rgba(15, 23, 42, 0.08);
-  --scroll-track: #e2e8f0;
-  --scroll-thumb: #94a3b8;
+/* 1. Palette: safe neutral fallback, even on unknown OGS themes. */
+:is(#main-content, .container):has(.avatar-container):has(.about-container) {
+  --az-glow: rgba(14, 165, 233, .085);
+  --az-gold-glow: rgba(202, 138, 4, .045);
+  --az-grid: rgba(14, 165, 233, .065);
+  --az-border: rgba(14, 165, 233, .30);
+  --az-border-hover: rgba(14, 165, 233, .55);
+  --az-accent: #0ea5e9;
+  --az-gold: #ca8a04;
+  --az-shadow: 0 5px 20px rgba(15, 23, 42, .12);
+  --az-radius: 13px;
 }
 
-/* 2. BẢNG MÀU KHI BẬT THEME ĐEN (DARK MODE TRÊN OGS) */
-body.dark,
-html.dark,
-[data-theme="dark"] {
-  --bg-base: #0b0f19;
-  --bg-gradient: radial-gradient(circle at top right, #172554 0%, #0b0f19 55%, #060911 100%);
-  --grid-line: rgba(56, 189, 248, 0.05);
-  --card-bg: rgba(17, 24, 39, 0.84);
-  --card-border: rgba(56, 189, 248, 0.28);
-  --card-border-hover: rgba(56, 189, 248, 0.6);
-  --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  --text-main: #f1f5f9;
-  --text-muted: #94a3b8;
-  --accent: #38bdf8;
-  --accent-hover: #7dd3fc;
-  --highlight: #fbbf24;
-  --highlight-border: rgba(251, 191, 36, 0.3);
-  --row-hover: rgba(56, 189, 248, 0.08);
-  --row-divider: rgba(148, 163, 184, 0.14);
-  --scroll-track: #060911;
-  --scroll-thumb: #1e293b;
+/* Follow OGS's own theme classes, not the OS preference.
+   Unknown or accessibility themes keep their native surfaces. */
+:is(.light, .theme-light, [data-theme="light"], [data-theme="day"])
+  :is(#main-content, .container):has(.avatar-container):has(.about-container) {
+  --az-glow: rgba(2, 132, 199, .12);
+  --az-gold-glow: rgba(180, 83, 9, .055);
+  --az-grid: rgba(2, 132, 199, .075);
+  --az-border: rgba(2, 132, 199, .24);
+  --az-border-hover: rgba(2, 132, 199, .50);
+  --az-accent: #0369a1;
+  --az-gold: #a16207;
+  --az-shadow: 0 5px 20px rgba(15, 23, 42, .08);
 }
 
-/* 3. NỀN TỔNG THỂ & LƯỚI BÀN CỜ MỜ */
-body {
-  background-color: var(--bg-base) !important;
+:is(.dark, .theme-dark, [data-theme="dark"], [data-theme="night"])
+  :is(#main-content, .container):has(.avatar-container):has(.about-container) {
+  --az-glow: rgba(56, 189, 248, .12);
+  --az-gold-glow: rgba(251, 191, 36, .045);
+  --az-grid: rgba(56, 189, 248, .055);
+  --az-border: rgba(56, 189, 248, .28);
+  --az-border-hover: rgba(56, 189, 248, .60);
+  --az-accent: #38bdf8;
+  --az-gold: #fbbf24;
+  --az-shadow: 0 6px 22px rgba(0, 0, 0, .32);
+}
+
+/* 2. Go-board grid and soft light, over the native OGS background.
+   Only the deepest matching profile container receives the texture. */
+:is(#main-content, .container):has(.avatar-container):has(.about-container):not(:has(.container:has(.avatar-container):has(.about-container))) {
   background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
-    var(--bg-gradient) !important;
-  background-size: 36px 36px, 36px 36px, cover !important;
-  background-attachment: fixed !important;
-  color: var(--text-main) !important;
+    radial-gradient(ellipse at 95% 0%, var(--az-glow), transparent 58%),
+    radial-gradient(ellipse at 0% 90%, var(--az-gold-glow), transparent 55%),
+    linear-gradient(var(--az-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--az-grid) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px !important;
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
 }
 
-/* 4. KHUNG THÔNG TIN, THẺ TIỂU SỬ & LỊCH SỬ ĐẤU */
-.card,
-.panel,
-.well,
-[class*="Card"],
-[class*="panel"] {
-  background: var(--card-bg) !important;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--card-border) !important;
-  border-radius: 12px !important;
-  box-shadow: var(--card-shadow) !important;
-  color: var(--text-main) !important;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+/* 3. Profile cards. No forced surface or text colors. */
+:is(#main-content, .container):has(.avatar-container):has(.about-container)
+  :is(.card, .Card, .panel, .well, .about-container) {
+  border: 1px solid var(--az-border) !important;
+  border-radius: var(--az-radius) !important;
+  box-shadow: var(--az-shadow);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
-.card:hover,
-.panel:hover {
-  border-color: var(--card-border-hover) !important;
+:is(#main-content, .container):has(.avatar-container):has(.about-container)
+  :is(.card, .Card, .panel, .well, .about-container):hover {
+  border-color: var(--az-border-hover) !important;
 }
 
-/* 5. TIÊU ĐỀ & VĂN BẢN (Giữ nguyên màu biểu đồ SVG và nút bấm) */
-h1, h2, h3, h4 {
-  color: var(--text-main) !important;
-  letter-spacing: 0.3px;
+/* 4. Player identity. Leave rank suffixes and badges intact. */
+:is(#main-content, .container):has(.avatar-container):has(.about-container)
+  .avatar-container .Player-username {
+  font-weight: 700;
+  letter-spacing: .02em;
+  text-decoration-color: var(--az-accent);
+  text-underline-offset: .19em;
 }
 
-h2, h3 {
-  border-bottom: 1px solid var(--card-border);
-  padding-bottom: 6px;
+:is(#main-content, .container):has(.avatar-container):has(.about-container)
+  .avatar-container :is(img.PlayerIcon, .PlayerIcon img, img.avatar) {
+  border-radius: 12px;
+  outline: 2px solid var(--az-border);
+  outline-offset: 3px;
 }
 
-.text-muted,
-small {
-  color: var(--text-muted) !important;
+/* 5. Section titles: subtle blue-to-gold underline, native text. */
+:is(#main-content, .container):has(.avatar-container):has(.about-container)
+  :is(h2, h3):not(.modal-title):not([role="button"]) {
+  background-image: linear-gradient(90deg, var(--az-accent), var(--az-gold) 65%, transparent);
+  background-size: min(100%, 110px) 2px;
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  padding-bottom: .38em;
+  letter-spacing: .015em;
 }
 
-/* 6. LIÊN KẾT (Không đè màu chữ của các nút .btn) */
-a:not(.btn) {
-  color: var(--accent) !important;
-  text-decoration: none;
-  transition: color 0.15s ease;
+/* 6. About box: readable bio, no hiding or clipping. */
+:is(#main-content, .container):has(.avatar-container):has(.about-container)
+  .about-container {
+  padding: 12px;
+  overflow-wrap: anywhere;
 }
 
-a:not(.btn):hover {
-  color: var(--accent-hover) !important;
-  text-decoration: underline;
+:is(#main-content, .container):has(.avatar-container):has(.about-container)
+  .about-container :is(p, li, blockquote) {
+  line-height: 1.65;
 }
 
-/* 7. BẢNG LỊCH SỬ VÁN ĐẤU & THỐNG KÊ */
-table {
-  color: var(--text-main) !important;
-  border-collapse: separate;
-  border-spacing: 0;
+:is(#main-content, .container):has(.avatar-container):has(.about-container)
+  .about-container img:not(.PlayerIcon) {
+  max-width: 100%;
+  height: auto;
 }
 
-th {
-  color: var(--highlight) !important;
-  border-bottom: 1px solid var(--highlight-border) !important;
+/* 7. History tables: keep win/loss backgrounds and chart colors.
+   Use an inset accent on hover instead of recoloring table cells. */
+@media (hover: hover) {
+  :is(#main-content, .container):has(.avatar-container):has(.about-container)
+    tbody tr:hover > td:first-child {
+    box-shadow: inset 3px 0 var(--az-accent);
+  }
 }
 
-td {
-  border-top: 1px solid var(--row-divider) !important;
-}
-
-tr:hover td {
-  background-color: var(--row-hover) !important;
-}
-
-/*
+/* 8. Small screens and reduced motion. Keep native table layout. */
+@media (max-width: 600px) {
+  :is(#main-content, .container):has(.avatar-container):has(.about-container) {
