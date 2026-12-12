@@ -2,15 +2,14 @@
 import json
 import time
 from collections import Counter
-from datetime import datetime, timedelta, timezone
-from html import escape
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urljoin, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
 # ==========================================
-# OGS V5.4 - INTERACTIVE ACTIVITY CALENDAR
+# OGS V5.6 - GITHUB STYLE CALENDAR
 # ==========================================
 
 PLAYER = 2013582
@@ -19,10 +18,16 @@ SITE = 'https://xuaantruongfw1612.github.io/profile-OGS'
 CALENDAR = SITE + '/public-stats/calendar.html'
 
 VN = timezone(timedelta(hours=7))
-DAYS, WEEKS = 365, 53
 OUT = Path('public-stats')
 
-LABELS = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN']
+WEEKS = 54
+SLOTS = 16
+
+ROOT = '.ogs-ghcal-2013582'
+
+LABELS = [
+    'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'
+]
 
 
 # ==========================================
@@ -30,10 +35,13 @@ LABELS = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN']
 # ==========================================
 
 def fetch(url):
+
     for attempt in range(4):
+
         try:
+
             req = Request(url, headers={
-                'User-Agent': 'OGS-Activity-Calendar/5.4',
+                'User-Agent': 'OGS-Activity-Calendar/5.6',
                 'Accept': 'application/json',
             })
 
@@ -53,6 +61,7 @@ def fetch(url):
             delay = 5 * 2**attempt
 
             if isinstance(exc, HTTPError):
+
                 retry = exc.headers.get('Retry-After', '')
 
                 if retry.isdigit():
@@ -65,11 +74,10 @@ def fetch(url):
 
 
 # ==========================================
-# 02. LICH SU THI DAU
+# 02. TOAN BO LICH SU DAU
 # ==========================================
 
 def collect(now):
-    start = now.date() - timedelta(days=DAYS - 1)
 
     query = urlencode({
         'source': 'play',
@@ -83,21 +91,19 @@ def collect(now):
 
     seen = set()
     visited = set()
-    rows = []
-    previous = None
+    counts = Counter()
 
-    for _ in range(200):
+    for _ in range(500):
 
         if url in visited:
             raise RuntimeError('Repeated pagination URL')
 
         visited.add(url)
+
         data = fetch(url)
 
         if not isinstance(data.get('results'), list) or 'next' not in data:
             raise RuntimeError('Unexpected API response')
-
-        older = False
 
         for game in data['results']:
 
@@ -108,21 +114,12 @@ def collect(now):
                 game['ended'].replace('Z', '+00:00')
             ).astimezone(VN)
 
-            if previous is not None and ended > previous:
-                raise RuntimeError(
-                    'API games are not sorted by end time'
-                )
+            gid = game['id']
 
-            previous = ended
-
-            if ended.date() < start:
-                older = True
+            if ended > now or gid in seen:
                 continue
 
-            if ended > now or game['id'] in seen:
-                continue
-
-            seen.add(game['id'])
+            seen.add(gid)
 
             outcome = str(
                 game.get('outcome') or ''
@@ -133,10 +130,10 @@ def collect(now):
             ):
                 continue
 
-            rows.append(ended)
+            counts[ended.date()] += 1
 
-        if older or not data['next']:
-            return rows
+        if not data['next']:
+            return counts
 
         nxt = urlsplit(urljoin(url, data['next']))
 
@@ -153,16 +150,23 @@ def collect(now):
             ''
         ))
 
-        time.sleep(1)
+        time.sleep(.5)
 
-    raise RuntimeError('Pagination limit reached')
+    raise RuntimeError(
+        'Pagination limit reached; refusing incomplete data'
+    )
 
 
-# ==========================================
-# 03. MUC DO HOAT DONG
-# ==========================================
+def quote(value):
+
+    return json.dumps(
+        str(value),
+        ensure_ascii=False
+    )
+
 
 def level(n):
+
     return (
         0 if n == 0 else
         1 if n == 1 else
@@ -173,141 +177,247 @@ def level(n):
 
 
 # ==========================================
-# 04. CSS LICH HOAT DONG
+# 03. CSS GITHUB STYLE
 # ==========================================
 
-SCOPE = f'table:has(> thead a[href="{CALENDAR}"])'
+CSS = '''
 
-BASE_CSS = '''
+@R@ {
 
-@S@ {
-  --cal-fg: var(--pd-fg, var(--fg, #233244));
   --cal-bg: var(--pd-surface, var(--bg, #fff));
+  --cal-fg: var(--pd-fg, var(--fg, #1f2328));
 
-  --cal-muted: color-mix(
-    in srgb, var(--cal-fg) 72%, var(--cal-bg)
+  --cal-line: color-mix(
+    in srgb, var(--cal-fg) 18%, var(--cal-bg)
   );
 
-  /* Mau lich hoat dong */
+  --cal-muted: color-mix(
+    in srgb, var(--cal-fg) 75%, var(--cal-bg)
+  );
+
+  /* Mau lich - Light theme */
 
   --cal-0: color-mix(
-    in srgb, var(--cal-fg) 12%, var(--cal-bg)
+    in srgb, var(--cal-fg) 9%, var(--cal-bg)
   );
 
   --cal-1: color-mix(
-    in srgb, #22995d 32%, var(--cal-bg)
+    in srgb, #40c463 32%, var(--cal-bg)
   );
 
   --cal-2: color-mix(
-    in srgb, #22995d 55%, var(--cal-bg)
+    in srgb, #30b452 65%, var(--cal-bg)
   );
 
-  --cal-3: color-mix(
-    in srgb, #22995d 78%, var(--cal-bg)
-  );
+  --cal-3: #30a14e;
+  --cal-4: #216e39;
 
-  --cal-4: #22995d;
+  /* Mau nam dang chon */
+
+  --cal-blue: #0969da;
 
   display: grid !important;
 
   grid-template-columns:
-    3.5rem repeat(53, minmax(12px, 1fr));
+    minmax(0, 1fr) 106px;
 
-  grid-template-rows:
-    28px 18px repeat(7, auto) 25px;
+  align-items: start;
+  gap: 16px;
 
-  gap: 3px;
-
-  box-sizing: border-box;
-  width: 100% !important;
-  max-width: 100%;
+  width: 100%;
   min-width: 0;
+
+  color: var(--cal-fg);
+
+  font: 13px/1.4 system-ui, sans-serif;
+}
+
+
+/* Dark theme */
+
+body.dark @R@,
+html.dark @R@,
+[data-theme="dark"] @R@ {
+
+  --cal-1: #0e4429;
+  --cal-2: #006d32;
+  --cal-3: #26a641;
+  --cal-4: #39d353;
+
+  --cal-blue: #1f6feb;
+}
+
+
+/* Lich ben trai */
+
+@R@ .gh-main {
+  min-width: 0;
+}
+
+
+@R@ .gh-main::before {
+
+  content: var(
+    --cal-readout,
+    var(--cal-title, 'Chưa có ván đấu')
+  );
+
+  display: block;
+
+  margin: 0 0 8px;
+
+  font-size: 13px;
+  min-height: 20px;
+
+  color: var(--cal-fg);
+}
+
+
+/* Khung lich */
+
+@R@ .gh-scroll {
 
   overflow-x: auto;
 
-  padding: 5px 3px 8px !important;
-  margin: 0 !important;
+  min-width: 0;
 
-  border: 0 !important;
-  background: transparent !important;
+  border: 1px solid var(--cal-line);
+  border-radius: 7px;
 
-  color: var(--cal-fg);
+  padding: 13px 12px 10px !important;
 
   scrollbar-width: thin;
 }
 
 
-/* Cau truc bang */
+/* Grid */
 
-@S@ :is(thead, tbody, tr) {
+@R@ table {
+
+  display: grid !important;
+
+  grid-template-columns:
+    28px repeat(
+      var(--cal-weeks,53),
+      minmax(8px,1fr)
+    );
+
+  grid-template-rows:
+    17px repeat(7,auto);
+
+  gap: 3px;
+
+  box-sizing: border-box;
+
+  width: 100% !important;
+
+  min-width: calc(
+    28px + var(--cal-weeks,53) * 11px
+  );
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  border: 0 !important;
+  background: transparent !important;
+}
+
+
+@R@ table :is(thead,tbody,tr) {
   display: contents !important;
 }
 
-@S@ :is(th, td) {
+
+@R@ table :is(th,td) {
+
   box-sizing: border-box;
 
-  padding: 0 !important;
+  width: auto !important;
+  min-width: 0;
+
   margin: 0 !important;
+  padding: 0 !important;
 
   border: 0 !important;
-
-  min-width: 0;
-  width: auto !important;
+  box-shadow: none !important;
 
   background: transparent !important;
-  box-shadow: none !important;
+
+  font: 11px/1.2 system-ui,sans-serif;
+
+  text-align: left;
+}
+
+
+/* Tu dong 53 hoac 54 tuan */
+
+@R@ table :is(th,td):last-child {
+  display: var(--cal-extra,none);
+}
+
+
+/* Nhan thang */
+
+@R@ thead th {
+
+  position: relative;
+
+  font-size: 0 !important;
+}
+
+
+@R@ thead th:not(:first-child)::after {
+
+  content: var(--month,'');
+
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  white-space: nowrap;
+
+  font: 10px/1.2 system-ui,sans-serif;
+
+  color: var(--cal-muted);
 }
 
 
 /* Thu trong tuan */
 
-@S@ :is(th, td):first-child {
-  font-size: 11px !important;
+@R@ tbody td:first-child {
+
   align-self: center;
-  white-space: nowrap;
-  color: var(--cal-muted);
-}
-
-
-/* Thang */
-
-@S@ thead th:not(:first-child) {
-  position: relative;
-  font-size: 0 !important;
-}
-
-@S@ thead th:not(:first-child)::after {
-  content: var(--cal-month, '');
-
-  position: absolute;
-  left: 0;
-  top: 0;
 
   color: var(--cal-muted);
-
-  font-size: 11px;
-  white-space: nowrap;
-}
-
-@S@ thead th:nth-last-child(-n+3)::after {
-  left: auto;
-  right: 0;
 }
 
 
-/* O lich */
+@R@ tbody tr:nth-child(even) td:first-child {
+  visibility: hidden;
+}
 
-@S@ tbody td:not(:first-child) {
+
+/* O ngay */
+
+@R@ tbody td:not(:first-child) {
+
   position: relative;
 
   aspect-ratio: 1;
 
-  background: var(--cal-cell, var(--cal-0)) !important;
+  border-radius: 2px;
 
-  border-radius: 3px;
+  visibility: var(--day-vis,hidden);
+
+  background:
+    var(--day-color,var(--cal-0)) !important;
+
+  box-shadow:
+    inset 0 0 0 1px rgb(128 128 128 / .10)
+    !important;
 
   font-size: 0 !important;
-  color: transparent !important;
 
   cursor: default;
 }
@@ -315,35 +425,41 @@ BASE_CSS = '''
 
 /* Hover */
 
-@S@ tbody td:not(:first-child):is(:hover, :focus-visible) {
-  outline: 2px solid var(--cal-fg);
+@R@ tbody td:not(:first-child):hover {
+
+  outline: 1.5px solid var(--cal-fg);
+
   outline-offset: 1px;
-  z-index: 3;
+
+  z-index: 2;
 }
 
 
-/* Tooltip ngay va so tran */
+/* Tooltip */
 
-@S@ tbody td:not(:first-child):is(:hover, :focus-visible)::after {
-  content: var(--cal-label, '');
+@R@ tbody td:not(:first-child):hover::after {
+
+  content: var(--day-label,'');
 
   position: absolute;
 
-  bottom: calc(100% + 6px);
+  bottom: calc(100% + 5px);
+
   left: 50%;
 
   transform: translateX(-50%);
 
-  padding: 6px 9px;
-  border-radius: 6px;
-
-  font: 12px/1.3 system-ui, sans-serif;
   white-space: nowrap;
 
-  background: var(--cal-fg);
-  color: var(--cal-bg);
+  padding: 5px 8px;
 
-  box-shadow: 0 2px 8px #0003;
+  border-radius: 5px;
+
+  font: 12px/1.3 system-ui,sans-serif;
+
+  background: var(--cal-fg);
+
+  color: var(--cal-bg);
 
   pointer-events: none;
 }
@@ -351,115 +467,196 @@ BASE_CSS = '''
 
 /* Tooltip canh trai */
 
-@S@ tbody td:nth-child(-n+7):not(:first-child):is(:hover, :focus-visible)::after {
+@R@ tbody td:nth-child(-n+8):hover::after {
+
   left: 0;
+
   transform: none;
 }
 
 
 /* Tooltip canh phai */
 
-@S@ tbody td:nth-last-child(-n+6):not(:first-child):is(:hover, :focus-visible)::after {
+@R@ tbody td:nth-last-child(-n+8):hover::after {
+
   left: auto;
+
   right: 0;
+
   transform: none;
-}
-
-
-/* Dong thong tin phia tren */
-
-@S@::before {
-  content: var(
-    --cal-readout,
-    'Di chuột vào một ô để xem ngày và số ván.'
-  );
-
-  grid-area: 1 / 1 / 2 / -1;
-
-  position: sticky;
-  left: 3px;
-
-  justify-self: start;
-  align-self: center;
-
-  width: max-content;
-  max-width: 270px;
-
-  font: 12px/1.3 system-ui, sans-serif;
-
-  color: var(--cal-muted);
 }
 
 
 /* Chu thich mau */
 
-@S@::after {
-  content: '0 / 1 / 2–3 / 4–6 / 7+ ván/ngày';
+@R@ .gh-legend {
 
-  grid-area: 10 / 1 / 11 / -1;
+  display: flex;
 
-  position: sticky;
-  left: 3px;
+  justify-content: flex-end;
+  align-items: center;
 
-  justify-self: start;
-  align-self: center;
+  gap: 3px;
 
-  padding-left: 83px;
+  margin: 10px 0 0;
 
-  font: 11px/1.4 system-ui, sans-serif;
+  font: 10px/1.4 system-ui,sans-serif;
 
   color: var(--cal-muted);
 
+  white-space: nowrap;
+}
+
+
+@R@ .gh-legend i {
+
+  display: block;
+
+  width: 10px;
+  height: 10px;
+
+  border-radius: 2px;
+
+  flex: none;
+}
+
+
+@R@ .gh-legend i:nth-of-type(1) {
+  background: var(--cal-0);
+}
+
+@R@ .gh-legend i:nth-of-type(2) {
+  background: var(--cal-1);
+}
+
+@R@ .gh-legend i:nth-of-type(3) {
+  background: var(--cal-2);
+}
+
+@R@ .gh-legend i:nth-of-type(4) {
+  background: var(--cal-3);
+}
+
+@R@ .gh-legend i:nth-of-type(5) {
+  background: var(--cal-4);
+}
+
+
+/* ==========================================
+   DANH SACH NAM BEN PHAI
+   ========================================== */
+
+@R@ .gh-years {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 5px;
+
+  min-width: 0;
+}
+
+
+/* An nam khong co du lieu */
+
+@R@ .gh-years details {
+
+  display: none;
+
+  margin: 0 !important;
+
+  padding: 0 !important;
+}
+
+
+/* Nut nam */
+
+@R@ .gh-years summary {
+
+  display: block;
+
+  list-style: none;
+
+  box-sizing: border-box;
+
+  cursor: pointer;
+
+  border-radius: 6px;
+
+  padding: 8px 12px !important;
+
+  font-size: 12px !important;
+
+  line-height: 1.4;
+
+  color:
+    var(--year-fg,var(--cal-muted));
+
   background:
-    linear-gradient(
-      var(--cal-0),var(--cal-0)
-    ) 0 50%/13px 13px no-repeat,
+    var(--year-bg,transparent);
 
-    linear-gradient(
-      var(--cal-1),var(--cal-1)
-    ) 16px 50%/13px 13px no-repeat,
+  outline-offset: 2px;
+}
 
-    linear-gradient(
-      var(--cal-2),var(--cal-2)
-    ) 32px 50%/13px 13px no-repeat,
 
-    linear-gradient(
-      var(--cal-3),var(--cal-3)
-    ) 48px 50%/13px 13px no-repeat,
+@R@ .gh-years summary::-webkit-details-marker {
+  display: none;
+}
 
-    linear-gradient(
-      var(--cal-4),var(--cal-4)
-    ) 64px 50%/13px 13px no-repeat;
+
+@R@ .gh-years summary:hover {
+
+  box-shadow:
+    inset 0 0 0 1px var(--cal-line);
+}
+
+
+@R@ .gh-years summary:focus-visible {
+
+  outline: 2px solid var(--cal-blue);
+}
+
+
+@R@ .gh-years summary::before {
+
+  content: var(--year-label,'');
+}
+
+
+@R@ .gh-years a {
+
+  font-size: 11px;
+
+  padding: 4px 8px;
 }
 
 
 /* Mobile */
 
-@media (max-width: 950px) {
+@media (max-width:700px) {
 
-  @S@ tbody td:not(:first-child):is(:hover, :focus-visible)::after {
+  @R@ {
+
+    grid-template-columns:
+      minmax(0,1fr) 72px;
+
+    gap: 8px;
+  }
+
+  @R@ .gh-scroll {
+
+    padding: 8px !important;
+  }
+
+  @R@ tbody td:not(:first-child):hover::after {
+
     display: none;
   }
 
-  @S@ :is(th, td):first-child {
-    position: sticky;
-    left: 0;
-    z-index: 4;
+  @R@ .gh-years summary {
 
-    background: var(--cal-bg) !important;
-
-    align-self: stretch;
-
-    display: flex;
-    align-items: center;
-  }
-
-  @S@::before {
-    max-width: 200px;
-  }
-
-  @S@::after {
-    content: '0 / 1 / 2–3 / 4–6 / 7+';
+    padding: 7px 8px !important;
   }
 }
 
@@ -467,130 +664,416 @@ BASE_CSS = '''
 
 
 # ==========================================
-# 05. TAO LICH TUONG TAC
+# 04. GIU TIEU DE TRONG KHUNG V5.5
 # ==========================================
 
-def render(rows, now, output=OUT):
+CARD_CSS = '''
 
-    output.mkdir(parents=True, exist_ok=True)
+.User:has(
+  .profile-card .avatar-container > .username a:is(
+    [href="/player/2013582"],
+    [href^="/player/2013582/"],
+    [href="/user/view/2013582"],
+    [href^="/user/view/2013582/"]
+  )
+) {
 
-    counts = Counter(t.date() for t in rows)
+  /* Lich su dau va nhan xet */
 
-    start = now.date() - timedelta(days=DAYS - 1)
+  & > .row:has(> .col-sm-8):has(> .col-sm-4)
+  > .col-sm-8 > .row > .col-sm-12:has(
+    :is(
+      .GameHistoryTable,
+      .review-history-table,
+      .ReviewsAndDemosTable
+    )
+  ) {
 
-    first = start - timedelta(days=start.weekday())
+    box-sizing: border-box;
+
+    min-width: 0;
+
+    padding:
+      var(--pd-padding,24px) !important;
+
+    background:
+      var(--pd-surface,var(--bg,#fff)) !important;
+
+    border:
+      1px solid var(--pd-line,#8883) !important;
+
+    border-radius:
+      var(--pd-radius,12px) !important;
+
+    box-shadow:
+      var(--pd-shadow,none) !important;
+  }
+
+
+  /* Bo khung long ben trong */
+
+  & > .row:has(> .col-sm-8):has(> .col-sm-4)
+  > .col-sm-8 > .row > .col-sm-12:has(
+    :is(
+      .GameHistoryTable,
+      .review-history-table,
+      .ReviewsAndDemosTable
+    )
+  ) > .Card {
+
+    padding: 0 !important;
+
+    margin: 0 !important;
+
+    background: transparent !important;
+
+    border: 0 !important;
+
+    border-radius: 0 !important;
+
+    box-shadow: none !important;
+
+    overflow-x: auto;
+  }
+
+
+  /* Tieu de */
+
+  & > .row > .col-sm-8 > .row > .col-sm-12:has(
+    :is(
+      .GameHistoryTable,
+      .review-history-table,
+      .ReviewsAndDemosTable
+    )
+  ) > h2 {
+
+    margin: 0 0 16px !important;
+
+    padding: 0 !important;
+  }
+
+
+  /* Tieu de Hoat dong */
+
+  & > .row:has(> .col-sm-8):has(> .col-sm-4)
+  > .col-sm-4 > h2:has(+ .activity-card) {
+
+    background:
+      var(--pd-surface,var(--bg,#fff)) !important;
+
+    border:
+      1px solid var(--pd-line,#8883) !important;
+
+    border-bottom: 0 !important;
+
+    border-radius:
+      var(--pd-radius,12px)
+      var(--pd-radius,12px)
+      0 0 !important;
+
+    padding:
+      var(--pd-padding,24px)
+      var(--pd-padding,24px)
+      16px !important;
+
+    margin: 0 !important;
+
+    box-shadow: none !important;
+  }
+
+
+  /* Noi tieu de voi khung */
+
+  & > .row:has(> .col-sm-8):has(> .col-sm-4)
+  > .col-sm-4 > h2 + .activity-card {
+
+    border-top: 0 !important;
+
+    border-radius:
+      0 0
+      var(--pd-radius,12px)
+      var(--pd-radius,12px) !important;
+
+    padding-top: 0 !important;
+
+    margin: 0 !important;
+
+    box-shadow:
+      0 6px 8px -6px rgb(0 0 0 / .12)
+      !important;
+  }
+}
+
+'''
+
+
+# ==========================================
+# 05. TAO LICH VA BO CHON NAM
+# ==========================================
+
+def render(counts, now, output=OUT):
+
+    output.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    years = sorted(
+        {
+            d.year
+            for d,n in counts.items()
+            if n > 0
+        },
+        reverse=True
+    )
+
+    slots = max(
+        SLOTS,
+        len(years)
+    )
 
     rules = [
-        BASE_CSS.replace('@S@', SCOPE)
+        CSS.replace('@R@', ROOT),
+        CARD_CSS
     ]
 
-    headers = [
-        '<th><a href="' + CALENDAR + '">Mở lịch</a></th>'
-    ] + ['<th></th>'] * WEEKS
+    def add(selector, declarations):
 
-    body = []
+        rules.append(
+            selector + '{' + declarations + '}'
+        )
 
-    for r in range(7):
+    # Tao mot grid duy nhat cho tat ca cac nam
 
-        cells = [
-            f'<td>{LABELS[r]}</td>'
+    for c in range(WEEKS):
+
+        add(
+            f'{ROOT} thead th:nth-child({c+2})',
+            f'--month:var(--m{c},"");'
+        )
+
+        for r in range(7):
+
+            k = c*7+r
+
+            cell = (
+                f'tbody tr:nth-child({r+1}) '
+                f'td:nth-child({c+2})'
+            )
+
+            add(
+                f'{ROOT} {cell}',
+
+                f'--day-vis:var(--v{k},hidden);'
+                f'--day-color:var(--c{k},var(--cal-0));'
+                f'--day-label:var(--d{k},"");'
+            )
+
+            add(
+                f'{ROOT}:has({cell}:hover)',
+
+                f'--cal-readout:var(--d{k});'
+            )
+
+    # Chi hien nam co tran dau
+
+    for i, year in enumerate(years):
+
+        tab = (
+            f'> .gh-years '
+            f'> details:nth-of-type({i+1})'
+        )
+
+        add(
+            f'{ROOT} {tab}',
+
+            'display:block;'
+            f'--year-label:{quote(year)};'
+            f'--year-bg:var(--b{i},transparent);'
+            f'--year-fg:var(--f{i},var(--cal-muted));'
+        )
+
+    datasets = []
+
+    for i, year in enumerate(years):
+
+        jan = date(year,1,1)
+        dec = date(year,12,31)
+
+        first = jan - timedelta(
+            days=jan.weekday()
+        )
+
+        weeks = (dec-first).days//7+1
+
+        total = sum(
+            n
+            for d,n in counts.items()
+            if d.year == year
+        )
+
+        title = f'{total} ván đấu trong năm {year}'
+
+        decl = [
+            f'--cal-title:{quote(title)};',
+
+            f'--cal-weeks:{weeks};',
+
+            f'--cal-extra:{"block" if weeks == 54 else "none"};'
         ]
+
+        # Mau nut nam dang chon
+
+        for j in range(len(years)):
+
+            decl.extend([
+
+                f'--b{j}:'
+                f'{"var(--cal-blue)" if i == j else "transparent"};',
+
+                f'--f{j}:'
+                f'{"#fff" if i == j else "var(--cal-muted)"};'
+            ])
+
+        # Thang
+
+        months = {
+            (date(year,m,1)-first).days//7: f'T{m}'
+            for m in range(1,13)
+        }
 
         for c in range(WEEKS):
 
-            day = first + timedelta(days=c * 7 + r)
-
-            sel = (
-                f'> tbody > tr:nth-child({r+1}) '
-                f'> td:nth-child({c+2})'
+            decl.append(
+                f'--m{c}:{quote(months.get(c,""))};'
             )
 
-            # An nhung ngay nam ngoai 365 ngay
+            for r in range(7):
 
-            if not start <= day <= now.date():
+                k = c*7+r
 
-                rules.append(
-                    f'{SCOPE} {sel} '
-                    '{ visibility: hidden; }'
+                day = first + timedelta(days=k)
+
+                valid = (
+                    day.year == year
+                    and day <= now.date()
                 )
 
-                cells.append('<td></td>')
+                n = counts[day] if valid else 0
 
-                continue
+                label = (
+                    f'{day:%d/%m/%Y} · {n} ván đấu'
+                    if valid else ''
+                )
 
-            n = counts[day]
+                decl.extend([
 
-            label = f'{day:%d/%m/%Y} · {n} ván đấu'
+                    f'--v{k}:'
+                    f'{"visible" if valid else "hidden"};',
 
-            value = json.dumps(
-                label,
-                ensure_ascii=False
-            )
+                    f'--c{k}:var(--cal-{level(n)});',
 
-            # Mau sac va tooltip cua moi o
+                    f'--d{k}:{quote(label)};'
+                ])
 
-            rules.append(
-                f'{SCOPE} {sel} '
-                '{ '
-                f'--cal-cell: var(--cal-{level(n)}); '
-                f'--cal-label: {value}; '
-                '}'
-            )
-
-            # Hien thi ngay va so van o dong tren
-
-            rules.append(
-                f'{SCOPE}:has({sel}:is(:hover,:focus-visible)) '
-                '{ '
-                f'--cal-readout: {value}; '
-                '}'
-            )
-
-            escaped_label = escape(
-                label,
-                quote=True
-            )
-
-            cells.append(
-                f'<td tabindex="0" '
-                f'title="{escaped_label}" '
-                f'aria-label="{escaped_label}">'
-                '</td>'
-            )
-
-        body.append(
-            '<tr>' + ''.join(cells) + '</tr>'
+        datasets.append(
+            ''.join(decl)
         )
 
-    # Hien thi nhan thang
+    # Mac dinh hien nam moi nhat
 
-    last = -99
+    if datasets:
 
-    for i in range(DAYS):
+        add(
+            ROOT,
+            datasets[0]
+        )
 
-        day = start + timedelta(days=i)
+        # Uu tien nam dang duoc chon
 
-        col = (day-first).days // 7
+        for i in reversed(range(len(years))):
 
-        if (i == 0 or day.day == 1) and col-last >= 3:
-
-            rules.append(
-                f'{SCOPE} > thead th:nth-child({col+2}) '
-                '{ '
-                f'--cal-month: "T{day.month}"; '
-                '}'
+            tab = (
+                f'> .gh-years '
+                f'> details:nth-of-type({i+1})'
             )
 
-            last = col
+            add(
 
-    # Luu CSS tu dong
+                f'{ROOT}:has({tab}[open])'
+                f':not(:has(> .gh-years > details > summary:focus)),\n'
 
-    (output / 'activity.css').write_text(
-        '\n'.join(rules) + '\n',
-        encoding='utf-8'
+                f'{ROOT}:has({tab} > summary:focus)',
+
+                datasets[i]
+            )
+
+    else:
+
+        add(
+            ROOT+' .gh-scroll',
+            'display:none;'
+        )
+
+    # Bo chon nam
+
+    def nav(n, standalone=False):
+
+        items = []
+
+        for i in range(n):
+
+            attrs = (
+                ' name="ogs-year"'
+                if standalone else ''
+            )
+
+            if standalone and i == 0:
+                attrs += ' open'
+
+            items.append(
+                f'<details{attrs}>'
+                '<summary><span> </span></summary>'
+                '</details>'
+            )
+
+        if not standalone:
+
+            items.append(
+                f'<a href="{CALENDAR}">Mở lịch</a>'
+            )
+
+        return (
+            '<div class="gh-years">'
+            + ''.join(items)
+            + '</div>'
+        )
+
+    # Chu thich mau
+
+    legend = (
+        '<div class="gh-legend">'
+        '<span>Ít</span>'
+        + '<i></i>'*5
+        + '<span>Nhiều</span>'
+        '</div>'
     )
 
-    # Tao noi dung About cho OGS
+    # Markdown table
+
+    table_md = '\n'.join([
+
+        '|Tháng|' + '|'*WEEKS,
+
+        '|' + '---|'*(WEEKS+1),
+
+        *[
+            f'|{name}|'
+            for name in LABELS
+        ]
+    ])
+
+    # Noi dung About OGS
 
     about = '\n'.join([
 
@@ -604,28 +1087,49 @@ def render(rows, now, output=OUT):
 
         '',
 
-        f'|[Mở lịch]({CALENDAR})|' + '|' * WEEKS,
-
-        '|' + '-|' * (WEEKS + 1),
-
-        *[
-            '|' + name + '|' + '|' * WEEKS
-            for name in LABELS
-        ],
+        '<div class="ogs-ghcal-2013582">'
+        '<div class="gh-main">'
+        '<div class="gh-scroll">',
 
         '',
+
+        table_md,
+
+        '',
+
+        legend + '</div></div>'
+        + nav(slots)
+        + '</div>',
+
+        ''
     ])
 
-    (output / 'about.txt').write_text(
-        about,
-        encoding='utf-8'
+    # HTML cho trang lich doc lap
+
+    head = (
+        '<thead><tr><th>Tháng</th>'
+        + '<th></th>'*WEEKS
+        + '</tr></thead>'
     )
 
-    # Trang lich doc lap
+    body = (
+        '<tbody>'
+        + ''.join(
+            '<tr><td>'
+            + name
+            + '</td>'
+            + '<td></td>'*WEEKS
+            + '</tr>'
+            for name in LABELS
+        )
+        + '</tbody>'
+    )
 
     html = '''<!doctype html>
 <html lang="vi">
+
 <head>
+
 <meta charset="utf-8">
 
 <meta name="viewport"
@@ -638,40 +1142,48 @@ content="width=device-width,initial-scale=1">
 <style>
 
 :root {
+
   color-scheme: light dark;
-  --fg: #233244;
+
+  --fg: #1f2328;
   --bg: #fff;
 }
 
-@media (prefers-color-scheme: dark) {
+body {
+
+  margin: 24px auto;
+
+  max-width: 1200px;
+
+  padding: 0 16px;
+
+  background: var(--bg);
+  color: var(--fg);
+
+  font: 14px system-ui,sans-serif;
+}
+
+@media (prefers-color-scheme:dark) {
+
   :root {
-    --fg: #e7edf5;
-    --bg: #171e29;
+
+    --fg: #e6edf3;
+    --bg: #0d1117;
+  }
+
+  .ogs-ghcal-2013582 {
+
+    --cal-1: #0e4429;
+    --cal-2: #006d32;
+    --cal-3: #26a641;
+    --cal-4: #39d353;
+
+    --cal-blue: #1f6feb;
   }
 }
 
-body {
-  font: 15px system-ui,sans-serif;
-  color: var(--fg);
-  background: var(--bg);
-  margin: 20px auto;
-  padding: 0 14px;
-  max-width: 1200px;
-}
-
-a {
-  color: #2785c5;
-}
-
-h2 {
-  font-size: 1.3rem;
-}
-
-p {
-  font-size: 12px;
-}
-
 </style>
+
 </head>
 
 <body>
@@ -681,27 +1193,52 @@ p {
 '''
 
     html += (
-        '<table><thead><tr>'
-        + ''.join(headers)
-        + '</tr></thead><tbody>'
-        + ''.join(body)
-        + '</tbody></table>'
+
+        '<div class="ogs-ghcal-2013582">'
+        '<div class="gh-main">'
+        '<div class="gh-scroll">'
+        '<table>'
+
+        + head
+        + body
+
+        + '</table>'
+
+        + legend
+
+        + '</div></div>'
+
+        + nav(len(years),True)
+
+        + '</div>'
     )
 
     html += (
-        f'<p>365 ngày gần nhất · UTC+7 · '
-        f'Cập nhật: {now:%d/%m/%Y %H:%M}</p>'
+        f'<p>Cập nhật: '
+        f'{now:%d/%m/%Y %H:%M} UTC+7</p>'
         '</body></html>'
     )
 
-    (output / 'calendar.html').write_text(
+    # Xuat du lieu
+
+    (output/'activity.css').write_text(
+        '\n'.join(rules)+'\n',
+        encoding='utf-8'
+    )
+
+    (output/'about.txt').write_text(
+        about,
+        encoding='utf-8'
+    )
+
+    (output/'calendar.html').write_text(
         html,
         encoding='utf-8'
     )
 
     print(
-        f'Generated calendar: {len(rows)} '
-        f'completed games in the last {DAYS} days'
+        f'Generated {len(years)} active years, '
+        f'{sum(counts.values())} completed games.'
     )
 
 
