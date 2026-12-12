@@ -1205,7 +1205,7 @@ html.dark .User .about-markdown img[alt="Lich-hoat-dong"],
 
     /* CAU HINH */
 
-    --hover-glow-color: rgb(100 190 255 / .12);
+    --hover-glow-color: rgba(255, 100, 239, 0.08);
     --hover-glow-size: 80%;
 
     & :is(
