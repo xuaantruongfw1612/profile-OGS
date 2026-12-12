@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urljoin, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
+from ogs_dna import build_go_dna_assets
 
 # ==========================================
 # OGS V5.6 - GITHUB STYLE CALENDAR
@@ -92,6 +93,7 @@ def collect(now):
     seen = set()
     visited = set()
     counts = Counter()
+    games = []
 
     for _ in range(500):
 
@@ -131,8 +133,11 @@ def collect(now):
                 continue
 
             counts[ended.date()] += 1
+            games.append({**game, 'my_id': PLAYER})
 
         if not data['next']:
+            from ogs_dna import build_go_dna_assets
+            build_go_dna_assets(games, out_dir=OUT)
             return counts
 
         nxt = urlsplit(urljoin(url, data['next']))
