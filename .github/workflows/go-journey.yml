@@ -38,8 +38,14 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Install language library
+        run: python -m pip install Babel==2.18.0
+
       - name: Generate activity calendar
         run: python scripts/ogs_activity.py
+
+      - name: Localize calendar
+        run: python scripts/ogs_i18n.py
 
       - name: Prepare static site
         run: |
