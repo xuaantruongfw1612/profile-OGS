@@ -1187,4 +1187,54 @@ html.dark .User .about-markdown img[alt="Lich-hoat-dong"],
 [data-theme="dark"] .User .about-markdown img[alt="Lich-hoat-dong"] {
   content: url("./public-stats/activity-dark.png");
 }
-/* END V5.2 */
+
+/* =========================================
+   V5.9 - SOFT HOVER GLOW
+   ========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .User:has(
+    .profile-card .avatar-container > .username a:is(
+      [href="/player/2013582"],
+      [href^="/player/2013582/"],
+      [href="/user/view/2013582"],
+      [href^="/user/view/2013582/"]
+    )
+  ) {
+
+    /* CAU HINH */
+
+    --hover-glow-color: rgb(100 190 255 / .12);
+    --hover-glow-size: 80%;
+
+    & :is(
+      .ratings-container,
+      .ratings-chart,
+      .active-games,
+      .dropped-games,
+      .no-active-games,
+      .activity-card
+    ):hover,
+
+    & > .row > .col-sm-8 > .Card:hover,
+
+    & > .row > .col-sm-8 > .row > .col-sm-12:has(
+      :is(
+        .GameHistoryTable,
+        .review-history-table,
+        .ReviewsAndDemosTable
+      )
+    ):hover {
+
+      background-image: radial-gradient(
+        ellipse at center,
+        var(--hover-glow-color),
+        transparent var(--hover-glow-size)
+      ) !important;
+
+    }
+  }
+}
+
+/* END V5.9 */
