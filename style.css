@@ -1,44 +1,39 @@
-/* =====================================================
-   OGS V4.8 - ORBITAL LIGHT REFINED
-   Player ID: 2013582
-   Full replacement style.css
-   ===================================================== */
+/* OGS V5.2 - AMBIENT RGB | Compact identity | Player 2013582 */
 
-@property --ogs-cover-angle-2013582 {
-  syntax: "<angle>";
+@property --ogs-rgb-progress-2013582 {
+  syntax: "<number>";
   inherits: false;
-  initial-value: 0deg;
+  initial-value: 0;
 }
 
-@keyframes ogs-cover-orbit-2013582 {
-  from { --ogs-cover-angle-2013582: 0deg; }
-  to   { --ogs-cover-angle-2013582: 360deg; }
+@keyframes ogs-rgb-flow-2013582 {
+  from { --ogs-rgb-progress-2013582: 0; }
+  to   { --ogs-rgb-progress-2013582: 1; }
 }
 
-/* =====================================================
-   01. GIỚI HẠN CHO PROFILE 2013582
-   ===================================================== */
+@keyframes ogs-ambient-2013582 {
+  from { background-position: 0% 0%, 100% 30%, 0% 100%; }
+  to   { background-position: 100% 60%, 0% 100%, 100% 0%; }
+}
 
-.User:has(
-  .profile-card .avatar-container > .username a:is(
-    [href="/player/2013582"],
-    [href^="/player/2013582/"],
-    [href="/user/view/2013582"],
-    [href^="/user/view/2013582/"]
-  )
-) {
+.User:has(.profile-card .avatar-container > .username a:is(
+  [href="/player/2013582"],
+  [href^="/player/2013582/"],
+  [href="/user/view/2013582"],
+  [href^="/user/view/2013582/"]
+)) {
 
-  /* ===================================================
-     02. CẤU HÌNH CHUNG
-     =================================================== */
+  /* 01. CAU HINH */
 
   & {
-    /* Cover */
     --cover-image: url("./wallpapers/eren_sea.jpg");
     --cover-animated: url("./wallpapers/eren_hd.webp");
+
     --cover-height: clamp(220px, 30vw, 450px);
     --cover-position: center 50%;
-    --cover-glow-speed: 4s;
+
+    /* Vien RGB */
+    --cover-glow-speed: 3s;
     --cover-border-width: 3px;
 
     /* Avatar */
@@ -47,13 +42,19 @@
     --avatar-focus-y: 28%;
     --avatar-ring: 5px;
 
+    /* Ambient background */
+    --ambient-speed: 18s;
+    --ambient-blue: rgb(50 125 206 / .17);
+    --ambient-purple: rgb(150 85 233 / .14);
+    --ambient-teal: rgb(32 191 163 / .13);
+
     /* Layout */
     --hero-inset: clamp(16px, 3vw, 36px);
     --pd-gap: 20px;
     --pd-padding: 24px;
     --pd-radius: 12px;
 
-    /* Colors */
+    /* Result colors */
     --result-win-stronger: #169b52;
     --result-win-weaker: #28acb4;
     --result-loss-stronger: #f09a35;
@@ -61,6 +62,7 @@
     --result-neutral: #8996a6;
     --rating-line: #1492c9;
 
+    /* OGS theme */
     --pd-surface: var(--card-background-color, var(--bg, #fff));
     --pd-fg: var(--fg, #172536);
     --pd-accent: color-mix(in srgb, #1492c9 62%, var(--pd-fg));
@@ -75,12 +77,18 @@
     margin-inline: auto;
     padding-inline: clamp(.5rem, 1.5vw, 1.4rem) !important;
     padding-bottom: 2rem;
-    background: var(--pd-soft);
+    background-color: var(--pd-soft);
+    background-image:
+      radial-gradient(ellipse at 20% 15%, var(--ambient-blue), transparent 55%),
+      radial-gradient(ellipse at 80% 65%, var(--ambient-purple), transparent 55%),
+      radial-gradient(ellipse at 30% 90%, var(--ambient-teal), transparent 55%);
+    background-size: 145% 140%, 150% 145%, 145% 140%;
+    background-repeat: no-repeat;
+    background-position: 0% 0%, 100% 30%, 0% 100%;
+    animation: ogs-ambient-2013582 var(--ambient-speed) ease-in-out infinite alternate;
   }
 
-  /* ===================================================
-     03. CARD CƠ BẢN
-     =================================================== */
+  /* 02. PROFILE */
 
   & .profile-card {
     margin: 0 !important;
@@ -93,15 +101,13 @@
     grid-template-columns: minmax(0, 1fr) !important;
     gap: var(--pd-gap);
     width: 100%;
+    container-type: inline-size;
   }
 
-  & .avatar-and-ratings-row > :is(
-    .avatar-container,
-    .ratings-container
-  ),
+  & .avatar-and-ratings-row > :is(.avatar-container,.ratings-container),
   & > .ratings-row > .ratings-chart,
   & > .row:has(> .col-sm-8):has(> .col-sm-4)
-  :is(.Card, .active-games, .dropped-games, .no-active-games) {
+  :is(.Card,.active-games,.dropped-games,.no-active-games) {
     box-sizing: border-box;
     min-width: 0;
     background-color: var(--pd-surface) !important;
@@ -110,16 +116,14 @@
     box-shadow: var(--pd-shadow) !important;
   }
 
-  /* ===================================================
-     04. HEADER PROFILE
-     =================================================== */
-
   & .avatar-and-ratings-row > .avatar-container {
     position: relative;
     isolation: isolate;
+
     display: grid !important;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, max-content) max-content minmax(0, 1fr);
     grid-auto-rows: min-content;
+
     align-items: start;
     align-content: start;
     justify-items: start;
@@ -130,10 +134,8 @@
     min-width: 0 !important;
 
     min-height: calc(
-      var(--cover-height)
-      + var(--avatar-size)
-      - var(--avatar-overlap)
-      + 28px
+      var(--cover-height) + var(--avatar-size)
+      - var(--avatar-overlap) + 28px
     );
 
     padding:
@@ -144,7 +146,7 @@
       !important;
 
     margin: 0 !important;
-    gap: 0;
+    gap: 6px 12px;
     text-align: left;
     overflow: visible;
     order: 0;
@@ -158,13 +160,12 @@
     z-index: 2;
   }
 
-  /* ===================================================
-     05. AVATAR TRÒN NHỎ HƠN + FIT ẢNH TỐT HƠN
-     =================================================== */
+  /* 03. AVATAR */
 
-  & .avatar-container > :is(img, .PlayerIcon-128) {
+  & .avatar-container > :is(img,.PlayerIcon-128) {
     position: absolute !important;
     grid-area: auto !important;
+
     top: calc(var(--cover-height) - var(--avatar-overlap));
     left: var(--hero-inset);
     z-index: 3;
@@ -185,6 +186,7 @@
 
     object-fit: cover;
     object-position: center var(--avatar-focus-y);
+
     background-size: cover !important;
     background-position: center var(--avatar-focus-y) !important;
     background-color: var(--pd-surface);
@@ -200,19 +202,16 @@
     object-position: center var(--avatar-focus-y);
   }
 
-  /* ===================================================
-     06. TÊN / QUỐC GIA / LINK - CHIA ĐỀU HƠN
-     =================================================== */
+  /* 04. THONG TIN CA NHAN */
 
   & .avatar-container > .username {
     grid-column: 1;
     grid-row: 1;
-
     font-size: clamp(1.3rem, 2.3vw, 2.05rem) !important;
     font-weight: 750 !important;
     line-height: 1.22;
-    margin: 0 0 10px !important;
-
+    margin: 0 !important;
+    align-self: center;
     white-space: normal;
     overflow-wrap: anywhere;
   }
@@ -230,9 +229,7 @@
     vertical-align: middle;
   }
 
-  & .avatar-container .country-line,
-  & .avatar-container .website-url,
-  & .avatar-container .avatar-subtext {
+  & .avatar-container :is(.country-line,.website-url,.avatar-subtext) {
     text-align: left;
     color: var(--pd-muted);
     overflow-wrap: anywhere;
@@ -241,17 +238,28 @@
     margin: 0 !important;
   }
 
-  & .avatar-container .country-line {
+  & .avatar-container > .country-line {
+    grid-column: 2;
+    grid-row: 1;
     display: flex;
+    align-self: center;
     align-items: center;
-    gap: .45rem;
-    margin-bottom: 10px !important;
+    gap: .4rem;
+    margin: 0 !important;
+    font-size: .95rem;
+    white-space: nowrap;
     min-height: 1.45em;
   }
 
-  & .avatar-container .website-url {
+  & .avatar-container > .country-line .f32 {
+    margin-right: 0 !important;
+  }
+
+  & .avatar-container > .website-url {
+    grid-column: 1 / -1;
+    grid-row: 2;
     display: block;
-    margin-bottom: 2px !important;
+    margin: 0 !important;
   }
 
   & .avatar-container .website-url a {
@@ -259,46 +267,40 @@
     word-break: break-word;
   }
 
-  & .avatar-container .avatar-subtext:not(.country-line):not(.website-url) {
-    margin-bottom: 8px !important;
+  & .avatar-container > .avatar-subtext:empty,
+  & .avatar-container > .avatar-buttons:empty {
+    display: none !important;
   }
 
-  /* ===================================================
-     07. NÚT CHỈNH SỬA / ACTION
-     =================================================== */
-
   & .avatar-container > .avatar-buttons {
-    grid-column: 2;
+    grid-column: 3;
     grid-row: 1;
-
+    justify-self: end;
     display: flex !important;
     flex-wrap: wrap;
     justify-content: flex-end;
     align-items: flex-start;
-    align-self: start;
-
+    align-self: center;
     gap: .5rem;
     margin: 0 !important;
     padding: 0 !important;
   }
 
-  & .avatar-buttons button,
-  & .avatar-buttons .btn {
+  & .avatar-buttons :is(button,.btn) {
     border-radius: 7px !important;
   }
 
-  /* ===================================================
-     08. COVER + VIỀN SÁNG CHẠY QUANH BÌA
-     =================================================== */
+  /* 05. ANH BIA DONG VA VIEN NEN */
 
-  & .avatar-container::before,
-  & .avatar-container::after {
+  & .avatar-container::before {
     content: "";
     box-sizing: border-box;
     position: absolute;
     inset: 0 0 auto;
     width: 100%;
     height: var(--cover-height);
+    z-index: 0;
+    pointer-events: none;
 
     border-radius:
       var(--pd-radius)
@@ -306,12 +308,6 @@
       8px 8px;
 
     border: var(--cover-border-width) solid transparent;
-    pointer-events: none;
-  }
-
-  /* layer nền + viền sáng */
-  & .avatar-container::before {
-    z-index: 0;
 
     background-image:
       linear-gradient(
@@ -319,20 +315,25 @@
         transparent 78%,
         rgb(0 0 0 / .18)
       ),
-      var(--cover-image),
-      linear-gradient(var(--pd-soft), var(--pd-soft)),
+      var(--cover-animated,none),
+      var(--cover-image,none),
+      linear-gradient(
+        var(--pd-soft),
+        var(--pd-soft)
+      ),
       conic-gradient(
-        from var(--ogs-cover-angle-2013582),
-        #28668a 0deg,
-        #28668a 295deg,
-        #3299c9 315deg,
-        #52cfff 335deg,
-        #adf4ff 348deg,
-        #ffffff 354deg,
-        #28668a 360deg
+        #ff405d,
+        #ff9938,
+        #ffdf45,
+        #35e88d,
+        #27d9ef,
+        #506bff,
+        #c25aff,
+        #ff405d
       );
 
     background-origin:
+      padding-box,
       padding-box,
       padding-box,
       padding-box,
@@ -342,9 +343,11 @@
       padding-box,
       padding-box,
       padding-box,
+      padding-box,
       border-box;
 
     background-size:
+      cover,
       cover,
       cover,
       100% 100%,
@@ -353,48 +356,182 @@
     background-position:
       center,
       var(--cover-position),
+      var(--cover-position),
       center,
       center;
 
     background-repeat: no-repeat;
 
     box-shadow:
-      0 0 12px rgb(56 189 248 / .22),
-      inset 0 0 9px rgb(56 189 248 / .16);
-
-    animation:
-      ogs-cover-orbit-2013582
-      var(--cover-glow-speed)
-      linear infinite;
+      0 0 10px rgb(56 189 248 / .20),
+      inset 0 0 8px rgb(56 189 248 / .12);
   }
 
-  /* layer gif/video-converted-webp */
-  & .avatar-container::after {
-    z-index: 1;
-    background-color: transparent;
-    background-image: var(--cover-animated);
-    background-position: var(--cover-position);
-    background-size: cover;
-    background-repeat: no-repeat;
-    opacity: 1;
+  /* 06. DAI RGB CHAY LIEN TUC */
+
+  @supports (mask-composite: exclude) and (width: 1cqw) {
+
+    & .avatar-container::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+
+      box-sizing: border-box;
+      width: 100%;
+      height: var(--cover-height);
+
+      z-index: 1;
+      pointer-events: none;
+
+      border-radius:
+        var(--pd-radius)
+        var(--pd-radius)
+        8px 8px;
+
+      padding: var(--cover-border-width);
+
+      /* Tinh chieu dai chu vi */
+
+      --rgb-w: calc(100cqw - 2px);
+      --rgb-h: var(--cover-height);
+
+      --rgb-p: calc(
+        2 * (var(--rgb-w) + var(--rgb-h))
+      );
+
+      --rgb-step: calc(var(--rgb-p) / 7);
+
+      --rgb-shift: calc(
+        var(--ogs-rgb-progress-2013582)
+        * var(--rgb-p)
+      );
+
+      /* Dong bo pha mau bon canh */
+
+      --rgb-t: var(--rgb-shift);
+
+      --rgb-r: calc(
+        var(--rgb-shift) - var(--rgb-w)
+      );
+
+      --rgb-b: calc(
+        var(--rgb-shift)
+        - var(--rgb-w)
+        - var(--rgb-h)
+      );
+
+      --rgb-l: calc(
+        var(--rgb-shift)
+        - 2 * var(--rgb-w)
+        - var(--rgb-h)
+      );
+
+      --rgb-band: max(
+        var(--pd-radius),
+        8px,
+        var(--cover-border-width)
+      );
+
+      /* Canh tren */
+
+      --rgb-gradient-t: repeating-linear-gradient(
+        to right,
+        #ff405d var(--rgb-t),
+        #ff9938 calc(var(--rgb-t) + 1 * var(--rgb-step)),
+        #ffdf45 calc(var(--rgb-t) + 2 * var(--rgb-step)),
+        #35e88d calc(var(--rgb-t) + 3 * var(--rgb-step)),
+        #27d9ef calc(var(--rgb-t) + 4 * var(--rgb-step)),
+        #506bff calc(var(--rgb-t) + 5 * var(--rgb-step)),
+        #c25aff calc(var(--rgb-t) + 6 * var(--rgb-step)),
+        #ff405d calc(var(--rgb-t) + 7 * var(--rgb-step))
+      );
+
+      /* Canh phai */
+
+      --rgb-gradient-r: repeating-linear-gradient(
+        to bottom,
+        #ff405d var(--rgb-r),
+        #ff9938 calc(var(--rgb-r) + 1 * var(--rgb-step)),
+        #ffdf45 calc(var(--rgb-r) + 2 * var(--rgb-step)),
+        #35e88d calc(var(--rgb-r) + 3 * var(--rgb-step)),
+        #27d9ef calc(var(--rgb-r) + 4 * var(--rgb-step)),
+        #506bff calc(var(--rgb-r) + 5 * var(--rgb-step)),
+        #c25aff calc(var(--rgb-r) + 6 * var(--rgb-step)),
+        #ff405d calc(var(--rgb-r) + 7 * var(--rgb-step))
+      );
+
+      /* Canh duoi */
+
+      --rgb-gradient-b: repeating-linear-gradient(
+        to left,
+        #ff405d var(--rgb-b),
+        #ff9938 calc(var(--rgb-b) + 1 * var(--rgb-step)),
+        #ffdf45 calc(var(--rgb-b) + 2 * var(--rgb-step)),
+        #35e88d calc(var(--rgb-b) + 3 * var(--rgb-step)),
+        #27d9ef calc(var(--rgb-b) + 4 * var(--rgb-step)),
+        #506bff calc(var(--rgb-b) + 5 * var(--rgb-step)),
+        #c25aff calc(var(--rgb-b) + 6 * var(--rgb-step)),
+        #ff405d calc(var(--rgb-b) + 7 * var(--rgb-step))
+      );
+
+      /* Canh trai */
+
+      --rgb-gradient-l: repeating-linear-gradient(
+        to top,
+        #ff405d var(--rgb-l),
+        #ff9938 calc(var(--rgb-l) + 1 * var(--rgb-step)),
+        #ffdf45 calc(var(--rgb-l) + 2 * var(--rgb-step)),
+        #35e88d calc(var(--rgb-l) + 3 * var(--rgb-step)),
+        #27d9ef calc(var(--rgb-l) + 4 * var(--rgb-step)),
+        #506bff calc(var(--rgb-l) + 5 * var(--rgb-step)),
+        #c25aff calc(var(--rgb-l) + 6 * var(--rgb-step)),
+        #ff405d calc(var(--rgb-l) + 7 * var(--rgb-step))
+      );
+
+      /* Ghep bon canh thanh mot dai RGB */
+
+      background:
+        var(--rgb-gradient-t)
+          top / 100% var(--rgb-band) no-repeat,
+
+        var(--rgb-gradient-b)
+          bottom / 100% var(--rgb-band) no-repeat,
+
+        var(--rgb-gradient-r)
+          right / var(--rgb-band) 100% no-repeat,
+
+        var(--rgb-gradient-l)
+          left / var(--rgb-band) 100% no-repeat;
+
+      /* Chi hien thi vien, khong che anh bia */
+
+      mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+      mask-composite: exclude;
+
+      animation:
+        ogs-rgb-flow-2013582
+        var(--cover-glow-speed)
+        linear infinite;
+    }
   }
 
-  /* ===================================================
-     09. RATINGS BOX
-     =================================================== */
+  /* 07. RATINGS */
 
   & .avatar-and-ratings-row > .ratings-container {
     order: 1;
     width: 100% !important;
     max-width: 100% !important;
-    padding: 24px !important;
+    padding: var(--pd-padding) !important;
     margin: 0 !important;
     overflow-x: auto;
   }
 
   & .ratings-container .ratings-grid {
     width: 100%;
-    margin: .6rem 0 !important;
+    margin: 0 0 12px !important;
   }
 
   & .ratings-container .rating-entry {
@@ -406,9 +543,15 @@
     border-color: var(--pd-accent);
   }
 
-  /* ===================================================
-     10. BIỂU ĐỒ RATINGS
-     =================================================== */
+  & .profile-card .ratings-container > .ratings-title {
+    margin: 0 0 16px !important;
+    padding: 0 !important;
+    width: 100%;
+  }
+
+  & .ratings-container .toggle-container {
+    margin: 8px 0 0 !important;
+  }
 
   & > .ratings-row {
     width: 100%;
@@ -416,24 +559,27 @@
     margin: var(--pd-gap) 0 0 !important;
   }
 
-  & > .ratings-row:empty {
-    margin: 0 !important;
+  & > .ratings-row:not(:has(.ratings-chart)) {
+    display: none !important;
   }
 
   & > .ratings-row > .ratings-chart {
     width: 100% !important;
     max-width: 100%;
-    padding: 24px !important;
+    padding: var(--pd-padding) !important;
   }
 
-  /* ===================================================
-     11. GAME HISTORY + ACTIVITY LAYOUT
-     =================================================== */
+  & > .ratings-row .graph-type-toggle {
+    top: calc(var(--pd-padding) - 5px) !important;
+    transform: translateX(var(--pd-padding));
+  }
+
+  /* 08. GAME HISTORY VA ACTIVITY */
 
   & > .row:has(> .col-sm-8):has(> .col-sm-4) {
     display: grid !important;
-    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
-    grid-template-rows: repeat(5, auto);
+    grid-template-columns: minmax(0,2.2fr) minmax(0,1fr);
+    grid-template-rows: repeat(5,auto);
     align-items: start;
     column-gap: var(--pd-gap);
     row-gap: 0;
@@ -443,7 +589,8 @@
     padding: 0 !important;
   }
 
-  & > .row:has(> .col-sm-8):has(> .col-sm-4) > .col-sm-8 {
+  & > .row:has(> .col-sm-8):has(> .col-sm-4)
+  > .col-sm-8 {
     display: contents !important;
   }
 
@@ -452,7 +599,7 @@
     grid-row: 1;
   }
 
-  & > .row > .col-sm-8 > :is(.active-games, .no-active-games) {
+  & > .row > .col-sm-8 > :is(.active-games,.no-active-games) {
     grid-column: 1 / -1;
     grid-row: 2;
   }
@@ -467,21 +614,19 @@
     grid-row: 4;
   }
 
-  & > .row > .col-sm-8 > .row:has(:is(.review-history-table, .ReviewsAndDemosTable)) {
+  & > .row > .col-sm-8
+  > .row:has(:is(.review-history-table,.ReviewsAndDemosTable)) {
     grid-column: 1;
     grid-row: 5;
   }
 
-  & > .row > .col-sm-8 > :is(.Card, .active-games, .no-active-games, .dropped-games, .row) {
+  & > .row > .col-sm-8
+  > :is(.Card,.active-games,.no-active-games,.dropped-games,.row) {
     box-sizing: border-box;
     width: 100% !important;
     min-width: 0;
     max-width: 100% !important;
     margin: 0 !important;
-  }
-
-  & > .row > .col-sm-8 > :is(.active-games, .no-active-games, .dropped-games) {
-    padding: 24px !important;
   }
 
   & > .row > .col-sm-8 > .row {
@@ -498,19 +643,14 @@
     flex: none !important;
   }
 
-  /* ===================================================
-     12. ACTIVITY
-     =================================================== */
-
-  & > .row:has(> .col-sm-8):has(> .col-sm-4) > .col-sm-4 {
+  & > .row:has(> .col-sm-8):has(> .col-sm-4)
+  > .col-sm-4 {
     grid-column: 2;
     grid-row: 4 / span 2;
-
     display: flex !important;
     flex-direction: column;
     align-items: stretch;
     align-self: start;
-
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0;
@@ -549,50 +689,94 @@
     min-width: 0;
   }
 
-  & > .row > .col-sm-4 > .activity-card {
-    padding: 24px !important;
+  & .activity-card {
+    overflow-wrap: anywhere;
   }
 
   & .activity-card h4 {
     margin: 0 0 .25rem;
   }
 
+  & .activity-card > h4 {
+    margin: 0 0 6px !important;
+  }
+
   & .activity-card > div {
-    margin-bottom: .85rem;
+    margin-bottom: 16px !important;
   }
 
   & .activity-card > div:last-child {
-    margin-bottom: 0;
+    margin-bottom: 0 !important;
   }
 
-  & .activity-card {
-    overflow-wrap: anywhere;
+  & > .row > .col-sm-4 > :is(h2,.activity-card) {
+    align-self: stretch;
   }
 
-  /* ===================================================
-     13. TABLES
-     =================================================== */
+  /* 09. KHOANG CACH VA BANG */
 
-  & :is(.GameHistoryTable, .review-history-table, .ReviewsAndDemosTable) {
+  & > .row > .col-sm-8 > .Card,
+  & > .row > .col-sm-8
+  > :is(.active-games,.dropped-games,.no-active-games),
+  & > .row > .col-sm-8 > .row > .col-sm-12 > .Card,
+  & > .row > .col-sm-4 :is(.Card,.activity-card) {
+    box-sizing: border-box !important;
+    padding: var(--pd-padding) !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  & > .row:has(> .col-sm-8):has(> .col-sm-4)::before,
+  & > .row:has(> .col-sm-8):has(> .col-sm-4)::after,
+  & > .row > .col-sm-8 > .row::before,
+  & > .row > .col-sm-8 > .row::after {
+    content: none !important;
+  }
+
+  & > .row > .col-sm-8
+  > :is(.Card,.active-games,.dropped-games,.no-active-games),
+  & > .row > .col-sm-8 > .row:has(.GameHistoryTable) {
+    margin-bottom: 20px !important;
+  }
+
+  & > .row > .col-sm-8 > .row > .col-sm-12 > .Card {
+    overflow-x: auto;
+  }
+
+  & > .row > .col-sm-8 > .row > .col-sm-12 > .Card > div {
+    min-width: 0;
+  }
+
+  & :is(.GameHistoryTable,.review-history-table,.ReviewsAndDemosTable) {
     max-width: 100%;
     min-width: 0;
     font-variant-numeric: tabular-nums;
   }
 
-  & :is(.GameHistoryTable, .review-history-table, .ReviewsAndDemosTable) td {
+  & :is(.GameHistoryTable,.review-history-table,.ReviewsAndDemosTable) td {
     border-bottom: 1px solid var(--pd-line);
   }
 
-  & :is(.GameHistoryTable, .review-history-table, .ReviewsAndDemosTable) th {
+  & :is(.GameHistoryTable,.review-history-table,.ReviewsAndDemosTable) th {
     font-weight: 650;
   }
 
-  /* ===================================================
-     14. ABOUT CHỈ CHỨA LINK STYLE
-     =================================================== */
+  & :is(.GameHistoryTable,.review-history-table) :is(th,td) {
+    padding: 7px 6px !important;
+  }
+
+  & .GameHistoryTable-options {
+    margin-bottom: 12px !important;
+  }
+
+  & > .row > .col-sm-8 > .row > .col-sm-12 > .Card .search {
+    margin-bottom: 8px;
+  }
+
+  /* 10. ABOUT */
 
   & > .row > .col-sm-8 > .Card:has(
-    .about-markdown :is(style, link[rel="stylesheet"])
+    .about-markdown :is(style,link[rel="stylesheet"])
   ):not(:has(
     .about-markdown :is(
       p,h1,h2,h3,h4,h5,h6,
@@ -607,50 +791,52 @@
     box-shadow: none !important;
   }
 
-  /* ===================================================
-     15. MÀU BIỂU ĐỒ
-     =================================================== */
+  /* 11. MAU BIEU DO */
 
-  & :is(.RatingsChart, .RatingsChartByGame) {
+  & :is(.RatingsChart,.RatingsChartByGame) {
     --strong-win: var(--result-win-stronger);
     --weak-win: var(--result-win-weaker);
     --strong-loss: var(--result-loss-stronger);
     --weak-loss: var(--result-loss-weaker);
     --chart-line: var(--rating-line);
-    --chart-area: color-mix(in srgb, var(--rating-line) 18%, transparent);
+    --chart-area: color-mix(
+      in srgb,
+      var(--rating-line) 18%,
+      transparent
+    );
   }
 
-  & :is(.RatingsChart, .RatingsChartByGame) .rating.line {
+  & :is(.RatingsChart,.RatingsChartByGame) .rating.line {
     stroke: var(--chart-line) !important;
     fill: none !important;
   }
 
-  & :is(.RatingsChart, .RatingsChartByGame) .area {
+  & :is(.RatingsChart,.RatingsChartByGame) .area {
     stroke: var(--chart-line) !important;
     fill: var(--chart-area) !important;
   }
 
-  & :is(.RatingsChart, .RatingsChartByGame) .deviation-area {
+  & :is(.RatingsChart,.RatingsChartByGame) .deviation-area {
     fill: var(--chart-area) !important;
   }
 
-  & :is(.RatingsChart, .RatingsChartByGame) .strong-wins {
+  & :is(.RatingsChart,.RatingsChartByGame) .strong-wins {
     --result-color: var(--strong-win);
   }
 
-  & :is(.RatingsChart, .RatingsChartByGame) .weak-wins {
+  & :is(.RatingsChart,.RatingsChartByGame) .weak-wins {
     --result-color: var(--weak-win);
   }
 
-  & :is(.RatingsChart, .RatingsChartByGame) .strong-losses {
+  & :is(.RatingsChart,.RatingsChartByGame) .strong-losses {
     --result-color: var(--strong-loss);
   }
 
-  & :is(.RatingsChart, .RatingsChartByGame) .weak-losses {
+  & :is(.RatingsChart,.RatingsChartByGame) .weak-losses {
     --result-color: var(--weak-loss);
   }
 
-  & :is(.RatingsChart, .RatingsChartByGame) svg :is(
+  & :is(.RatingsChart,.RatingsChartByGame) svg :is(
     .strong-wins,
     .weak-wins,
     .strong-losses,
@@ -659,7 +845,8 @@
     fill: var(--result-color) !important;
   }
 
-  & :is(.RatingsChart, .RatingsChartByGame) .win-loss-legend-block:is(
+  & :is(.RatingsChart,.RatingsChartByGame)
+  .win-loss-legend-block:is(
     .strong-wins,
     .weak-wins,
     .strong-losses,
@@ -669,22 +856,22 @@
     border-radius: 3px;
   }
 
-  & :is(.RatingsChart, .RatingsChartByGame) .pie {
+  & :is(.RatingsChart,.RatingsChartByGame) .pie {
     stroke: var(--pd-surface) !important;
     stroke-width: 1.5px;
   }
 
-  & :is(.RatingsChart, .RatingsChartByGame) .pie-title {
+  & :is(.RatingsChart,.RatingsChartByGame) .pie-title {
     fill: var(--pd-fg) !important;
     font-weight: 700;
   }
 
-  & :is(.RatingsChart, .RatingsChartByGame) .win-loss-stats {
+  & :is(.RatingsChart,.RatingsChartByGame) .win-loss-stats {
     gap: 8px 12px;
     margin-top: 12px;
   }
 
-  & :is(.RatingsChart, .RatingsChartByGame) .win-loss-stats > div {
+  & :is(.RatingsChart,.RatingsChartByGame) .win-loss-stats > div {
     align-items: center;
     gap: 4px;
     min-width: 140px;
@@ -693,9 +880,7 @@
     background: var(--pd-soft);
   }
 
-  /* ===================================================
-     16. MÀU LỊCH SỬ ĐẤU
-     =================================================== */
+  /* 12. KET QUA THI DAU */
 
   & .GameHistoryTable td.library-won-result-vs-stronger {
     --result-color: var(--result-win-stronger);
@@ -713,11 +898,17 @@
     --result-color: var(--result-loss-weaker);
   }
 
-  & .GameHistoryTable td:is(.library-won-result, .library-won-result-unranked) {
+  & .GameHistoryTable td:is(
+    .library-won-result,
+    .library-won-result-unranked
+  ) {
     --result-color: var(--result-win-stronger);
   }
 
-  & .GameHistoryTable td:is(.library-lost-result, .library-lost-result-unranked) {
+  & .GameHistoryTable td:is(
+    .library-lost-result,
+    .library-lost-result-unranked
+  ) {
     --result-color: var(--result-loss-weaker);
   }
 
@@ -727,10 +918,14 @@
     .library-lost-result-vs-stronger,
     .library-lost-result-vs-weaker
   ):not(.annulled) {
-    background-color:
-      color-mix(in srgb, var(--result-color) 32%, var(--pd-surface)) !important;
+    background-color: color-mix(
+      in srgb,
+      var(--result-color) 50%,
+      var(--pd-surface)
+    ) !important;
+
     color: var(--pd-fg) !important;
-    box-shadow: inset 5px 0 0 var(--result-color);
+    box-shadow: none;
     border-radius: 6px;
     font-weight: 700;
     padding-inline-start: 10px !important;
@@ -742,15 +937,23 @@
     .library-won-result-unranked,
     .library-lost-result-unranked
   ):not(.annulled) {
-    color:
-      color-mix(in srgb, var(--result-color) 50%, var(--pd-fg)) !important;
+    color: color-mix(
+      in srgb,
+      var(--result-color) 50%,
+      var(--pd-fg)
+    ) !important;
+
     background-color: transparent !important;
     font-weight: 650;
   }
 
   & .GameHistoryTable td.library-tie-result:not(.annulled) {
-    background-color:
-      color-mix(in srgb, var(--result-neutral) 14%, var(--pd-surface)) !important;
+    background-color: color-mix(
+      in srgb,
+      var(--result-neutral) 14%,
+      var(--pd-surface)
+    ) !important;
+
     color: var(--pd-fg) !important;
     box-shadow: inset 4px 0 0 var(--result-neutral);
     border-radius: 6px;
@@ -772,101 +975,7 @@
     color: var(--pd-muted) !important;
   }
 
-  /* ===================================================
-     17. SPACING CHUNG
-     =================================================== */
-
-  & .profile-card .ratings-container,
-  & > .ratings-row > .ratings-chart,
-  & > .row > .col-sm-8 > .Card,
-  & > .row > .col-sm-8 > :is(.active-games, .dropped-games, .no-active-games),
-  & > .row > .col-sm-8 > .row > .col-sm-12 > .Card,
-  & > .row > .col-sm-4 .Card {
-    box-sizing: border-box !important;
-    padding: 24px !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-  }
-
-  & .profile-card .ratings-container > .ratings-title {
-    margin: 0 0 16px !important;
-    padding: 0 !important;
-    width: 100%;
-  }
-
-  & .ratings-container .ratings-grid {
-    margin: 0 0 12px !important;
-  }
-
-  & .ratings-container .toggle-container {
-    margin: 8px 0 0 !important;
-  }
-
-  & > .ratings-row:not(:has(.ratings-chart)) {
-    display: none !important;
-  }
-
-  & > .ratings-row .graph-type-toggle {
-    top: 19px !important;
-    transform: translateX(24px);
-  }
-
-  & > .row:has(> .col-sm-8):has(> .col-sm-4)::before,
-  & > .row:has(> .col-sm-8):has(> .col-sm-4)::after,
-  & > .row > .col-sm-8 > .row::before,
-  & > .row > .col-sm-8 > .row::after {
-    content: none !important;
-  }
-
-  & > .row > .col-sm-8 > :is(
-    .Card,
-    .active-games,
-    .dropped-games,
-    .no-active-games
-  ),
-  & > .row > .col-sm-8 > .row:has(.GameHistoryTable) {
-    margin-bottom: 20px !important;
-  }
-
-  & > .row > .col-sm-8 > .row > .col-sm-12 > .Card {
-    overflow-x: auto;
-  }
-
-  & > .row > .col-sm-8 > .row > .col-sm-12 > .Card > div {
-    min-width: 0;
-  }
-
-  & :is(.GameHistoryTable, .review-history-table) :is(th, td) {
-    padding: 7px 6px !important;
-  }
-
-  & .GameHistoryTable-options {
-    margin-bottom: 12px !important;
-  }
-
-  & > .row > .col-sm-8 > .row > .col-sm-12 > .Card .search {
-    margin-bottom: 8px;
-  }
-
-  & > .row > .col-sm-4 > :is(h2, .activity-card) {
-    align-self: stretch;
-  }
-
-  & .activity-card > h4 {
-    margin: 0 0 6px !important;
-  }
-
-  & .activity-card > div {
-    margin-bottom: 16px !important;
-  }
-
-  & .activity-card > div:last-child {
-    margin-bottom: 0 !important;
-  }
-
-  /* ===================================================
-     18. TABLET
-     =================================================== */
+  /* 13. TABLET */
 
   @media (max-width: 950px) {
 
@@ -876,38 +985,37 @@
       --avatar-focus-y: 26%;
     }
 
+    & .avatar-and-ratings-row > .avatar-container {
+      grid-template-columns: minmax(0,max-content) max-content;
+    }
+
     & .avatar-container > .avatar-buttons {
       grid-column: 1 / -1;
       grid-row: auto;
+      justify-self: start;
       justify-content: flex-start;
-      margin-top: 10px !important;
+      margin-top: 2px !important;
     }
 
     & > .row:has(> .col-sm-8):has(> .col-sm-4) {
       display: flex !important;
       flex-direction: column;
       align-items: stretch;
-      gap: 20px;
+      gap: var(--pd-gap);
     }
 
-    & > .row:has(> .col-sm-8):has(> .col-sm-4) > .col-sm-4 {
+    & > .row:has(> .col-sm-8):has(> .col-sm-4)
+    > .col-sm-4 {
       width: 100% !important;
     }
 
-    & > .row > .col-sm-8 > :is(
-      .Card,
-      .active-games,
-      .dropped-games,
-      .no-active-games,
-      .row
-    ) {
+    & > .row > .col-sm-8
+    > :is(.Card,.active-games,.no-active-games,.dropped-games,.row) {
       margin-bottom: 0 !important;
     }
   }
 
-  /* ===================================================
-     19. MOBILE
-     =================================================== */
+  /* 14. MOBILE */
 
   @media (max-width: 700px) {
 
@@ -916,25 +1024,7 @@
       --pd-padding: 14px;
     }
 
-    & .profile-card .ratings-container,
-    & > .ratings-row > .ratings-chart,
-    & > .row > .col-sm-8 > .Card,
-    & > .row > .col-sm-8 > :is(.active-games, .dropped-games, .no-active-games),
-    & > .row > .col-sm-8 > .row > .col-sm-12 > .Card,
-    & > .row > .col-sm-4 .Card {
-      padding: 14px !important;
-    }
-
-    & > .ratings-row .graph-type-toggle {
-      top: 9px !important;
-      transform: translateX(14px);
-    }
-
-    & > .row:has(> .col-sm-8):has(> .col-sm-4) {
-      gap: 14px;
-    }
-
-    & :is(.GameHistoryTable, .review-history-table) :is(th, td) {
+    & :is(.GameHistoryTable,.review-history-table) :is(th,td) {
       padding: 5px 4px !important;
     }
   }
@@ -950,40 +1040,51 @@
     }
 
     & .avatar-and-ratings-row > .avatar-container {
-      grid-template-columns: minmax(0, 1fr);
+      grid-template-columns: minmax(0,1fr);
       min-height: 0;
+
       padding:
-        calc(var(--cover-height) + var(--avatar-size) - var(--avatar-overlap) + 12px)
-        12px
-        18px !important;
+        calc(
+          var(--cover-height)
+          + var(--avatar-size)
+          - var(--avatar-overlap) + 12px
+        )
+        12px 18px !important;
 
       justify-items: center;
       text-align: center;
     }
 
-    & .avatar-container > :is(img, .PlayerIcon-128) {
+    & .avatar-container > :is(img,.PlayerIcon-128) {
       left: calc(50% - var(--avatar-size) / 2);
     }
 
     & .avatar-container > .username {
       font-size: 1.28rem !important;
-      margin-bottom: 8px !important;
+      margin: 0 !important;
       text-align: center;
       grid-column: 1;
     }
 
-    & .avatar-container .country-line,
-    & .avatar-container .website-url,
-    & .avatar-container .avatar-subtext {
+    & .avatar-container :is(
+      .country-line,.website-url,.avatar-subtext
+    ) {
       text-align: center;
       justify-content: center;
     }
 
-    & .avatar-container .country-line {
-      margin-bottom: 8px !important;
+    & .avatar-container > .country-line {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    & .avatar-container > .website-url {
+      grid-column: 1;
+      grid-row: 3;
     }
 
     & .avatar-container > .avatar-buttons {
+      justify-self: center;
       justify-content: center;
     }
 
@@ -992,15 +1093,80 @@
     }
   }
 
-  /* ===================================================
-     20. REDUCED MOTION
-     =================================================== */
+  /* 16. FACEBOOK BUTTON - KEEP ORIGINAL HREF */
+  & .avatar-container .website-url > a:is(
+    [href^="https://www.facebook.com/" i],
+    [href^="https://facebook.com/" i],
+    [href^="https://m.facebook.com/" i],
+    [href^="http://www.facebook.com/" i],
+    [href^="http://facebook.com/" i],
+    [href^="http://m.facebook.com/" i]
+  ) {
+    display: inline-flex !important;
+    align-items: center;
+    box-sizing: border-box;
+    gap: 0;
+    max-width: 100%;
+    min-height: 34px;
+    padding: 5px 10px;
+    font-size: 0 !important;
+    line-height: 1;
+    text-decoration: none !important;
+    color: color-mix(in srgb, #1877f2 68%, var(--pd-fg)) !important;
+    background: color-mix(in srgb, #1877f2 11%, var(--pd-surface));
+    border: 1px solid color-mix(in srgb, #1877f2 28%, var(--pd-surface));
+    border-radius: 8px;
+    transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+
+    &::before {
+      content: "f";
+      display: grid;
+      place-items: center;
+      flex: 0 0 20px;
+      width: 20px;
+      height: 20px;
+      margin-right: 7px;
+      border-radius: 50%;
+      background: #1877f2;
+      color: #fff;
+      font: 700 18px/1 Arial, sans-serif;
+    }
+
+    &::after {
+      content: "Facebook \2197";
+      font: 650 .85rem/1.25 system-ui, sans-serif;
+      white-space: nowrap;
+    }
+
+    &:hover {
+      background: color-mix(in srgb, #1877f2 20%, var(--pd-surface));
+      border-color: #1877f2;
+      box-shadow: 0 2px 9px rgb(24 119 242 / .15);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #1877f2;
+      outline-offset: 3px;
+    }
+  }
+
+  /* 17. REDUCED MOTION */
 
   @media (prefers-reduced-motion: reduce) {
-    & .avatar-container::before {
+
+    & {
+      --cover-animated: none;
       animation: none !important;
+    }
+
+    & .avatar-container::after {
+      animation: none !important;
+    }
+
+    & .avatar-container .website-url > a {
+      transition: none !important;
     }
   }
 }
 
-/* ================= END V4.8 ================= */
+/* END V5.2 */
