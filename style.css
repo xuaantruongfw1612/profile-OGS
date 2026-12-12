@@ -1169,44 +1169,22 @@
   }
 }
 
-/* =========================================
-   OGS Activity Calendar - Light/Dark switch
-   ========================================= */
+/* OGS Activity Calendar - Light/Dark Fix */
 
-.ogs-activity-wrap {
-  margin-top: 8px;
-}
-
-.ogs-activity-title {
-  margin: 0 0 10px;
-}
-
-.ogs-activity-img {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  height: auto;
+.User .about-markdown img[alt="Lich-hoat-dong"] {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
   border-radius: 12px;
-  overflow: hidden;
+  margin: 0 auto;
 }
 
-.ogs-activity-light {
-  display: block;
-}
+/* Dark theme */
 
-.ogs-activity-dark {
-  display: none;
-}
-
-body.dark .ogs-activity-light,
-html.dark .ogs-activity-light,
-[data-theme="dark"] .ogs-activity-light {
-  display: none;
-}
-
-body.dark .ogs-activity-dark,
-html.dark .ogs-activity-dark,
-[data-theme="dark"] .ogs-activity-dark {
-  display: block;
+body.dark .User .about-markdown img[alt="Lich-hoat-dong"],
+html.dark .User .about-markdown img[alt="Lich-hoat-dong"],
+[data-theme="dark"] .User .about-markdown img[alt="Lich-hoat-dong"] {
+  content: url("./public-stats/activity-dark.png");
 }
 /* END V5.2 */
