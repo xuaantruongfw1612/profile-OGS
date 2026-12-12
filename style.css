@@ -1205,7 +1205,7 @@ html.dark .User .about-markdown img[alt="Lich-hoat-dong"],
 
     /* CAU HINH */
 
-    --hover-glow-color: rgba(255, 100, 239, 0.08);
+    --hover-glow-color: rgba(100, 146, 255, 0.12);
     --hover-glow-size: 80%;
 
     & :is(
@@ -1237,4 +1237,34 @@ html.dark .User .about-markdown img[alt="Lich-hoat-dong"],
   }
 }
 
-/* END V5.9 */
+/* =========================================
+   V5.9.1 - PERFORMANCE FIX
+   ========================================= */
+
+.User:has(
+  .profile-card .avatar-container > .username a:is(
+    [href="/player/2013582"],
+    [href^="/player/2013582/"],
+    [href="/user/view/2013582"],
+    [href^="/user/view/2013582/"]
+  )
+) {
+
+  /* Ambient: paused / running */
+
+  --ambient-play-state: paused;
+
+  animation-play-state:
+    var(--ambient-play-state) !important;
+
+  /* Cover compositing hint */
+
+  & .avatar-container::before {
+
+    transform: translateZ(0);
+
+  }
+
+}
+
+/* END V5.9.1 */

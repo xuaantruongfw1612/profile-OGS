@@ -40,10 +40,13 @@ jobs:
 
       - name: Install dependencies
         run: |
-          python -m pip install "Pillow>=11.3,<13"
+          python -m pip install "Pillow>=11.3,<13" "Babel==2.18.0"
 
       - name: Generate activity calendar
         run: python scripts/ogs_activity.py
+
+      - name: Localize activity calendar
+        run: python scripts/ogs_i18n.py
 
       - name: Prepare static site
         run: |
