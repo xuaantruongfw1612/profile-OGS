@@ -1,9 +1,9 @@
 
-name: OGS Activity Calendar
+name: OGS Profile Daily Update
 
 on:
   schedule:
-    - cron: '17 23 * * *'
+    - cron: '0 17 * * *'
 
   workflow_dispatch:
 
@@ -38,14 +38,12 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Install language library
-        run: python -m pip install Babel==2.18.0
+      - name: Install dependencies
+        run: |
+          python -m pip install "Pillow>=11.3,<13"
 
       - name: Generate activity calendar
         run: python scripts/ogs_activity.py
-
-      - name: Localize calendar
-        run: python scripts/ogs_i18n.py
 
       - name: Prepare static site
         run: |
@@ -62,6 +60,9 @@ jobs:
           cp public-stats/calendar.html _site/public-stats/
 
           touch _site/.nojekyll
+
+      - name: Update daily wallpaper
+        run: python scripts/ogs_wallpaper.py
 
       - uses: actions/configure-pages@v5
 
