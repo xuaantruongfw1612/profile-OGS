@@ -1,12 +1,9 @@
-
-name: OGS Go Journey
+name: OGS Activity Calendar
 
 on:
   schedule:
     - cron: '17 23 * * *'
-
   workflow_dispatch:
-
   push:
     branches: [main]
 
@@ -29,32 +26,31 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v4
         with:
           persist-credentials: false
 
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - name: Generate OGS activity image
+      - name: Generate activity calendar
         run: |
+          python -m pip install --upgrade pip
           python -m pip install Pillow
           python scripts/ogs_activity.py
 
       - name: Prepare static site
         run: |
           mkdir -p _site
-          git archive HEAD | tar -x -C _site
-          rm -rf _site/.github _site/scripts
-          mkdir -p _site/public-stats
-          cp public-stats/activity.png _site/public-stats/activity.png
+          cp -r . _site
+          rm -rf _site/.github
+          rm -rf _site/scripts
           touch _site/.nojekyll
 
       - uses: actions/configure-pages@v5
 
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 

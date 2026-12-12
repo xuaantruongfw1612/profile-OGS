@@ -1169,4 +1169,44 @@
   }
 }
 
+/* =========================================
+   OGS Activity Calendar - Light/Dark switch
+   ========================================= */
+
+.ogs-activity-wrap {
+  margin-top: 8px;
+}
+
+.ogs-activity-title {
+  margin: 0 0 10px;
+}
+
+.ogs-activity-img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.ogs-activity-light {
+  display: block;
+}
+
+.ogs-activity-dark {
+  display: none;
+}
+
+body.dark .ogs-activity-light,
+html.dark .ogs-activity-light,
+[data-theme="dark"] .ogs-activity-light {
+  display: none;
+}
+
+body.dark .ogs-activity-dark,
+html.dark .ogs-activity-dark,
+[data-theme="dark"] .ogs-activity-dark {
+  display: block;
+}
 /* END V5.2 */
