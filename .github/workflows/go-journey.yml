@@ -1,9 +1,12 @@
+
 name: OGS Activity Calendar
 
 on:
   schedule:
     - cron: '17 23 * * *'
+
   workflow_dispatch:
+
   push:
     branches: [main]
 
@@ -26,31 +29,37 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
       - name: Generate activity calendar
         run: |
-          python -m pip install --upgrade pip
           python -m pip install Pillow
           python scripts/ogs_activity.py
 
       - name: Prepare static site
         run: |
           mkdir -p _site
-          cp -r . _site
-          rm -rf _site/.github
-          rm -rf _site/scripts
+          git archive HEAD | tar -x -C _site
+
+          rm -rf _site/.github _site/scripts
+
+          mkdir -p _site/public-stats
+
+          cp public-stats/activity-light.png _site/public-stats/
+          cp public-stats/activity-dark.png _site/public-stats/
+
           touch _site/.nojekyll
 
       - uses: actions/configure-pages@v5
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
 
