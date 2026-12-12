@@ -58,8 +58,6 @@ jobs:
           cp public-stats/activity.css _site/public-stats/
           cp public-stats/about.txt _site/public-stats/
           cp public-stats/calendar.html _site/public-stats/
-          cp public-stats/go-dna-light.svg _site/public-stats/
-          cp public-stats/go-dna-dark.svg _site/public-stats/
 
           touch _site/.nojekyll
 
