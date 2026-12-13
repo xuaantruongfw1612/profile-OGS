@@ -4,6 +4,10 @@ name: OGS Profile Daily Update
 on:
   schedule:
     - cron: '0 17 * * *'
+    - cron: '13 17 * * *'
+    - cron: '17 23 * * *'
+    - cron: '17 5 * * *'
+    - cron: '17 11 * * *'
 
   workflow_dispatch:
 
