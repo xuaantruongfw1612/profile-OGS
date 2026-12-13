@@ -1,0 +1,156 @@
+
+/* V5.9.3 - Multilingual Reload Hint */
+
+:root {
+  --ogs-reload-hint: "Press Ctrl + F5 to refresh.";
+}
+
+html:has(script[src*="/locale/vi."]) {
+  --ogs-reload-hint: "Nhấn Ctrl + F5 để tải lại dữ liệu mới nhất.";
+}
+
+html:has(script[src*="/locale/be."]) {
+  --ogs-reload-hint: "Націсніце Ctrl + F5, каб абнавіць.";
+}
+
+html:has(script[src*="/locale/ca."]) {
+  --ogs-reload-hint: "Premeu Ctrl + F5 per actualitzar.";
+}
+
+html:has(script[src*="/locale/cs."]) {
+  --ogs-reload-hint: "Stiskněte Ctrl + F5 pro obnovení.";
+}
+
+html:has(script[src*="/locale/da."]) {
+  --ogs-reload-hint: "Tryk på Ctrl + F5 for at opdatere.";
+}
+
+html:has(script[src*="/locale/de."]) {
+  --ogs-reload-hint: "Drücken Sie Ctrl + F5 zum Aktualisieren.";
+}
+
+html:has(script[src*="/locale/eo."]) {
+  --ogs-reload-hint: "Premu Ctrl + F5 por refreŝigi.";
+}
+
+html:has(script[src*="/locale/es."]) {
+  --ogs-reload-hint: "Pulsa Ctrl + F5 para actualizar.";
+}
+
+html:has(script[src*="/locale/eu."]) {
+  --ogs-reload-hint: "Sakatu Ctrl + F5 freskatzeko.";
+}
+
+html:has(script[src*="/locale/et."]) {
+  --ogs-reload-hint: "Värskendamiseks vajuta Ctrl + F5.";
+}
+
+html:has(script[src*="/locale/el."]) {
+  --ogs-reload-hint: "Πατήστε Ctrl + F5 για ανανέωση.";
+}
+
+html:has(script[src*="/locale/fi."]) {
+  --ogs-reload-hint: "Päivitä painamalla Ctrl + F5.";
+}
+
+html:has(script[src*="/locale/fr."]) {
+  --ogs-reload-hint: "Appuyez sur Ctrl + F5 pour actualiser.";
+}
+
+html:has(script[src*="/locale/he."]) {
+  --ogs-reload-hint: "לחצו על Ctrl + F5 לרענון.";
+}
+
+html:has(script[src*="/locale/hu."]) {
+  --ogs-reload-hint: "Frissítéshez nyomja meg a Ctrl + F5 billentyűket.";
+}
+
+html:has(script[src*="/locale/hr."]) {
+  --ogs-reload-hint: "Pritisnite Ctrl + F5 za osvježavanje.";
+}
+
+html:has(script[src*="/locale/it."]) {
+  --ogs-reload-hint: "Premi Ctrl + F5 per aggiornare.";
+}
+
+html:has(script[src*="/locale/ja."]) {
+  --ogs-reload-hint: "Ctrl + F5 で最新のデータを再読み込みできます。";
+}
+
+html:has(script[src*="/locale/ko."]) {
+  --ogs-reload-hint: "새로고침하려면 Ctrl + F5를 누르세요.";
+}
+
+html:has(script[src*="/locale/nl."]) {
+  --ogs-reload-hint: "Druk op Ctrl + F5 om te vernieuwen.";
+}
+
+html:has(script[src*="/locale/pl."]) {
+  --ogs-reload-hint: "Naciśnij Ctrl + F5, aby odświeżyć.";
+}
+
+html:has(script[src*="/locale/pt."]) {
+  --ogs-reload-hint: "Pressione Ctrl + F5 para atualizar.";
+}
+
+html:has(script[src*="/locale/ro."]) {
+  --ogs-reload-hint: "Apăsați Ctrl + F5 pentru reîmprospătare.";
+}
+
+html:has(script[src*="/locale/ru."]) {
+  --ogs-reload-hint: "Нажмите Ctrl + F5 для обновления.";
+}
+
+html:has(script[src*="/locale/sr."]) {
+  --ogs-reload-hint: "Притисните Ctrl + F5 за освежавање.";
+}
+
+html:has(script[src*="/locale/sv."]) {
+  --ogs-reload-hint: "Tryck på Ctrl + F5 för att uppdatera.";
+}
+
+html:has(script[src*="/locale/tr."]) {
+  --ogs-reload-hint: "Yenilemek için Ctrl + F5 tuşlarına basın.";
+}
+
+html:has(script[src*="/locale/uk."]) {
+  --ogs-reload-hint: "Натисніть Ctrl + F5 для оновлення.";
+}
+
+html:has(script[src*="/locale/th."]) {
+  --ogs-reload-hint: "กด Ctrl + F5 เพื่อรีเฟรชข้อมูล";
+}
+
+html:has(script[src*="/locale/zh-cn."]) {
+  --ogs-reload-hint: "按 Ctrl + F5 刷新最新数据。";
+}
+
+html:has(script[src*="/locale/zh-tw."]) {
+  --ogs-reload-hint: "按 Ctrl + F5 重新整理最新資料。";
+}
+
+/* Display below the activity calendar */
+
+.ogs-ghcal-2013582 .gh-main::after {
+  content: var(--ogs-reload-hint);
+
+  display: block;
+
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+
+  color: var(--cal-muted, #888);
+
+  text-align: left;
+  opacity: .85;
+}
+
+/* Hide keyboard instructions on touchscreens */
+
+@media (hover: none) and (pointer: coarse) {
+  .ogs-ghcal-2013582 .gh-main::after {
+    display: none;
+  }
+}
