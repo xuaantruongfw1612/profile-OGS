@@ -16,17 +16,56 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
+
+  # Create a fresh commit for scheduled updates
+  refresh-version:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    permissions:
+      contents: write
+      actions: write
+
+    steps:
+
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - name: Create fresh deployment version
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git commit --allow-empty -m "Auto update OGS profile - $(TZ=Asia/Ho_Chi_Minh date '+%Y-%m-%d %H:%M')"
+
+          git push origin HEAD:main
+
+      - name: Trigger fresh deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run go-journey.yml \
+            --repo "$GITHUB_REPOSITORY" \
+            --ref main
+
+  # Deploy from the new commit
   deploy:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
 
     environment:
       name: github-pages
