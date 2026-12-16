@@ -1,25 +1,32 @@
+# OGS Profile V5.9.6
+# Daily update with deployment retries
+# Maximum one automatic commit per day
 
 name: OGS Profile Daily Update
 
 on:
   schedule:
     - cron: '13 17 * * *'
+    - cron: '23 20 * * *'
+    - cron: '37 23 * * *'
+    - cron: '47 5 * * *'
+    - cron: '27 11 * * *'
 
   workflow_dispatch:
 
   push:
-    branches: [main]
-
-permissions:
-  contents: read
+    branches:
+      - main
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
-jobs:
+env:
+  TZ: Asia/Ho_Chi_Minh
+  PAGES_URL: https://xuaantruongfw1612.github.io/profile-OGS
 
-  # Create a fresh commit for scheduled updates
+jobs:
   refresh-version:
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
@@ -30,50 +37,89 @@ jobs:
       actions: write
 
     steps:
-
-      - uses: actions/checkout@v6
+      - name: Checkout
+        uses: actions/checkout@v6
         with:
           ref: main
+          fetch-depth: 0
 
-      - name: Create fresh deployment version
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          git commit --allow-empty -m "Auto update OGS profile - $(TZ=Asia/Ho_Chi_Minh date '+%Y-%m-%d %H:%M')"
-
-          git push origin HEAD:main
-
-      - name: Trigger fresh deployment
+      - name: Check daily update
         env:
           GH_TOKEN: ${{ github.token }}
+        shell: bash
         run: |
+          set -euo pipefail
+
+          TODAY=$(date '+%Y-%m-%d')
+          TODAY_DISPLAY=$(date '+%d/%m/%Y')
+
+          echo "Checking OGS profile for $TODAY"
+
+          LIVE_DATE=$(
+            curl -fsSL \
+              --connect-timeout 10 \
+              --max-time 30 \
+              -H "Cache-Control: no-cache" \
+              "$PAGES_URL/public-stats/calendar.html?v=$(date +%s)" \
+            | grep -oE '<p class="ogs57-updated">[^<]+' \
+            || true
+          )
+
+          echo "Published calendar: $LIVE_DATE"
+
+          if [[ "$LIVE_DATE" == *"$TODAY_DISPLAY"* ]]; then
+            echo "Profile is already updated today."
+            exit 0
+          fi
+
+          EXISTING_COMMIT=$(
+            git log -1 \
+              --format=%H \
+              --grep="^Auto update OGS profile - $TODAY "
+          )
+
+          if [[ -z "$EXISTING_COMMIT" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+            git commit --allow-empty \
+              -m "Auto update OGS profile - $(date '+%Y-%m-%d %H:%M')"
+
+            git push origin HEAD:main
+
+            echo "Created today's automatic commit."
+          else
+            echo "Today's automatic commit already exists."
+            echo "Retrying without creating another commit."
+          fi
+
           gh workflow run go-journey.yml \
             --repo "$GITHUB_REPOSITORY" \
             --ref main
 
-  # Deploy from the new commit
   deploy:
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
 
     permissions:
       contents: read
+      actions: read
       pages: write
       id-token: write
 
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url || steps.deployment_final.outputs.page_url }}
 
     steps:
-
-      - uses: actions/checkout@v6
+      - name: Checkout
+        uses: actions/checkout@v6
         with:
           persist-credentials: false
 
-      - uses: actions/setup-python@v6
+      - name: Setup Python
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
@@ -84,10 +130,10 @@ jobs:
       - name: Generate activity calendar
         run: python scripts/ogs_activity.py
 
-      - name: Localize activity calendar
+      - name: Generate multilingual calendar
         run: python scripts/ogs_i18n.py
 
-      - name: Prepare static site
+      - name: Prepare GitHub Pages
         run: |
           mkdir -p _site
 
@@ -103,15 +149,86 @@ jobs:
 
           touch _site/.nojekyll
 
-      - name: Update daily wallpaper
+      - name: Generate daily wallpaper
         run: python scripts/ogs_wallpaper.py
 
-      - uses: actions/configure-pages@v5
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
 
-      - uses: actions/upload-pages-artifact@v4
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
         with:
           path: _site
+          name: github-pages-${{ github.run_attempt }}
+          retention-days: 1
 
-      - name: Deploy to Pages
+      - name: Wait for artifact availability
+        run: sleep 20
+
+      # Deployment attempt 1
+      - name: Deploy GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+
+      # Deployment attempt 2
+      - name: Wait before second attempt
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 45
+
+      - name: Retry GitHub Pages deployment
+        if: steps.deployment.outcome == 'failure'
+        id: deployment_retry
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+
+      # Deployment attempt 3
+      - name: Wait before final attempt
+        if: steps.deployment_retry.outcome == 'failure'
+        run: sleep 90
+
+      - name: Final GitHub Pages deployment attempt
+        if: steps.deployment_retry.outcome == 'failure'
+        id: deployment_final
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+
+      # Verify the actual published calendar
+      - name: Verify published profile
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          LOCAL_FILE="_site/public-stats/calendar.html"
+          LIVE_FILE="$RUNNER_TEMP/ogs-live-calendar.html"
+
+          for attempt in $(seq 1 24); do
+            echo "Checking published calendar ($attempt/24)"
+
+            if curl -fsSL \
+              --connect-timeout 5 \
+              --max-time 15 \
+              -H "Cache-Control: no-cache" \
+              "$PAGES_URL/public-stats/calendar.html?v=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$attempt" \
+              -o "$LIVE_FILE"; then
+
+              if cmp -s "$LOCAL_FILE" "$LIVE_FILE"; then
+                echo "Profile successfully updated."
+
+                grep -oE '<p class="ogs57-updated">[^<]+' \
+                  "$LIVE_FILE" || true
+
+                exit 0
+              fi
+            fi
+
+            sleep 30
+          done
+
+          echo "::error::Published calendar does not match the generated calendar."
+          exit 1
